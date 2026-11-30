@@ -10,6 +10,9 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "ics", name: "ICS · Integrated Consulting Services", kind: "Site 18 σελίδων EN/ΕΛ/FR · προσφορές, ραντεβού, πληρωμές & ετήσιες συνδρομές, πύλη πελάτη, AI βοηθός", created: "2026-11-30" },
+  { slug: "ics-properties", name: "ICS Real Estate · propertiesforsaleingreece.com", kind: "Site ακινήτων · 108 αγγελίες με δική τους σελίδα, φίλτρα, αγαπημένα, δωρεάν εκτίμηση", created: "2026-11-30" },
+  { slug: "ics-crm", name: "ICS Workspace · CRM", kind: "CRM 6 γραφείων · υποθέσεις, εργασίες με chat, ανάγνωση PDF, έγγραφα από πρότυπα", created: "2026-11-30" },
   { slug: "cbmi", name: "CBMI Construction", kind: "Εταιρικό site 7 σελίδων · δίγλωσσο EL/EN με πραγματική εναλλαγή γλώσσας, έργα με φίλτρα χώρας/τύπου/περιόδου, απανθρακοποίηση, νέα, φόρμα ανά τμήμα (Sinoma/CNBM, γραφείο Χαλανδρίου)", created: "2026-11-24" },
   { slug: "livingroom", name: "LivingRoom", kind: "E-shop 5 σελίδων · φορέματα & γούνες, φίλτρο ανά περίσταση, καλάθι-drawer, ταμείο (Αιάντειο Σαλαμίνας)", created: "2026-11-24", instagram: "https://www.instagram.com/livingroom_fashionroom/" },
   { slug: "style-glyfada", name: "Style Boutique Γλυφάδα", kind: "E-shop 5 σελίδων · Fall 2026 με πραγματικές τιμές, αποστολές Ελλάδα & Κύπρο, ταμείο (EUROCENTER Mall)", created: "2026-11-24", instagram: "https://www.instagram.com/styleboutiqueglyfada/" },
@@ -43,7 +46,6 @@ export const DEMOS: Demo[] = [
   { slug: "odos-delfon", name: "Οδός Δελφών", kind: "Wine bar restaurant & brunch · μενού ανά ώρα της ημέρας, κράτηση (Δελφών 16)", created: "2026-11-17", instagram: "https://www.instagram.com/odos_delfon/" },
   { slug: "kreatos-texni", name: "Κρέατος Τέχνη", kind: "Κρεοπωλείο & ψητοπωλείο · online παραγγελία, σούβλα, κοπές στο κιλό, υπολογιστής για την παρέα (Βόλος)", created: "2026-11-17", instagram: "https://www.instagram.com/kreatostexni/" },
   { slug: "guzel", name: "Guzel Beauty Studio & Wellness", kind: "Luxury site 12 σελίδων · 2 καταστήματα, pilates, 100+ υπηρεσίες, κρατήσεις, activewear shop (Θεσσαλονίκη & Θέρμη)", created: "2026-11-17", instagram: "https://www.instagram.com/guzel.beauty.wellness/" },
-  { slug: "ics-crm", name: "ICS Workspace · CRM", kind: "CRM · clients, cases & tasks between 6 offices", created: "2026-11-13" },
   { slug: "athena-suites", name: "Athena Suites", kind: "8 suites · απευθείας κρατήσεις + οδηγός επισκέπτη (Κουκάκι, Αθήνα)", created: "2026-11-12" },
   { slug: "kings-court", name: "King's Court", kind: "Personal training studio · δοκιμαστική κράτηση (Θεσσαλονίκη)", created: "2026-11-12", instagram: "https://www.instagram.com/ki.ng.s_court/" },
   { slug: "catherines-studios", name: "Catherine's Studios Sivota", kind: "Studios · απευθείας κρατήσεις (Σύβοτα)", created: "2026-11-12", instagram: "https://www.instagram.com/catherines.studios.sivota/" },
@@ -58,8 +60,6 @@ export const DEMOS: Demo[] = [
   { slug: "anama", name: "ΑΝΑΜΑ", kind: "Εστιατόριο · φωτιά & ξυλόφουρνος (Εύοσμος)", created: "2026-11-11", instagram: "https://www.instagram.com/anamathessaloniki/" },
   { slug: "knisa", name: "Κνίσα", kind: "Wood-fire steakhouse (Σιντριβάνι)", created: "2026-11-11", instagram: "https://www.instagram.com/knisa_skg/" },
   { slug: "shark", name: "SHARK Bar | Restaurant", kind: "Seaside bar-restaurant (Καλαμαριά)", created: "2026-11-11", instagram: "https://www.instagram.com/sharkbarrestaurant/" },
-  { slug: "ics", name: "ICS · Integrated Consulting Services", kind: "Redesign + client portal · consulting", created: "2026-11-11" },
-  { slug: "ics-properties", name: "ICS Real Estate · propertiesforsaleingreece.com", kind: "Property listings site · real estate", created: "2026-11-26" },
   { slug: "palia-athina", name: "Παλιά Αθήνα", kind: "Υπόγειο εστιατόριο · κάβα 1000+ κρασιών (Τούμπα)", created: "2026-11-10", instagram: "https://www.instagram.com/palia.athina/" },
   { slug: "dacristo", name: "Dacristo Deli & Meat", kind: "E-shop · deli & premium κρεοπωλείο", created: "2026-11-10", instagram: "https://www.instagram.com/dacristodeli/" },
   { slug: "peftouloglou", name: "Φαρμακείο Πεφτούλογλου", kind: "E-shop · φαρμακείο (Άνω Τούμπα, Θεσσαλονίκη)", created: "2026-11-06" },
