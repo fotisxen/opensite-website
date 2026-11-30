@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f2ea">
+<title>Επικοινωνία & ραντεβού · Κατερίνα Παπαχρήστου, Ψυχολόγος Ρέθυμνο</title>
+<meta name="description" content="Κλείστε ραντεβού με την ψυχολόγο Κατερίνα Παπαχρήστου. Βαλέστρα 5 & Τιμολέοντος Βάσσου, Ρέθυμνο. 6978 892 143 · 28310 28331. Δευτέρα–Παρασκευή 10:00–21:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kp-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kp.css">
+<style>
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.ways{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ways{grid-template-columns:1fr}}
+.way{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 1px 0 var(--line);transition:transform .3s var(--ease)}
+.way:hover{transform:translateY(-3px)}
+.way small{display:block;color:var(--ink2);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.way b{display:block;font:500 20px/1.35 var(--serif);margin:8px 0 4px}
+.way span{font-size:13.5px;color:var(--sage);font-weight:600}
+.map{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:stretch}
+@media(max-width:860px){.map{grid-template-columns:1fr}}
+.map iframe{width:100%;min-height:380px;border:0;border-radius:22px}
+.hours{list-style:none;display:grid;gap:8px;margin-top:14px}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px}
+.hours li.now{color:var(--sage);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;background:#eef3ec;color:var(--sage);margin-top:6px}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.off{background:#f6e9e2;color:var(--clay)}
+</style>
+</head>
+<body data-page="contact">
+<header class="phero"><div class="wrap">
+  <span class="eyebrow rv">Επικοινωνία</span>
+  <h1 class="rv">Το πρώτο βήμα είναι <em>ένα μήνυμα</em>.</h1>
+  <p class="lead rv">Καλέστε με, στείλτε μου μήνυμα ή κλείστε μόνοι σας ώρα. Απαντώ η ίδια, με διακριτικότητα.</p>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><button class="btn btn-sage" data-cta>Κλείστε ραντεβού online</button><span class="status" id="st"><i></i><span></span></span></div>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap ways">
+  <a class="way rv" href="tel:+306978892143"><small>Κινητό</small><b>6978 892 143</b><span>Καλέστε τώρα →</span></a>
+  <a class="way rv" href="tel:+302831028331"><small>Γραφείο</small><b>28310 28331</b><span>Καλέστε τώρα →</span></a>
+  <a class="way rv" href="viber://chat?number=%2B306978892143"><small>Viber / μήνυμα</small><b>Γράψτε μου</b><span class="ph" data-note="Αν χρησιμοποιεί Viber">Viber →</span></a>
+  <a class="way rv" href="mailto:papachrk@gmail.com"><small>Email</small><b>papachrk@gmail.com</b><span>Στείλτε email →</span></a>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap map">
+  <div class="card rv">
+    <span class="eyebrow">Γραφείο Ρεθύμνου</span>
+    <h2 style="font-size:clamp(26px,3vw,36px);margin:12px 0 6px">Βαλέστρα 5 & Τιμολέοντος Βάσσου</h2>
+    <p class="small">741 00 Ρέθυμνο · στο κέντρο της πόλης</p>
+    <ul class="hours" id="hours"></ul>
+    <p class="small" style="margin-top:14px">Δέχομαι επίσης στην Αθήνα. Ρωτήστε με για ημέρες και ώρες.</p>
+    <a class="btn btn-line" style="margin-top:18px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%CE%92%CE%B1%CE%BB%CE%AD%CF%83%CF%84%CF%81%CE%B1%205%2C%20%CE%A1%CE%AD%CE%B8%CF%85%CE%BC%CE%BD%CE%BF">Οδηγίες στο Google Maps</a>
+  </div>
+  <iframe class="rv" loading="lazy" title="Χάρτης: Βαλέστρα 5, Ρέθυμνο" src="https://maps.google.com/maps?q=%CE%92%CE%B1%CE%BB%CE%AD%CF%83%CF%84%CF%81%CE%B1%205%2C%20%CE%A1%CE%AD%CE%B8%CF%85%CE%BC%CE%BD%CE%BF%2074100&z=16&output=embed"></iframe>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap grid2" style="align-items:start">
+  <div class="rv"><span class="eyebrow">Πριν το πρώτο ραντεβού</span><h2 style="margin-top:14px">Είναι φυσιολογικό να <em>διστάζετε</em>.</h2><p class="lead" style="margin-top:14px">Πολλοί άνθρωποι το σκέφτονται μήνες πριν τηλεφωνήσουν. Δεν χρειάζεται να έχετε έτοιμες απαντήσεις: θα τις βρούμε μαζί.</p></div>
+  <div class="faq rv">
+    <details open><summary>Τι να πω όταν τηλεφωνήσω;</summary><p>Μόνο το όνομά σας και ότι θέλετε ένα ραντεβού. Αν θέλετε, μου λέτε δυο λόγια για το τι σας απασχολεί.</p></details>
+    <details><summary>Κι αν δεν είμαι σίγουρος/η ότι χρειάζομαι ψυχολόγο;</summary><p>Η πρώτη συνάντηση είναι ακριβώς γι' αυτό: να δούμε μαζί τι χρειάζεστε. Χωρίς καμία δέσμευση να συνεχίσετε.</p></details>
+    <details><summary>Κάποιος θα μάθει ότι έρχομαι;</summary><p>Όχι. Τα στοιχεία σας και ό,τι συζητάμε προστατεύονται από το επαγγελματικό απόρρητο.</p></details>
+    <details><summary>Αν χρειαστεί να ακυρώσω;</summary><p class="ph" data-note="Ενδεικτικό: η πολιτική της">Ενημερώστε με τουλάχιστον 24 ώρες πριν, ώστε να δοθεί η ώρα σε κάποιον άλλον.</p></details>
+  </div>
+</div></section>
+<script src="kp.js"></script>
+<script>
+(() => {
+  const D = ["Κυριακή","Δευτέρα","Τρίτη","Τετάρτη","Πέμπτη","Παρασκευή","Σάββατο"], ord = [1,2,3,4,5,6,0];
+  const now = new Date(), w = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+  document.getElementById("hours").innerHTML = ord.map(d => `<li class="${d===w?"now":""}"><span>${D[d]}</span><span>${d>=1&&d<=5?"10:00 – 21:00":"Κλειστά"}</span></li>`).join("");
+  const open = w>=1 && w<=5 && h>=10 && h<21, st = document.getElementById("st");
+  st.querySelector("span").textContent = open ? "Ανοιχτά τώρα · έως 21:00" : "Κλειστά τώρα · αφήστε αίτημα ραντεβού";
+  if(!open) st.classList.add("off");
+})();
+</script>
+</body>
+</html>

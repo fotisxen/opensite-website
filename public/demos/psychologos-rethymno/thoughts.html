@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f2ea">
+<title>Σκέψεις για έμπνευση · Κατερίνα Παπαχρήστου, Ψυχολόγος</title>
+<meta name="description" content="Σκέψεις για έμπνευση: λόγια από τον Ράιχ, τον Φρόυντ, τον Επίκτητο, τον Γκαίτε και άλλους, επιλεγμένα από την ψυχολόγο Κατερίνα Παπαχρήστου.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kp-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kp.css">
+<style>
+.today{background:var(--plum);color:#f6eef3;border-radius:28px;padding:clamp(34px,6vw,70px);position:relative;overflow:hidden}
+.today .q{font:italic 400 clamp(24px,3.4vw,42px)/1.35 var(--serif);max-width:28ch;margin:18px 0 18px}
+.today .a{color:#d9c9dc;font-size:15px}
+.today .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.today .acts button,.today .acts a{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;font-size:13.5px;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:13.5px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qs{columns:3 300px;column-gap:16px}
+.qc{break-inside:avoid;background:var(--card);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.qc p{font:400 18px/1.5 var(--serif)}
+.qc span{display:block;margin-top:12px;font-size:13px;color:var(--sage);font-weight:600;letter-spacing:.04em}
+</style>
+</head>
+<body data-page="thoughts">
+<header class="phero"><div class="wrap">
+  <span class="eyebrow rv">Σκέψεις για έμπνευση</span>
+  <h1 class="rv">Λόγια που αξίζει να <em>κρατήσετε</em>.</h1>
+  <p class="lead rv">Μια συλλογή από σκέψεις που με συνοδεύουν στη δουλειά και στη ζωή. Ίσως κάποια να είναι αυτό που χρειάζεστε σήμερα.</p>
+</div></header>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="today rv"><span class="eyebrow" style="color:#d9c9dc">Η σκέψη της ημέρας</span><p class="q" id="tq"></p><p class="a" id="ta"></p>
+    <div class="acts"><button id="tNext">Άλλη σκέψη ↻</button><button id="tCopy">Αντιγραφή</button><a id="tWa" target="_blank" rel="noopener">Στείλτε τη σε κάποιον</a></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="qs" id="qs"></div>
+  <p class="small ph" data-note="Εδώ μπαίνουν και τα άρθρα της, με κατηγορίες" style="margin-top:20px">Σύντομα: άρθρα για το άγχος, τις σχέσεις και τη σωματική ψυχοθεραπεία.</p>
+</div></section>
+<script src="kp.js"></script>
+<script>
+(() => {
+const Q = [
+ ["Η αγάπη, η εργασία και η γνώση είναι οι αστείρευτες πηγές της ζωής μας και αυτές θα έπρεπε να την κυβερνούν.","Βίλχελμ Ράιχ"],
+ ["Από λάθος σε λάθος ανακαλύπτει κανείς όλη την αλήθεια.","Ζίγκμουντ Φρόυντ"],
+ ["Σε αποφάσεις δευτερεύουσας σημασίας είναι χρήσιμο να εξετάζουμε τα υπέρ και τα κατά. Σε κρίσιμα ζητήματα όμως, η απόφαση προέρχεται από την καρδιά.","Ζίγκμουντ Φρόυντ"],
+ ["Η ζωή είναι τέχνη και μαθαίνεται.","Έριχ Φρομ"],
+ ["Η αγάπη είναι απόφαση. Είναι στάση ζωής.","Έριχ Φρομ"],
+ ["Τα μεγάλα Πνεύματα έχουν στόχους. Όλοι οι άλλοι έχουν ελπίδες.","Washington Irving"],
+ ["Η έγνοια της μετριότητας είναι πώς θα σκοτώσει τον χρόνο της. Ο σοφός προσπαθεί να εκμεταλλευτεί κάθε δευτερόλεπτο.","Σοπενχάουερ"],
+ ["Όπου κι αν βρίσκεσαι, σκάβε βαθιά. Κάτω είναι η Πηγή!","Νίτσε"],
+ ["Η ζωή είναι ένα μυστήριο. Εμείς καλούμαστε να γίνουμε εξερευνητές.","Μ. Βαμβουνάκη"],
+ ["Είναι αδύνατον να ευτυχούν αυτοί που δεν ενεργούν σωστά.","Αριστοτέλης"],
+ ["Μην έχεις την απαίτηση τα γεγονότα να εξελίσσονται όπως εσύ θέλεις. Δέξου τα πράγματα ως έχουν και θα είσαι ευτυχής.","Επίκτητος"],
+ ["Επίτρεψε στη ζωή να σου συμβεί. Πίστεψέ με, η ζωή είναι σωστή πάντα, σε κάθε περίσταση.","Ρ. Μ. Ρίλκε"],
+ ["Η κατάθλιψη είναι δύσκολη κι επίπονη. Είναι όμως μια ευκαιρία ν' ανακαλύψεις βαθύτερες πτυχές του εαυτού σου.","Mikhail Litvak"],
+ ["Ο μεγαλύτερος εχθρός σου δεν είναι κάποιος που σε περιμένει να πέσεις. Είναι ο ίδιος σου ο εαυτός που σε σαμποτάρει και σου λέει ότι δεν μπορείς.","Mikhail Litvak"],
+ ["Μόλις εμπιστευτείς τον εαυτό σου, θα ξέρεις πώς να ζήσεις.","Γκαίτε"],
+ ["Οι τολμηρές ιδέες είναι σαν τα πιόνια στο σκάκι. Μπορεί να νικηθούν, αλλά θα έχουν ξεκινήσει ένα παιχνίδι νίκης.","Γκαίτε"],
+ ["Μάθε να αγαπάς τον εαυτό σου πρώτα, αντί να αγαπάς την ιδέα του να σε αγαπάνε οι άλλοι.",""],
+ ["Δε γεννήθηκες για να ευχαριστείς τους πάντες.",""],
+ ["Ο χρόνος σου είναι η ζωή σου. Πρόσεχε πού τον διαθέτεις.",""],
+ ["Η αγάπη δεν κυριαρχεί, καλλιεργεί.",""]
+];
+const authors = ["Όλες", ...[...new Set(Q.map(q=>q[1]).filter(Boolean))]];
+let cur = authors[0];
+const chips = document.getElementById("chips"), qs = document.getElementById("qs");
+function render(){
+  chips.innerHTML = authors.map(a=>`<button class="${a===cur?"on":""}">${a}</button>`).join("");
+  chips.querySelectorAll("button").forEach(b=>b.onclick=()=>{ cur=b.textContent; render(); });
+  qs.innerHTML = Q.filter(q=>cur==="Όλες"||q[1]===cur).map(q=>`<div class="qc"><p>«${q[0]}»</p>${q[1]?`<span>${q[1]}</span>`:""}</div>`).join("");
+}
+render();
+const day = Math.floor(Date.now()/864e5); let i = day % Q.length;
+function today(){ const [t,a]=Q[i]; document.getElementById("tq").textContent = "«"+t+"»"; document.getElementById("ta").textContent = a ? "— "+a : "";
+  document.getElementById("tWa").href = "https://wa.me/?text="+encodeURIComponent("«"+t+"»"+(a?" — "+a:"")); }
+today();
+document.getElementById("tNext").onclick = () => { i = (i+1) % Q.length; today(); };
+document.getElementById("tCopy").onclick = e => { const t = document.getElementById("tq").textContent + " " + document.getElementById("ta").textContent;
+  try{ navigator.clipboard.writeText(t); e.target.textContent = "Αντιγράφηκε ✓"; }catch(_){} setTimeout(()=>e.target.textContent="Αντιγραφή",1600); };
+})();
+</script>
+</body>
+</html>
