@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffaf6">
+<title>Οδηγός μεγεθών βρεφικών & παιδικών ρούχων · K&amp;K handmade & more</title>
+<meta name="description" content="Βρες το σωστό νούμερο για βρεφικά και παιδικά ρούχα από την ηλικία ή το ύψος. Πίνακας μεγεθών 0 μηνών έως 8 ετών.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kk.css">
+<style>
+.finder{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:#fff;border-radius:30px;padding:clamp(22px,4vw,44px);box-shadow:0 1px 0 var(--line),0 30px 50px -40px rgba(75,58,99,.5)}
+@media(max-width:820px){.finder{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:700 14px/1 var(--round);background:var(--cream)}
+.tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+input[type=range]{width:100%;accent-color:var(--coral);margin:18px 0 6px}
+.val{font:700 30px/1 var(--round);color:var(--plum)}
+.res{border-radius:24px;background:linear-gradient(150deg,var(--blush),var(--lilac));padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+.res .size{font:700 clamp(40px,7vw,64px)/1 var(--round);color:var(--plum)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+th,td{padding:13px 16px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+th{font:700 12px/1 var(--round);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--lilac)}
+tr.hit td{background:var(--sun);font-weight:700}
+</style>
+</head>
+<body data-page="sizes">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Οδηγός μεγεθών</span>
+  <h1>Βρες το σωστό νούμερο σε 10 δευτερόλεπτα</h1>
+  <p class="lead">Τα μωρά μεγαλώνουν γρήγορα και κάθε παιδί είναι διαφορετικό. Πες μας ηλικία ή ύψος και σου λέμε τι να διαλέξεις.</p>
+</div></header>
+<section style="padding-top:24px"><div class="wrap">
+  <div class="finder">
+    <div>
+      <div class="tabs"><button class="on" data-m="age">Με την ηλικία</button><button data-m="h">Με το ύψος</button></div>
+      <p class="small" id="lbl">Ηλικία παιδιού</p>
+      <p class="val" id="val"></p>
+      <input type="range" id="rng">
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="grow" checked> Θέλω να του κάνει και τη νέα σεζόν (ένα νούμερο πάνω)</label>
+    </div>
+    <div class="res"><span class="small">Το νούμερο που σου προτείνουμε</span><span class="size" id="sz"></span><span class="small" id="cm"></span><a class="btn btn-coral" href="shop.html" style="align-self:center;margin-top:8px">Δες ρούχα σε αυτό το νούμερο</a></div>
+  </div>
+  <h2 style="margin:56px 0 18px">Πίνακας μεγεθών</h2>
+  <table><thead><tr><th>Νούμερο</th><th>Ηλικία</th><th>Ύψος (cm)</th></tr></thead><tbody id="tb"></tbody></table>
+  <p class="small ph" data-note="Γενικός πίνακας: προσαρμόζεται στις μάρκες του μαγαζιού" style="margin-top:14px">Ανάμεσα σε δύο νούμερα; Διάλεξε το μεγαλύτερο. Αν δεν κάνει, η αλλαγή μεγέθους γίνεται εύκολα.</p>
+</div></section>
+<script src="kk.js"></script>
+<script>
+(() => {
+  const T = [["0-3μ","0–3 μηνών",56,62,0,3],["3-6μ","3–6 μηνών",62,68,3,6],["6-9μ","6–9 μηνών",68,74,6,9],["9-12μ","9–12 μηνών",74,80,9,12],["12-18μ","12–18 μηνών",80,86,12,18],["18-24μ","18–24 μηνών",86,92,18,24],["2-3","2–3 ετών",92,98,24,36],["3-4","3–4 ετών",98,104,36,48],["4-5","4–5 ετών",104,110,48,60],["5-6","5–6 ετών",110,116,60,72],["6-7","6–7 ετών",116,122,72,84],["7-8","7–8 ετών",122,128,84,96]];
+  let mode = "age"; const r = document.getElementById("rng");
+  const setMode = m => { mode = m; document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+    if(m==="age"){ r.min=0; r.max=95; r.value=14; document.getElementById("lbl").textContent="Ηλικία παιδιού"; } else { r.min=50; r.max=128; r.value=84; document.getElementById("lbl").textContent="Ύψος παιδιού"; } draw(); };
+  function draw(){
+    const v = +r.value; let i = mode==="age" ? T.findIndex(t=>v>=t[4]&&v<t[5]) : T.findIndex(t=>v>=t[2]&&v<t[3]);
+    if(i<0) i = mode==="age" ? T.length-1 : (v<56?0:T.length-1);
+    if(document.getElementById("grow").checked) i = Math.min(T.length-1, i+1);
+    document.getElementById("val").textContent = mode==="age" ? (v<24 ? v+" μηνών" : Math.floor(v/12)+" ετών"+(v%12?" και "+(v%12)+" μηνών":"")) : v+" cm";
+    document.getElementById("sz").textContent = T[i][0]; document.getElementById("cm").textContent = T[i][1]+" · "+T[i][2]+"–"+T[i][3]+" cm";
+    document.getElementById("tb").innerHTML = T.map((t,k)=>`<tr class="${k===i?"hit":""}"><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}–${t[3]}</td></tr>`).join("");
+  }
+  r.oninput = draw; document.getElementById("grow").onchange = draw;
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setMode(b.dataset.m)); setMode("age");
+})();
+</script>
+</body>
+</html>

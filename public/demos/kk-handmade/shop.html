@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffaf6">
+<title>Κατάστημα · Βρεφικά & παιδικά ρούχα · K&amp;K handmade & more</title>
+<meta name="description" content="Βρεφικά και παιδικά ρούχα, σετάκια, φορέματα. Φίλτρο ανά ηλικία και μέγεθος, 2ο κομμάτι -50%, αποστολές Ελλάδα, Κύπρο, Γερμανία.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kk.css">
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 22px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font:700 13px/1 var(--round);color:var(--ink2)}
+.seg button.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.bar select{margin-left:auto;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font:600 13px/1 var(--sans)}
+.count{font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+</style>
+</head>
+<body data-page="shop">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Κατάστημα</span>
+  <h1>Όλα τα ρουχαλάκια</h1>
+  <p class="lead">Πάτησε σε ένα προϊόν για μέγεθος και λεπτομέρειες. Με 2 κομμάτια, το ένα βγαίνει στη μισή τιμή.</p>
+</div></header>
+<section style="padding-top:24px"><div class="wrap">
+  <div class="bar">
+    <div class="seg" id="fg"><button data-g="all" class="on">Όλα</button><button data-g="baby">Βρεφικά 0–18μ</button><button data-g="kids">Παιδικά 1–7</button></div>
+    <div class="seg" id="fc"></div>
+    <select id="sort"><option value="new">Νεότερα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select>
+  </div>
+  <p class="count" id="cnt"></p>
+  <div class="grid" id="grid"></div>
+  <p class="small ph" data-note="Εδώ μπαίνει όλη η γκάμα του μαγαζιού" style="margin-top:26px">Βλέπεις 8 από τα κομμάτια που έχουν ανέβει στο Instagram τον Νοέμβριο.</p>
+</div></section>
+<script src="kk.js"></script>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search); let g = q.get("g") || "all", c = q.get("c") || "Όλες";
+  const cats = ["Όλες", ...new Set(KK_P.map(p=>p.cat))];
+  const fc = document.getElementById("fc");
+  function draw(){
+    document.querySelectorAll("#fg button").forEach(b=>b.classList.toggle("on", b.dataset.g===g));
+    fc.innerHTML = cats.map(x=>`<button class="${x===c?"on":""}">${x}</button>`).join("");
+    fc.querySelectorAll("button").forEach(b=>b.onclick=()=>{ c = b.textContent; draw(); });
+    let L = KK_P.filter(p=>(g==="all"||p.grp===g)&&(c==="Όλες"||p.cat===c));
+    const s = document.getElementById("sort").value; if(s==="lo") L.sort((a,b)=>a.pr-b.pr); if(s==="hi") L.sort((a,b)=>b.pr-a.pr);
+    document.getElementById("cnt").textContent = L.length + (L.length===1?" προϊόν":" προϊόντα");
+    document.getElementById("grid").innerHTML = L.map(KKcard).join("") || `<p class="small">Δεν βρέθηκαν προϊόντα με αυτά τα φίλτρα.</p>`; KKreveal();
+  }
+  document.querySelectorAll("#fg button").forEach(b=>b.onclick=()=>{ g = b.dataset.g; draw(); });
+  document.getElementById("sort").onchange = draw; draw();
+})();
+</script>
+</body>
+</html>
