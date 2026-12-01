@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "skg-socialmedia", name: "SKG Social Media", kind: "One-page site social media agency · growth simulator, before/after feed slider, caption lab, πακέτα με εναλλαγή μηνιαία/εξάμηνο (Θεσσαλονίκη)", created: "2026-12-01", instagram: "https://www.instagram.com/skg_socialmedia__/" },
   { slug: "kk-handmade", name: "K&K handmade & more", kind: "E-shop 4 σελίδων · βρεφικά & παιδικά, «2ο κομμάτι -50%» αυτόματα στο καλάθι, οδηγός μεγεθών, ραντεβού στο μαγαζί, αποστολές Ελλάδα/Κύπρο/Γερμανία (Εύοσμος)", created: "2026-11-30", instagram: "https://www.instagram.com/kkhandmadeandmore/" },
   { slug: "psychologos-rethymno", name: "Κατερίνα Παπαχρήστου · Ψυχολόγος", kind: "Site ψυχολόγου 6 σελίδων · άσκηση αναπνοής, ραντεβού σε 3 βήματα, ομαδικό παιχνίδι Τετάρτης, σκέψη της ημέρας (Ρέθυμνο)", created: "2026-11-30" },
   { slug: "ics", name: "ICS · Integrated Consulting Services", kind: "Site 18 σελίδων EN/ΕΛ/FR · προσφορές, ραντεβού, πληρωμές & ετήσιες συνδρομές, πύλη πελάτη, AI βοηθός", created: "2026-11-30" },
