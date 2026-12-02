@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Eutuxia Palace · Κέντρο δεξιώσεων στα Χανιά · Γάμος, Βάπτιση, Εκδηλώσεις</title>
+<meta name="description" content="Eutuxia Palace: χώρος δεξιώσεων και μουσικών εκδηλώσεων στα Χανιά. Γάμοι, βαπτίσεις, πάρτι. Ελέγξτε online τη διαθεσιμότητα της ημερομηνίας σας.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  OpenSite demo για το Eutuxia Palace (@eutuxiapalace), 02/12/2026.
+  Αληθινά: όνομα, «Χώρος δεξιώσεων και μουσικών εκδηλώσεων — Wedding Event Center», Χανιά, η ατάκα «Not just an entrance. A moment.»,
+  φωτογραφίες από τα posts του ίδιου και των συνεργατών που τον έχουν κάνει tag (Markisia Event, Two Sparrows Films, Fireworks CHQ,
+  DJ Damos Panagiotis, Mirage Occasions, Sarris Sweets, Manolis Arha, Georgia Frangedaki, Zita Alpha Photography).
+  Ενδεικτικά (.ph): διεύθυνση, τηλέφωνο, χωρητικότητα, παροχές, κλεισμένες ημερομηνίες (μοτίβο demo).
+  Σελίδες: demo, gallery, contact. Κοινά: ep.css, ep.js.
+-->
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ep-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ep.css">
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(60px,9vh,110px);overflow:hidden}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.8s ease,transform 9s linear}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,10,.55),rgba(13,11,10,.15) 35%,rgba(13,11,10,.92))}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{margin:20px 0 20px;max-width:13ch}
+.hero .lead{margin-bottom:32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin-top:34px}
+.dots i{width:28px;height:2px;background:rgba(255,255,255,.25);transition:background .4s}
+.dots i.on{background:var(--gold)}
+.avail{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center}
+@media(max-width:900px){.avail{grid-template-columns:1fr}}
+.avail h2{margin:18px 0 18px}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1000px){.events{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.events{grid-template-columns:1fr}}
+.ev{position:relative;aspect-ratio:3/4.2;overflow:hidden;display:flex;align-items:flex-end;padding:22px}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ev:hover img{transform:scale(1.06)}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,11,10,.9))}
+.ev div{position:relative;z-index:1}
+.ev b{display:block;font:300 30px/1.1 var(--serif)}
+.ev span{font-size:13.5px;color:var(--ivory2)}
+.moment{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+.moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.moment .q{position:relative;z-index:1;text-align:center;margin-inline:auto;max-width:900px;padding:0 18px}
+.moment .q p{font:italic 300 clamp(36px,6.4vw,84px)/1.1 var(--serif)}
+.space{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+@media(max-width:900px){.space{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:30px}
+.feats div{background:var(--bg);padding:22px}
+.feats b{display:block;font:300 34px/1 var(--serif);color:var(--gold2);margin-bottom:8px}
+.feats span{font-size:14px;color:var(--ivory2)}
+.stack{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 260px;gap:10px}
+.stack img{width:100%;height:100%;object-fit:cover}
+.stack img:first-child{grid-row:span 2}
+.vendors{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+@media(max-width:800px){.vendors{grid-template-columns:1fr 1fr}}
+.vendors a{background:var(--bg);padding:24px 20px;transition:background .3s}
+.vendors a:hover{background:var(--card)}
+.vendors b{display:block;font:300 21px/1.2 var(--serif)}
+.vendors span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(max-width:800px){.strip{grid-template-columns:repeat(3,1fr)}}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9)}
+.final{text-align:center;padding:clamp(70px,10vw,130px) 18px;background:radial-gradient(700px 360px at 50% 0%,rgba(216,184,120,.16),transparent 70%)}
+.final h2{max-width:18ch;margin:18px auto 18px}
+</style>
+</head>
+<body data-page="home">
+
+<section class="hero">
+  <div class="slides" id="slides">
+    <img class="on" src="img/first-dance.jpg" alt="Ο πρώτος χορός μέσα σε σπινθήρες στο Eutuxia Palace">
+    <img src="img/entrance.jpg" alt="Η είσοδος του ζευγαριού με τα πυροτεχνήματα">
+    <img src="img/hall-arch.jpg" alt="Η αίθουσα με λευκό στολισμό">
+    <img src="img/dancefloor.jpg" alt="Ο πρώτος χορός στην πίστα με καπνό">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow rv">Χανιά · Wedding & Event Center</span>
+    <h1 class="rv">Η μέρα σας. <em>Η στιγμή σας.</em></h1>
+    <p class="lead rv">Χώρος δεξιώσεων και μουσικών εκδηλώσεων στα Χανιά. Για τον γάμο, τη βάπτιση και τη γιορτή που θα θυμάστε για πάντα.</p>
+    <div class="ctas rv"><a class="btn btn-gold" href="#diathesimotita">Ελέγξτε την ημερομηνία σας</a><a class="btn btn-line" href="gallery.html">Δείτε στιγμές</a></div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="diathesimotita">
+  <div class="wrap avail">
+    <div class="rv">
+      <span class="eyebrow">Διαθεσιμότητα</span>
+      <h2>Είναι ελεύθερη <em>η ημερομηνία σας;</em></h2>
+      <p class="lead">Τα Σάββατα του καλοκαιριού κλείνουν πρώτα. Διαλέξτε μέρα και δείτε αμέσως αν είναι διαθέσιμη, χωρίς τηλέφωνα και αναμονή.</p>
+      <div class="ctas" style="margin-top:28px"><a class="btn btn-line" href="contact.html" id="goTour">Κλείστε ξενάγηση</a></div>
+      <p class="small ph" data-note="Συνδέεται με το πραγματικό πρόγραμμα του χώρου" style="margin-top:20px">Το ημερολόγιο ενημερώνεται αυτόματα με κάθε κράτηση.</p>
+    </div>
+    <div class="cal rv" id="cal"></div>
+  </div>
+</section>
+
+<section id="ekdiloseis" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:34px"><span class="eyebrow">Εκδηλώσεις</span><h2 style="margin-top:16px">Κάθε γιορτή έχει <em>τη δική της ατμόσφαιρα.</em></h2></div>
+    <div class="events">
+      <a class="ev rv" href="contact.html?t=wedding"><img src="img/first-dance.jpg" alt="Πρώτος χορός ζευγαριού με σπινθήρες" loading="lazy"><div><b>Γάμος</b><span>Από την είσοδο μέχρι τον τελευταίο χορό</span></div></a>
+      <a class="ev rv" href="contact.html?t=baptism"><img src="img/baptism.jpg" alt="Στολισμός βάπτισης σε ροζ καρό" loading="lazy"><div><b>Βάπτιση</b><span>Θεματικός στολισμός για τον μικρό πρωταγωνιστή</span></div></a>
+      <a class="ev rv" href="contact.html?t=party"><img src="img/party.jpg" alt="Πάρτι με DJ στη σκηνή" loading="lazy"><div><b>Πάρτι & μουσικές βραδιές</b><span>Σκηνή, ήχος, φώτα και πίστα</span></div></a>
+      <a class="ev rv" href="contact.html?t=corporate"><img src="img/tables.jpg" alt="Στρωμένα τραπέζια με κεριά" loading="lazy"><div><b>Εταιρικές εκδηλώσεις</b><span>Παρουσιάσεις, γιορτές, δείπνα</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="moment">
+  <img src="img/dancefloor.jpg" alt="" loading="lazy">
+  <div class="q rv"><span class="eyebrow" style="justify-content:center">Eutuxia Palace</span><p style="margin-top:20px">«Όχι απλώς μια είσοδος.<br><em>Μια στιγμή.</em>»</p></div>
+</section>
+
+<section id="xoros">
+  <div class="wrap space">
+    <div class="rv">
+      <span class="eyebrow">Ο χώρος</span>
+      <h2 style="margin:16px 0 16px">Φτιαγμένος για <em>να ξεχωρίζει</em> κάθε λεπτομέρεια.</h2>
+      <p class="lead">Πέτρινοι τοίχοι, λευκοί στολισμοί, κεριά στα τραπέζια και μια πίστα που ανάβει μόλις αρχίσει η μουσική.</p>
+      <div class="feats">
+        <div class="ph" data-note="Ενδεικτικό: χωρητικότητα"><b>500</b><span>καλεσμένοι</span></div>
+        <div><b>Πίστα</b><span>με επαγγελματικό ήχο και φωτισμό</span></div>
+        <div class="ph" data-note="Ενδεικτικό"><b>Parking</b><span>για τους καλεσμένους σας</span></div>
+        <div><b>Συνεργάτες</b><span>στολισμός, γλυκά, DJ, πυροτεχνήματα</span></div>
+      </div>
+    </div>
+    <div class="stack rv"><img src="img/hall-arch.jpg" alt="Λευκός στολισμός με αψίδα και πέτρινους τοίχους" loading="lazy"><img src="img/lilies.jpg" alt="Λευκά λουλούδια στην αίθουσα" loading="lazy"><img src="img/sweets.jpg" alt="Τραπέζι γλυκών" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="synergates" style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:30px"><span class="eyebrow">Συνεργάτες</span><h2 style="margin-top:16px">Οι άνθρωποι που <em>γέμισαν τον χώρο</em> με στιγμές.</h2></div>
+    <div class="vendors rv">
+      <a href="https://www.instagram.com/markisia_event/" target="_blank" rel="noopener"><span>Στολισμός</span><b>Markisia Event</b></a>
+      <a href="https://www.instagram.com/two_sparrows_films/" target="_blank" rel="noopener"><span>Video</span><b>Two Sparrows Films</b></a>
+      <a href="https://www.instagram.com/manolis_arha/" target="_blank" rel="noopener"><span>Φωτογραφία</span><b>Manolis Arha</b></a>
+      <a href="https://www.instagram.com/sarris_sweets/" target="_blank" rel="noopener"><span>Γλυκά</span><b>Sarris Sweets</b></a>
+      <a href="https://www.instagram.com/dj_damos_panagiotis/" target="_blank" rel="noopener"><span>DJ</span><b>Damos Panagiotis</b></a>
+      <a href="https://www.instagram.com/fireworks.chq/" target="_blank" rel="noopener"><span>Πυροτεχνήματα</span><b>Fireworks CHQ</b></a>
+      <a href="https://www.instagram.com/mirage.occasions/" target="_blank" rel="noopener"><span>Διοργάνωση</span><b>Mirage Occasions</b></a>
+      <a href="https://www.instagram.com/zitaalpha_photography/" target="_blank" rel="noopener"><span>Φωτογραφία</span><b>Zita Alpha</b></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px"><div><span class="eyebrow">Στιγμές</span><h2 style="margin-top:16px">Από τις γιορτές <em>που φιλοξενήσαμε</em></h2></div><a class="btn btn-line" href="gallery.html">Όλες οι στιγμές</a></div>
+    <div class="strip rv" id="strip">
+      <img src="img/entrance.jpg" alt="Είσοδος ζευγαριού" loading="lazy"><img src="img/couple-decor.jpg" alt="Ζευγάρι στον στολισμό" loading="lazy"><img src="img/hall-bw.jpg" alt="Η αίθουσα σε ασπρόμαυρο" loading="lazy"><img src="img/groom.jpg" alt="Ο γαμπρός" loading="lazy"><img src="img/baptism.jpg" alt="Στολισμός βάπτισης" loading="lazy"><img src="img/party.jpg" alt="Πάρτι" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <span class="eyebrow rv" style="justify-content:center">Το επόμενο βήμα</span>
+  <h2 class="rv">Ελάτε να δείτε τον χώρο <em>από κοντά.</em></h2>
+  <p class="lead rv" style="margin:0 auto 30px">Διαλέξτε ημερομηνία, κλείστε μια ξενάγηση και πάρτε μια προσφορά στα μέτρα της γιορτής σας.</p>
+  <div class="ctas rv" style="justify-content:center"><a class="btn btn-gold" href="contact.html">Ζητήστε προσφορά</a></div>
+</section>
+
+<script src="ep.js"></script>
+<script>
+(() => {
+  const S = [...document.querySelectorAll("#slides img")], D = [...document.querySelectorAll("#dots i")]; let i = 0;
+  setInterval(() => { S[i].classList.remove("on"); D[i].classList.remove("on"); i = (i+1) % S.length; S[i].classList.add("on"); D[i].classList.add("on"); }, 5200);
+  EPcalendar(document.getElementById("cal"), (d) => { document.getElementById("goTour").href = "contact.html?d=" + [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); document.getElementById("goTour").textContent = "Κλείστε ξενάγηση για αυτή τη μέρα"; });
+  EPlightbox("#strip img");
+})();
+</script>
+</body>
+</html>

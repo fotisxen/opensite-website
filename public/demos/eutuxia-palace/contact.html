@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Διαθεσιμότητα & προσφορά · Eutuxia Palace Χανιά</title>
+<meta name="description" content="Ελέγξτε τη διαθεσιμότητα της ημερομηνίας σας στο Eutuxia Palace στα Χανιά, κλείστε ξενάγηση και ζητήστε προσφορά για γάμο, βάπτιση ή εκδήλωση.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ep-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ep.css">
+<style>
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,50px);align-items:start}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.formbox{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(22px,3.4vw,38px);display:grid;gap:24px}
+.step{font:300 24px/1 var(--serif);display:flex;gap:12px;align-items:baseline}
+.step i{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.guests{display:flex;align-items:center;gap:16px}
+.guests output{font:300 34px/1 var(--serif);color:var(--gold2);min-width:70px}
+.guests input{flex:1}
+.picked{font-size:15px;color:var(--ivory2)}
+.picked b{color:var(--gold2);font-weight:400}
+</style>
+</head>
+<body data-page="contact">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Διαθεσιμότητα & προσφορά</span>
+  <h1>Ας ξεκινήσουμε <em>από την ημερομηνία.</em></h1>
+  <p class="lead">Διαλέξτε μέρα, πείτε μας τι γιορτάζετε και θα σας στείλουμε προσφορά. Ή κλείστε μια ξενάγηση για να δείτε τον χώρο από κοντά.</p>
+</div></header>
+<section style="padding-top:10px"><div class="wrap cgrid">
+  <div>
+    <div class="cal" id="cal"></div>
+    <p class="small ph" data-note="Συνδέεται με το πραγματικό πρόγραμμα" style="margin-top:14px">Οι κλεισμένες μέρες ενημερώνονται αυτόματα.</p>
+  </div>
+  <div class="formbox">
+    <p class="step"><i>01</i>Τι γιορτάζετε;</p>
+    <div class="chips" id="type"><button data-t="wedding" class="on">Γάμος</button><button data-t="baptism">Βάπτιση</button><button data-t="party">Πάρτι</button><button data-t="corporate">Εταιρική εκδήλωση</button></div>
+    <p class="picked" id="picked">Ημερομηνία: <b>διαλέξτε στο ημερολόγιο</b></p>
+    <div class="field"><span>Καλεσμένοι</span><div class="guests"><output id="gv">200</output><input type="range" id="g" min="30" max="500" step="10" value="200"></div></div>
+    <p class="step"><i>02</i>Τι θέλετε να κάνουμε;</p>
+    <div class="chips" id="want"><button class="on" data-w="offer">Προσφορά</button><button data-w="tour">Ξενάγηση στον χώρο</button><button data-w="both">Και τα δύο</button></div>
+    <p class="step"><i>03</i>Τα στοιχεία σας</p>
+    <div class="row2"><label class="field"><span>Ονοματεπώνυμο</span><input id="n" autocomplete="name"></label><label class="field"><span>Κινητό</span><input id="t" inputmode="tel" autocomplete="tel"></label></div>
+    <label class="field"><span>Email</span><input id="e" type="email" autocomplete="email"></label>
+    <label class="field"><span>Κάτι που θέλετε να ξέρουμε (προαιρετικό)</span><textarea id="m" rows="2" placeholder="π.χ. θέλουμε στολισμό σε λευκό & χρυσό"></textarea></label>
+    <button class="btn btn-gold" id="go">Αποστολή αιτήματος</button>
+    <div class="okbox" id="ok"></div>
+  </div>
+</div></section>
+<script src="ep.js"></script>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search); let date = null, type = q.get("t") || "wedding", want = "offer";
+  const T = {wedding:"γάμο",baptism:"βάπτιση",party:"πάρτι",corporate:"εταιρική εκδήλωση"};
+  const setChips = (id, attr, val) => document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset[attr]===val));
+  setChips("type","t",type);
+  document.querySelectorAll("#type button").forEach(b => b.onclick = () => { type = b.dataset.t; setChips("type","t",type); });
+  document.querySelectorAll("#want button").forEach(b => b.onclick = () => { want = b.dataset.w; setChips("want","w",want); });
+  const g = document.getElementById("g"); g.oninput = () => document.getElementById("gv").textContent = g.value;
+  EPcalendar(document.getElementById("cal"), (d, s) => { date = s; document.getElementById("picked").innerHTML = `Ημερομηνία: <b>${s}</b>`; });
+  document.getElementById("go").onclick = () => { const ok = document.getElementById("ok");
+    if(!date){ ok.textContent = "Διαλέξτε πρώτα ημερομηνία στο ημερολόγιο."; ok.classList.add("on"); return; }
+    if(!document.getElementById("n").value.trim() || document.getElementById("t").value.replace(/\D/g,"").length<10){ ok.textContent = "Συμπληρώστε όνομα και κινητό."; ok.classList.add("on"); return; }
+    ok.innerHTML = `✦ <b>Σας ευχαριστούμε!</b> Λάβαμε το αίτημά σας για ${T[type]}, ${date}, περίπου ${g.value} καλεσμένοι. Θα σας απαντήσουμε με email ή τηλεφωνικά μέσα σε 24 ώρες.<br><span class="small">(demo: δεν στέλνεται τίποτα)</span>`; ok.classList.add("on"); };
+})();
+</script>
+</body>
+</html>

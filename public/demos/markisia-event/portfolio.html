@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf8f3">
+<title>Έργα · Γάμοι, βαπτίσεις, πάρτι · Markisia Event Χανιά</title>
+<meta name="description" content="Στολισμοί γάμων, βαπτίσεων και πάρτι από τη Markisia Event στα Χανιά.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("mk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="mk.css">
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.pc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.pc img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pc div{padding:16px 18px 18px}
+.pc b{display:block;font:400 22px/1.2 var(--serif)}
+.pc span{font-size:13.5px;color:var(--ink2)}
+.pc .cr{display:block;margin-top:6px;font-size:12px;letter-spacing:.04em;color:var(--sage)}
+</style>
+</head>
+<body data-page="portfolio">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Έργα</span>
+  <h1>Ιστορίες που <em>στολίσαμε.</em></h1>
+  <p class="lead">Πατήστε σε μια φωτογραφία για να τη δείτε μεγάλη. Κάθε ιστορία έχει πίσω της ένα ζευγάρι, μια οικογένεια και πολλή αγάπη.</p>
+</div></header>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="chips" id="f" style="margin-bottom:24px"><button data-c="all" class="on">Όλα</button><button data-c="wedding">Γάμοι</button><button data-c="baptism">Βαπτίσεις</button><button data-c="party">Πάρτι</button></div>
+  <div class="pgrid" id="g"></div>
+</div></section>
+<script src="mk.js"></script>
+<script>
+(() => {
+  const P = [
+    ["flower-arch.jpg","wedding","Timeless beauty. Endless love.","Λευκή αψίδα λουλουδιών στην εκκλησία","Photo @zitaalpha_photography"],
+    ["kalliopi.jpg","baptism","Η βάπτιση της Καλλιόπης · Made with love","Ροζ καρό, μπορντό μπαλόνια, χειροποίητο όνομα","Venue @eutuxiapalace · Sweet @sarris_sweets"],
+    ["forest.jpg","baptism","Τα ζωάκια του δάσους","Το θέμα του Μανούσου, με σκηνή-teepee","Sweet @sarris_sweets"],
+    ["white-gold.jpg","wedding","Για σένα θα έκανα τα πάντα","Λευκό ύφασμα, χρυσά κλουβιά, κεριά","Venue @eutuxiapalace"],
+    ["andreas-eva.jpg","wedding","Αντρέας & Εύα","Πάνελ με τα ονόματα και χρυσές λεπτομέρειες","Photo @manolis_arha · Venue @eutuxiapalace"],
+    ["sweets.jpg","baptism","Καλώς ήρθατε στη βάπτισή μου","Τραπέζι γλυκών με ροζ λεπτομέρειες","Markisia Event"],
+    ["church.jpg","baptism","Γιάννης & Ελεάνα και ο μικρός Μανούσος","Στολισμός εκκλησίας","Photo @georgiafrangedaki"],
+    ["sparklers.jpg","wedding","A day to remember","Ο πρώτος χορός","Photo @zitaalpha_photography · Venue @eutuxiapalace"],
+    ["mirror-sign.jpg","wedding","Λευτέρης & Μαρία","Καθρέφτης καλωσορίσματος","Venue @ktima_neratzia · Photo @daskalakisphotography"],
+    ["logo-hall.jpg","wedding","White blooms. Golden details.","Η αίθουσα έτοιμη","Video & photos @manolis_arha"],
+    ["phonebooth.jpg","wedding","G&M","Η φωτογραφική γωνιά των ευχών","Venue @eutuxiapalace"],
+    ["car.jpg","wedding","Some moments…","Λεπτομέρειες στο αυτοκίνητο της νύφης","Photos @daskalakisphotography"]
+  ];
+  let c = new URLSearchParams(location.search).get("c") || "all"; const g = document.getElementById("g");
+  const draw = () => { document.querySelectorAll("#f button").forEach(b=>b.classList.toggle("on", b.dataset.c===c));
+    g.innerHTML = P.filter(p=>c==="all"||p[1]===c).map(p=>`<article class="pc rv"><img src="img/${p[0]}" alt="${p[2]}" loading="lazy"><div><b>${p[2]}</b><span>${p[3]}</span><span class="cr">${p[4]}</span></div></article>`).join(""); MKreveal(); MKlightbox("#g img"); };
+  document.querySelectorAll("#f button").forEach(b => b.onclick = () => { c = b.dataset.c; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

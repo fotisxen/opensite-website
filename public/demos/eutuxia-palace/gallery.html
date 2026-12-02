@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b0a">
+<title>Στιγμές · Γάμοι, βαπτίσεις, πάρτι · Eutuxia Palace Χανιά</title>
+<meta name="description" content="Φωτογραφίες από γάμους, βαπτίσεις και πάρτι στο Eutuxia Palace στα Χανιά.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ep-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ep.css">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.masonry{columns:3 280px;column-gap:10px}
+.masonry figure{break-inside:avoid;margin:0 0 10px;position:relative;overflow:hidden}
+.masonry img{width:100%;transition:transform 1s var(--ease)}
+.masonry figure:hover img{transform:scale(1.04)}
+.masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(180deg,transparent,rgba(13,11,10,.85));font-size:13.5px;color:var(--ivory2)}
+.masonry figcaption b{display:block;font:300 19px/1.2 var(--serif);color:var(--ivory)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,60px);align-items:center;margin-top:90px}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover}
+</style>
+</head>
+<body data-page="gallery">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Στιγμές</span>
+  <h1>Γιορτές που <em>έγιναν αναμνήσεις.</em></h1>
+  <p class="lead">Λίγες από τις βραδιές που φιλοξενήσαμε. Πατήστε σε μια φωτογραφία για να τη δείτε μεγάλη.</p>
+</div></header>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="chips filters" id="f"><button class="on" data-c="all">Όλες</button><button data-c="wedding">Γάμοι</button><button data-c="baptism">Βαπτίσεις</button><button data-c="party">Πάρτι</button><button data-c="space">Ο χώρος</button></div>
+  <div class="masonry" id="g"></div>
+  <div class="story rv">
+    <img src="img/first-dance.jpg" alt="Πρώτος χορός ζευγαριού με σπινθήρες" loading="lazy">
+    <div><span class="eyebrow">Ιστορία γάμου</span><h2 style="margin:16px 0">Ανδρέας & Εύα</h2>
+      <p class="lead">Λευκά λουλούδια, χρυσές λεπτομέρειες και ένας πρώτος χορός μέσα σε σπινθήρες. Στολισμός από τη Markisia Event.</p>
+      <p class="small ph" data-note="Κάθε γάμος μπορεί να έχει δική του σελίδα-ιστορία" style="margin-top:16px">Κάθε γάμος μπορεί να έχει τη δική του σελίδα, για να τη μοιραστεί το ζευγάρι.</p></div>
+  </div>
+</div></section>
+<script src="ep.js"></script>
+<script>
+(() => {
+  const G = [
+    ["entrance.jpg","wedding","Η είσοδος","Πυροτεχνήματα και φως για το ζευγάρι"],
+    ["hall-arch.jpg","space","Λευκή αψίδα","Στολισμός Markisia Event"],
+    ["first-dance.jpg","wedding","Ο πρώτος χορός","Ανδρέας & Εύα"],
+    ["baptism.jpg","baptism","Η βάπτιση της Καλλιόπης","Στολισμός Markisia Event"],
+    ["dancefloor.jpg","party","Η πίστα","Καπνός, φώτα, μουσική"],
+    ["couple-decor.jpg","wedding","Ανδρέας & Εύα","Venue: Eutuxia Palace"],
+    ["tables.jpg","space","Τα τραπέζια","Κεριά και λεπτομέρειες"],
+    ["sweets.jpg","baptism","Τραπέζι γλυκών","Γλυκά Sarris Sweets"],
+    ["party.jpg","party","Live DJ set","DJ Damos Panagiotis"],
+    ["hall-bw.jpg","wedding","White blooms, golden details","Foto & video Manolis Arha"],
+    ["lilies.jpg","space","Λευκά λουλούδια","Στολισμός Mirage Occasions"],
+    ["groom.jpg","wedding","Ο γαμπρός","Λίγο πριν την είσοδο"]
+  ];
+  let c = "all"; const g = document.getElementById("g");
+  function draw(){ g.innerHTML = G.filter(x=>c==="all"||x[1]===c).map(x=>`<figure><img src="img/${x[0]}" alt="${x[2]}" loading="lazy"><figcaption><b>${x[2]}</b>${x[3]}</figcaption></figure>`).join(""); EPlightbox("#g img"); }
+  document.querySelectorAll("#f button").forEach(b => b.onclick = () => { document.querySelectorAll("#f button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); c = b.dataset.c; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

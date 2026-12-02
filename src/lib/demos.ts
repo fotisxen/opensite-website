@@ -10,6 +10,8 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "eutuxia-palace", name: "Eutuxia Palace", kind: "Κέντρο δεξιώσεων 3 σελίδων · έλεγχος διαθεσιμότητας ημερομηνίας, αίτημα προσφοράς & ξενάγησης, στιγμές με φίλτρα, συνεργάτες (Χανιά)", created: "2026-12-02", instagram: "https://www.instagram.com/eutuxiapalace/" },
+  { slug: "markisia-event", name: "Markisia Event", kind: "Στολισμός εκδηλώσεων 3 σελίδων · «Σχεδίασε τη γιορτή σου» με ζωντανό moodboard, θέματα, έργα με credits, μπομπονιέρες/λαμπάδες (Χανιά)", created: "2026-12-02", instagram: "https://www.instagram.com/markisia_event/" },
   { slug: "skg-socialmedia", name: "SKG Social Media", kind: "One-page site social media agency · growth simulator, before/after feed slider, caption lab, πακέτα με εναλλαγή μηνιαία/εξάμηνο (Θεσσαλονίκη)", created: "2026-12-01", instagram: "https://www.instagram.com/skg_socialmedia__/" },
   { slug: "kk-handmade", name: "K&K handmade & more", kind: "E-shop 4 σελίδων · βρεφικά & παιδικά, «2ο κομμάτι -50%» αυτόματα στο καλάθι, οδηγός μεγεθών, ραντεβού στο μαγαζί, αποστολές Ελλάδα/Κύπρο/Γερμανία (Εύοσμος)", created: "2026-11-30", instagram: "https://www.instagram.com/kkhandmadeandmore/" },
   { slug: "psychologos-rethymno", name: "Κατερίνα Παπαχρήστου · Ψυχολόγος", kind: "Site ψυχολόγου 6 σελίδων · άσκηση αναπνοής, ραντεβού σε 3 βήματα, ομαδικό παιχνίδι Τετάρτης, σκέψη της ημέρας (Ρέθυμνο)", created: "2026-11-30" },

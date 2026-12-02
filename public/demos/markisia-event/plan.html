@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf8f3">
+<title>Σχεδίασε τη γιορτή σου · Markisia Event Χανιά</title>
+<meta name="description" content="Διάλεξε εκδήλωση, θέμα και χρώματα, φτιάξε το moodboard σου και πάρε πρόταση στολισμού από τη Markisia Event στα Χανιά.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("mk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="mk.css">
+<style>
+.pl{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,50px);align-items:start}
+@media(max-width:940px){.pl{grid-template-columns:1fr}}
+.steps{display:grid;gap:30px}
+.st h3{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+.st h3 i{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--sage)}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.styles{grid-template-columns:1fr 1fr}}
+.styles button{border-radius:18px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:left;transition:box-shadow .2s}
+.styles button img{width:100%;aspect-ratio:1;object-fit:cover}
+.styles button span{display:block;padding:10px 12px;font:400 16px/1.25 var(--serif)}
+.styles button.on{box-shadow:0 0 0 3px var(--ink)}
+.styles .custom{display:grid;place-items:center;aspect-ratio:1;background:var(--paper);font:400 40px/1 var(--serif);color:var(--ink2)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.sw button.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#3a3430;text-shadow:0 0 3px #fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.mood{position:sticky;top:100px;background:#fff;border-radius:26px;padding:20px;box-shadow:0 1px 0 var(--line),0 40px 70px -50px rgba(58,52,48,.5)}
+.mood .img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--paper)}
+.mood .img img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.mood .img .stamp{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 13px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mood h3{margin:16px 0 6px}
+.mood .pal{display:flex;gap:6px;margin:10px 0}
+.mood .pal i{flex:1;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.mood ul{list-style:none;display:grid;gap:6px;font-size:14.5px;margin:12px 0}
+.mood ul li::before{content:"✦ ";color:var(--rose)}
+.mood .empty{color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body data-page="plan">
+<header class="phead"><div class="wrap">
+  <span class="eyebrow">Σχεδίασε τη γιορτή σου</span>
+  <h1>Φτιάξε το moodboard σου <em>σε 2 λεπτά.</em></h1>
+  <p class="lead">Διάλεξε εκδήλωση, ύφος και χρώματα. Βλέπεις δεξιά πώς δένουν όλα μαζί, και μας το στέλνεις για πρόταση στολισμού.</p>
+</div></header>
+<section style="padding-top:10px"><div class="wrap pl">
+  <div class="steps">
+    <div class="st"><h3><i>01</i>Τι γιορτάζουμε;</h3><div class="chips" id="type"><button data-v="Γάμος">Γάμος</button><button data-v="Βάπτιση">Βάπτιση</button><button data-v="Πάρτι / γενέθλια">Πάρτι / γενέθλια</button><button data-v="Gender reveal">Gender reveal</button></div></div>
+    <div class="st"><h3><i>02</i>Ποιο ύφος σού αρέσει;</h3><div class="styles" id="style"></div></div>
+    <div class="st"><h3><i>03</i>Χρώματα</h3><div class="sw" id="cols"></div><p class="small" style="margin-top:8px">Διάλεξε έως 4.</p></div>
+    <div class="st"><h3><i>04</i>Τι θα θέλατε;</h3><div class="chips" id="extras"></div></div>
+    <div class="st"><h3><i>05</i>Πότε και πού;</h3>
+      <div class="row2"><label class="field"><span>Ημερομηνία</span><input type="date" id="d"></label><label class="field"><span>Χώρος</span><select id="v"><option>Eutuxia Palace</option><option>Κτήμα Νεράτζια</option><option>Εκκλησία & δεξίωση αλλού</option><option>Σπίτι / κήπος</option><option>Δεν έχουμε ακόμα</option></select></label></div>
+      <label class="field" style="margin-top:12px"><span>Περίπου πόσοι καλεσμένοι</span><select id="g"><option>έως 50</option><option>50–150</option><option selected>150–300</option><option>300+</option></select></label>
+    </div>
+    <div class="st"><h3><i>06</i>Τα στοιχεία σας</h3>
+      <div class="row2"><label class="field"><span>Ονοματεπώνυμο</span><input id="n" autocomplete="name"></label><label class="field"><span>Κινητό</span><input id="t" inputmode="tel" autocomplete="tel"></label></div>
+      <label class="field" style="margin-top:12px"><span>Κάτι ακόμα; (προαιρετικό)</span><textarea id="m" rows="2" placeholder="π.χ. το όνομα του μωρού, μια ιδέα που είδατε…"></textarea></label>
+      <button class="btn btn-rose" id="go" style="margin-top:16px;width:100%">Στείλε το moodboard μου</button>
+      <div class="okbox" id="ok"></div>
+    </div>
+  </div>
+  <aside class="mood" id="mood">
+    <div class="img"><img id="mImg" src="img/white-gold.jpg" alt="Moodboard"><span class="stamp" id="mType">Η γιορτή σου</span></div>
+    <h3 id="mStyle">Διάλεξε ύφος</h3>
+    <div class="pal" id="mPal"></div>
+    <ul id="mList"></ul>
+    <p class="empty" id="mEmpty">Όσα διαλέγεις αριστερά εμφανίζονται εδώ.</p>
+  </aside>
+</div></section>
+<script src="mk.js"></script>
+<script>
+(() => {
+  const STY = [["white","White & Gold","white-gold.jpg",["#ffffff","#efe6d6","#c8a96a"]],["pink","Pink gingham","kalliopi.jpg",["#f4c6cf","#b3324c","#ffffff"]],["forest","Ζωάκια του δάσους","forest.jpg",["#d9c3a0","#9a7b55","#e7e1d4"]],["romantic","Λευκά λουλούδια","flower-arch.jpg",["#ffffff","#e9efe6","#a7b59f"]],["glam","Glam βραδιά","sparklers.jpg",["#1d1a18","#c8a96a","#f3ede2"]],["custom","Κάτι δικό μου","",[]]];
+  const COLS = ["#ffffff","#efe6d6","#c8a96a","#f4c6cf","#b3324c","#a7c4dd","#a7b59f","#9a7b55","#1d1a18","#e9cfc8"];
+  const EXTRA = ["Αψίδα / backdrop","Τραπέζι γλυκών","Λουλούδια τραπεζιών","Φωτογραφική γωνιά","Όνομα σε πάνελ / καθρέφτη","Μπομπονιέρες","Λαμπάδα","Βαπτιστικά","Μπαλόνια","Μαρτάκια"];
+  const q = new URLSearchParams(location.search);
+  const st = { type: q.get("t")==="reveal" ? "Gender reveal" : null, style: q.get("s") || null, cols: [], extras: [] };
+  const P = {bomboniera:"Μπομπονιέρες",lampada:"Λαμπάδα",baptistika:"Βαπτιστικά",martakia:"Μαρτάκια"}; if(P[q.get("p")]) st.extras.push(P[q.get("p")]);
+  const S = STY.find(s=>s[0]===st.style); if(S) st.cols = S[3].slice();
+  const $ = s => document.querySelector(s);
+  function draw(){
+    document.querySelectorAll("#type button").forEach(b=>{ b.classList.toggle("on", b.dataset.v===st.type); b.onclick = () => { st.type = b.dataset.v; draw(); }; });
+    $("#style").innerHTML = STY.map(s=>`<button data-s="${s[0]}" class="${s[0]===st.style?"on":""}">${s[2]?`<img src="img/${s[2]}" alt="" loading="lazy">`:`<div class="custom">+</div>`}<span>${s[1]}</span></button>`).join("");
+    document.querySelectorAll("#style button").forEach(b=>b.onclick=()=>{ st.style = b.dataset.s; const s = STY.find(x=>x[0]===st.style); if(s[3].length) st.cols = s[3].slice(); draw(); });
+    $("#cols").innerHTML = COLS.map(c=>`<button data-c="${c}" style="background:${c}" class="${st.cols.includes(c)?"on":""}" aria-label="χρώμα ${c}"></button>`).join("");
+    document.querySelectorAll("#cols button").forEach(b=>b.onclick=()=>{ const c=b.dataset.c; st.cols = st.cols.includes(c) ? st.cols.filter(x=>x!==c) : (st.cols.length<4 ? [...st.cols,c] : st.cols); draw(); });
+    $("#extras").innerHTML = EXTRA.map(e=>`<button class="${st.extras.includes(e)?"on":""}">${e}</button>`).join("");
+    document.querySelectorAll("#extras button").forEach(b=>b.onclick=()=>{ const e=b.textContent; st.extras = st.extras.includes(e) ? st.extras.filter(x=>x!==e) : [...st.extras,e]; draw(); });
+    const s = STY.find(x=>x[0]===st.style);
+    if(s && s[2]) $("#mImg").src = "img/"+s[2];
+    $("#mType").textContent = st.type || "Η γιορτή σου";
+    $("#mStyle").textContent = s ? s[1] : "Διάλεξε ύφος";
+    $("#mPal").innerHTML = st.cols.map(c=>`<i style="background:${c}"></i>`).join("");
+    const L = [...st.extras, $("#d").value ? "Ημερομηνία: "+new Date($("#d").value+"T12:00").toLocaleDateString("el-GR",{day:"numeric",month:"long",year:"numeric"}) : null, "Χώρος: "+$("#v").value, "Καλεσμένοι: "+$("#g").value].filter(Boolean);
+    $("#mList").innerHTML = L.map(x=>`<li>${x}</li>`).join("");
+    $("#mEmpty").style.display = (st.type||st.style||st.cols.length||st.extras.length) ? "none" : "block";
+  }
+  ["#d","#v","#g"].forEach(id => document.querySelector(id).addEventListener("change", draw));
+  draw();
+  $("#go").onclick = () => { const ok = $("#ok");
+    if(!st.type){ ok.textContent = "Διάλεξε πρώτα τι γιορτάζουμε."; ok.classList.add("on"); return; }
+    if(!$("#n").value.trim() || $("#t").value.replace(/\D/g,"").length<10){ ok.textContent = "Συμπλήρωσε όνομα και κινητό."; ok.classList.add("on"); return; }
+    ok.innerHTML = `🤍 <b>Σε ευχαριστούμε!</b> Λάβαμε το moodboard σου για ${st.type.toLowerCase()}. Θα σου στείλουμε πρόταση στολισμού με email ή θα σε πάρουμε τηλέφωνο.<br><span class="small">(demo: δεν στέλνεται τίποτα)</span>`; ok.classList.add("on"); };
+})();
+</script>
+</body>
+</html>
