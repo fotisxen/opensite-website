@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f4ef">
+<title>Ραντεβού · Δωροθέα Λαζαρίδου · Ψυχοθεραπεία Θεσσαλονίκη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Didact+Gothic&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("dl-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="dl.css">
+<style>
+.ct{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+.box{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 var(--line)}
+.prog{display:flex;gap:8px;margin-bottom:22px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog i.on{background:var(--sage)}
+.step{display:none;flex-direction:column;gap:16px}.step.on{display:flex}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .pic{aspect-ratio:1}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font:500 19px/1.3 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--sage)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:8px;color:var(--ink2);font-size:15px}
+</style>
+</head>
+<body data-page="contact">
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow">Ραντεβού</span>
+    <h1>Ας γνωριστούμε, <em>χωρίς πίεση.</em></h1>
+    <p class="lead" style="margin-top:12px">Τρία μικρά βήματα. Δεν χρειάζεται να εξηγήσετε τίποτα εδώ· θα τα πούμε από κοντά. Θα επικοινωνήσω μαζί σας διακριτικά, όπως μου πείτε.</p>
+  </div>
+</section>
+<section style="padding-top:10px">
+  <div class="wrap ct">
+    <div class="box">
+      <div class="prog"><i class="on"></i><i></i><i></i></div>
+      <div class="step on" data-s="0"><h3>1. Τι θα σας βοηθούσε;</h3><div class="opts" data-k="type"><button class="opt" data-v="Ατομική ψυχοθεραπεία"><b>Ατομικά</b><small>για εμένα</small></button><button class="opt" data-v="Συνεδρία ζεύγους"><b>Ως ζευγάρι</b><small>για τη σχέση μας</small></button><button class="opt" data-v="Ομάδα ενηλίκων"><b>Ομάδα</b><small>με άλλους ανθρώπους</small></button><button class="opt" data-v="Δεν είμαι σίγουρος/η"><b>Δεν είμαι σίγουρος/η</b><small>θα το δούμε μαζί</small></button></div></div>
+      <div class="step" data-s="1"><h3>2. Πώς και πότε;</h3><div class="opts" data-k="mode"><button class="opt" data-v="Δια ζώσης"><b>Δια ζώσης</b><small>Βίκτωρος Ουγκώ 14</small></button><button class="opt" data-v="Online"><b>Online</b><small>με βιντεοκλήση</small></button></div><div class="opts" data-k="time"><button class="opt" data-v="Πρωινές ώρες"><b>Πρωί</b><small>έως 14:00</small></button><button class="opt" data-v="Απογευματινές ώρες"><b>Απόγευμα</b><small>μετά τις 16:00</small></button></div></div>
+      <div class="step" data-s="2"><h3>3. Πώς να σας βρω;</h3>
+        <label class="field"><span>Όνομα (ή μόνο μικρό όνομα)</span><input id="n" autocomplete="given-name"></label>
+        <label class="field"><span>Κινητό ή email</span><input id="c"></label>
+        <label class="field"><span>Πώς προτιμάτε να επικοινωνήσω;</span><select id="p"><option>Τηλεφωνικά</option><option>Με SMS πρώτα</option><option>Με email</option></select></label>
+        <label style="display:flex;gap:10px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="g"> Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να επικοινωνήσουμε (GDPR).</label>
+        <p class="err" id="e"></p></div>
+      <div class="nav2"><button class="btn btn-line" id="b" style="visibility:hidden">← Πίσω</button><button class="btn btn-sage" id="f">Συνέχεια →</button></div>
+    </div>
+    <aside class="side">
+      <div class="pic"><img src="img/clock.jpg" alt="Τραπεζάκι με ρολόι στον χώρο συνεδριών" loading="lazy"></div>
+      <div class="box" style="padding:22px"><p><b>Βίκτωρος Ουγκώ 14</b><br>Θεσσαλονίκη 546 24</p><p style="margin-top:8px"><a href="tel:+302310533705">2310 533 705</a><br><a href="mailto:doralaz.therapy@gmail.com">doralaz.therapy@gmail.com</a></p></div>
+    </aside>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap faq" style="max-width:820px">
+    <span class="eyebrow">Συχνές ερωτήσεις</span>
+    <h2 style="margin:12px 0 16px">Πριν την <em>πρώτη συνάντηση</em>.</h2>
+    <details open><summary>Ό,τι πω μένει μεταξύ μας;</summary><p>Ναι. Η εχεμύθεια είναι η βάση της ψυχοθεραπείας, με τις μόνες εξαιρέσεις που ορίζει ο νόμος για άμεσο κίνδυνο.</p></details>
+    <details><summary>Πόσο διαρκεί μια συνεδρία;</summary><p class="ph" data-note="Ενδεικτικό: να επιβεβαιωθεί">Συνήθως 50 λεπτά, μία φορά την εβδομάδα. Τον ρυθμό τον βρίσκουμε μαζί.</p></details>
+    <details><summary>Γίνονται συνεδρίες online;</summary><p>Ναι, για όσους δεν μένουν στη Θεσσαλονίκη ή προτιμούν να συναντιόμαστε από το σπίτι τους.</p></details>
+    <details><summary>Τι είναι η συστημική θεραπεία;</summary><p>Μια προσέγγιση που βλέπει τον άνθρωπο μέσα στις σχέσεις του (σύντροφο, οικογένεια, εργασία) και πώς αυτές επηρεάζουν το πώς νιώθει.</p></details>
+  </div>
+</section>
+<script src="dl.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const A = {}; let s = 0;
+$$(".opts").forEach(o => o.querySelectorAll(".opt").forEach(b => b.onclick = () => { o.querySelectorAll(".opt").forEach(x=>x.classList.remove("on")); b.classList.add("on"); A[o.dataset.k] = b.dataset.v; }));
+const go = n => { s = n; $$(".step").forEach((x,i)=>x.classList.toggle("on",i===s)); $$(".prog i").forEach((x,i)=>x.classList.toggle("on",i<=s)); $("#b").style.visibility = s ? "visible" : "hidden"; $("#f").textContent = s===2 ? "Αποστολή" : "Συνέχεια →"; };
+$("#b").onclick = () => go(s-1);
+$("#f").onclick = () => {
+  if(s===0 && !A.type){ DLtoast("Διαλέξτε μία επιλογή · ή «Δεν είμαι σίγουρος/η»"); return; }
+  if(s===1 && !A.mode){ DLtoast("Δια ζώσης ή online;"); return; }
+  if(s<2){ go(s+1); return; }
+  const n = $("#n").value.trim(), c = $("#c").value.trim();
+  if(!n || c.length < 6){ $("#e").textContent = "Συμπληρώστε όνομα και τρόπο επικοινωνίας."; return; }
+  if(!$("#g").checked){ $("#e").textContent = "Χρειάζεται η συγκατάθεσή σας για να επικοινωνήσω."; return; }
+  document.querySelector(".box").innerHTML = `<div style="text-align:center;padding:24px 4px"><span class="eyebrow">Ευχαριστώ</span><h2 style="margin:14px 0">Θα τα πούμε σύντομα, ${n.split(" ")[0].replace(/[<>&]/g,"")}.</h2><p class="lead" style="margin:0 auto">${A.type} · ${A.mode}${A.time?" · "+A.time:""}</p><p class="small" style="margin-top:14px">Θα επικοινωνήσω μαζί σας ${$("#p").value.toLowerCase()} μέσα σε 1–2 εργάσιμες. (demo: δεν στέλνεται τίποτα)</p></div>`; };
+})();
+</script>
+</body>
+</html>
