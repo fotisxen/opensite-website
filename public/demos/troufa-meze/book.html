@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110e">
+<title>Κράτηση τραπεζιού · Τρούφα Μεζεδοπωλείο Εύοσμος</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("tr-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="tr.css">
+<style>
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 1px 0 var(--line)}
+.form .full{grid-column:1/-1}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slots button{border:1px solid var(--line);border-radius:999px;padding:9px 0;font-weight:600;font-size:14px}
+.slots button.on{background:var(--bk);color:var(--gold2);border-color:var(--bk)}
+.slots button:disabled{opacity:.35;text-decoration:line-through}
+.pre{background:var(--bk);color:var(--cream);border-radius:22px;padding:22px}
+.pre ul{list-style:none;margin-top:10px}
+.pre li{display:flex;justify-content:space-between;border-bottom:1px dashed #3a3029;padding:6px 0;font-size:15px}
+.map{border-radius:16px;overflow:hidden;margin-top:14px}
+.map iframe{width:100%;height:240px;border:0}
+</style>
+</head>
+<body data-page="book">
+<section class="phero"><img class="bg" src="img/interior-sign.jpg" alt=""><div class="wrap"><span class="kick">Κράτηση</span><h1 style="margin-top:12px">Οι όμορφες στιγμές <i>ξεκινούν από μια κράτηση.</i></h1></div></section>
+<section class="sec" style="padding-top:40px">
+  <div class="wrap bk">
+    <form class="form" id="f" novalidate>
+      <label class="field"><span>Ημερομηνία</span><input type="date" id="d"></label>
+      <label class="field"><span>Άτομα</span><select id="p"></select></label>
+      <div class="field full"><span>Ώρα</span><div class="slots" id="s"></div><p class="small ph" data-note="Στο κανονικό site: πραγματική διαθεσιμότητα">Οι διαγραμμένες ώρες είναι ήδη γεμάτες.</p></div>
+      <label class="field"><span>Ονοματεπώνυμο</span><input id="n" autocomplete="name"></label>
+      <label class="field"><span>Κινητό</span><input id="m" inputmode="tel"></label>
+      <label class="field full"><span>Σχόλιο</span><input id="x" placeholder="π.χ. γενέθλια, θέση δίπλα στο παράθυρο"></label>
+      <p class="err full" id="e"></p>
+      <button class="btn btn-gold full" type="submit">Κλείσε το τραπέζι</button>
+    </form>
+    <aside>
+      <div class="pre" id="pre"></div>
+      <div class="map"><iframe title="Χάρτης: Ολυμπιάδος 101, Εύοσμος" loading="lazy" src="https://maps.google.com/maps?q=%CE%9F%CE%BB%CF%85%CE%BC%CF%80%CE%B9%CE%AC%CE%B4%CE%BF%CF%82%20101%2C%20%CE%95%CF%8D%CE%BF%CF%83%CE%BC%CE%BF%CF%82&z=16&output=embed"></iframe></div>
+      <p style="margin-top:12px">Ολυμπιάδος 101, Εύοσμος · <a href="tel:+302314070032"><b>2314 070 032</b></a></p>
+    </aside>
+  </div>
+</section>
+<script src="tr.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s); let t = null, pre = null; try{ pre = JSON.parse(localStorage.getItem("tr-pre")||"null"); }catch(e){}
+const d = new Date(); $("#d").value = d.toISOString().slice(0,10); $("#d").min = $("#d").value;
+$("#p").innerHTML = Array.from({length:15},(_,i)=>i+2).map(n=>`<option value="${n}">${n} άτομα</option>`).join(""); $("#p").value = pre ? Math.min(16, pre.n) : 4;
+const slots = () => { const seed = +$("#d").value.slice(-2); $("#s").innerHTML = ["13:30","14:00","14:30","15:00","20:00","20:30","21:00","21:30","22:00","22:30"].map((h,i)=>`<button type="button" ${(i+seed)%4===0?"disabled":""}>${h}</button>`).join("");
+  document.querySelectorAll("#s button").forEach(b => b.onclick = () => { t = b.textContent; document.querySelectorAll("#s button").forEach(x=>x.classList.toggle("on",x===b)); }); };
+$("#d").onchange = () => { t = null; slots(); }; slots();
+$("#pre").innerHTML = pre ? `<span class="kick">Η προπαραγγελία σας</span><ul>${pre.items.map(i=>`<li><span>${i[0]}</span><b>× ${i[1]}</b></li>`).join("")}</ul><p class="small" style="margin-top:8px;color:#bfb2a3">Τα ετοιμάζουμε μόλις καθίσετε. <a href="menu.html#table" style="color:var(--gold2)">Αλλαγή</a></p>` : `<span class="kick">Για παρέες</span><p style="margin-top:8px">Θέλετε να βρείτε το τραπέζι στρωμένο; <a href="menu.html#table" style="color:var(--gold2);text-decoration:underline">Στρώστε το τραπέζι της παρέας →</a></p>`;
+$("#f").onsubmit = e => { e.preventDefault(); const n = $("#n").value.trim(), m = $("#m").value.replace(/\D/g,"");
+  if(!t){ $("#e").textContent = "Διαλέξτε ώρα."; return; } if(!n || m.length < 10){ $("#e").textContent = "Ονοματεπώνυμο και κινητό."; return; }
+  e.target.innerHTML = `<div class="full" style="text-align:center;padding:20px 0"><div style="font-size:42px">🍷</div><h2 style="font-size:36px;margin:8px 0">Σας περιμένουμε, ${n.split(" ")[0].replace(/[<>&]/g,"")}!</h2><p>${new Date($("#d").value+"T12:00").toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"})} · ${t} · ${$("#p").value} άτομα${pre?" · με προπαραγγελία":""}</p><p class="small" style="margin-top:8px">Θα λάβετε SMS επιβεβαίωσης. (demo: δεν στέλνεται τίποτα)</p></div>`; TRtoast("🍷 Το τραπέζι κλείστηκε"); };
+})();
+</script>
+</body>
+</html>

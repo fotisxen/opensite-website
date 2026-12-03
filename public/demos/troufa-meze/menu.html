@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110e">
+<title>Μενού & τραπέζι παρέας · Τρούφα Μεζεδοπωλείο</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("tr-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="tr.css">
+<style>
+.tb{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center;background:var(--bk);color:var(--cream);border-radius:28px;padding:clamp(22px,4vw,44px)}
+@media(max-width:900px){.tb{grid-template-columns:1fr}}
+.ctrl{display:flex;flex-direction:column;gap:18px}
+.ctrl h3{font-size:20px;color:var(--gold2)}
+.step{display:inline-flex;align-items:center;border:1px solid #4a3d30;border-radius:999px}
+.step button{width:44px;height:44px;font-size:22px;color:var(--gold2)}
+.step span{min-width:60px;text-align:center;font:700 26px/1 var(--serif)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #4a3d30;border-radius:999px;padding:9px 14px;font-size:14px;color:#e2d6c6}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#1b140c}
+.table{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.table .wood{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8a5f3c,#5a3b25 70%);box-shadow:inset 0 0 0 10px rgba(0,0,0,.15),0 30px 60px -30px #000}
+.plate{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #f3ece0;box-shadow:0 10px 20px -8px rgba(0,0,0,.7);transform:translate(-50%,-50%) scale(0);transition:transform .5s var(--ease);background:#fff}
+.plate.on{transform:translate(-50%,-50%) scale(1)}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate i{position:absolute;right:2px;bottom:2px;background:var(--gold);color:#1b140c;font:700 12px/1 var(--sans);font-style:normal;padding:4px 6px;border-radius:999px}
+.wine{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold2);font:400 italic 18px/1.2 var(--serif);text-align:center;pointer-events:none}
+.sug{list-style:none;display:grid;gap:6px;margin-top:6px;font-size:15px}
+.sug li{display:flex;justify-content:space-between;border-bottom:1px dashed #3a3029;padding:6px 0}
+.cat{margin-top:50px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid figure{min-width:0}.notes .grid .ph::after{max-width:150px}@media(max-width:900px){.notes .grid figure:nth-child(2n) .ph::after{left:auto;right:0}}.grid b{overflow-wrap:anywhere}
+.grid .pic{aspect-ratio:1}
+.grid b{display:block;font:700 18px/1.2 var(--serif);margin-top:8px}
+.list{columns:2 260px;column-gap:30px;margin-top:20px}
+.list div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.list b{font:700 18px/1.2 var(--serif)}
+</style>
+</head>
+<body data-page="menu">
+<section class="phero"><img class="bg" src="img/kritharoto.jpg" alt=""><div class="wrap"><span class="kick">Το μενού</span><h1 style="margin-top:12px">Μεζέδες <i>στη μέση.</i></h1></div></section>
+<section class="sec" id="table" style="padding-bottom:20px">
+  <div class="wrap tb">
+    <div class="ctrl">
+      <div><span class="kick">Στρώσε το τραπέζι της παρέας</span><h2 style="margin-top:10px;color:#fff;font-size:clamp(30px,4vw,44px)">Πόσοι είστε;</h2></div>
+      <div class="step"><button id="m" aria-label="Λιγότεροι">−</button><span id="n">4</span><button id="p" aria-label="Περισσότεροι">+</button></div>
+      <div><h3>Τι σας αρέσει;</h3><div class="chips" id="pref" style="margin-top:8px"><button data-p="all" class="on">Από όλα</button><button data-p="sea">Θάλασσα</button><button data-p="meat">Κρεατικά</button><button data-p="veg">Χωρίς κρέας</button></div></div>
+      <div><h3>Πόση πείνα;</h3><div class="chips" id="hun" style="margin-top:8px"><button data-h="0.8">Τσιμπολόγημα</button><button data-h="1" class="on">Κανονική</button><button data-h="1.3">Πολλή!</button></div></div>
+      <ul class="sug ph" id="sug" data-note="Ενδεικτικές ποσότητες: τις ορίζει η κουζίνα"></ul>
+      <button class="btn btn-gold" id="pre" type="button">Κλείσε τραπέζι με αυτή την προπαραγγελία</button>
+    </div>
+    <div class="table" id="tbl"><div class="wood"></div><div class="wine">🍷<br>καλή όρεξη</div></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cat"><span class="kick">Από τις φωτογραφίες μας</span><div class="grid" id="grid"></div></div>
+    <div class="cat ph" data-note="Ενδεικτικός κατάλογος: μπαίνουν τα δικά σας πιάτα & τιμές"><span class="kick">Και ακόμα</span>
+      <div class="list"><div><b>Σαλάτα της Τρούφας</b><p class="small">Εποχική, για το κέντρο του τραπεζιού</p></div><div><b>Χωριάτικη</b><p class="small">Ντομάτα, αγγούρι, φέτα, ελιές</p></div><div><b>Τυροκαυτερή</b><p class="small">Για βούτηγμα με φρέσκο ψωμί</p></div><div><b>Μύδια αχνιστά</b><p class="small">Από τα θαλασσινά</p></div><div><b>Μπιφτέκια σχάρας</b><p class="small">Από τα κρεατικά</p></div><div><b>Γλυκό της ημέρας</b><p class="small">Κέρασμα ή επιλογή από τα γλυκά</p></div></div>
+    </div>
+  </div>
+</section>
+<script src="tr.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let N = 4, P = "all", H = 1;
+$("#grid").innerHTML = TR_D.map(d => `<figure class="rv"><div class="pic zoom"><img src="img/${d.img}.jpg" alt="${d.n}" loading="lazy"></div><b class="${d.real?"":"ph"}" ${d.real?"":'data-note="Περιγραφικό όνομα: μπαίνει το δικό σας"'}>${d.n}</b><span class="small">${d.c}</span></figure>`).join(""); TRreveal();
+let plan = [];
+function build(){
+  const main = P==="all" ? TR_D : TR_D.filter(d => d.t.includes(P));
+  const side = P==="all" || P==="veg" ? [] : TR_D.filter(d => d.c==="Ορεκτικά");
+  const plates = Math.max(2, Math.round(N * 0.9 * H)); plan = [];
+  const nMain = side.length ? Math.ceil(plates * 0.6) : plates;
+  const add = d => { const ex = plan.find(x=>x.d===d); ex ? ex.q++ : plan.push({d, q:1}); };
+  for(let i=0;i<nMain;i++) add(main[i % main.length]);
+  for(let i=0;i<plates-nMain;i++) add(side[i % side.length]);
+  $("#n").textContent = N;
+  $("#sug").innerHTML = plan.map(x => `<li><span>${x.d.n}</span><b>× ${x.q}</b></li>`).join("") + `<li style="color:var(--gold2)"><span>+ Σαλάτα για το κέντρο</span><b>× ${Math.max(1, Math.round(N/4))}</b></li>`;
+  const T = $("#tbl"); T.querySelectorAll(".plate").forEach(p => p.remove());
+  const flat = plan.flatMap(x => Array(x.q).fill(x.d)).slice(0, 10);
+  flat.forEach((d,i) => { const a = (i / flat.length) * Math.PI * 2 - Math.PI/2, r = flat.length > 6 ? 31 : 27;
+    const el = document.createElement("div"); el.className = "plate"; el.style.left = (50 + Math.cos(a)*r) + "%"; el.style.top = (50 + Math.sin(a)*r) + "%";
+    el.innerHTML = `<img src="img/${d.img}.jpg" alt="${d.n}">`; T.appendChild(el); setTimeout(() => el.classList.add("on"), 60 + i*70); });
+}
+$("#m").onclick = () => { N = Math.max(2, N-1); build(); }; $("#p").onclick = () => { N = Math.min(16, N+1); build(); };
+$$("#pref button").forEach(b => b.onclick = () => { $$("#pref button").forEach(x=>x.classList.toggle("on",x===b)); P = b.dataset.p; build(); });
+$$("#hun button").forEach(b => b.onclick = () => { $$("#hun button").forEach(x=>x.classList.toggle("on",x===b)); H = +b.dataset.h; build(); });
+$("#pre").onclick = () => { try{ localStorage.setItem("tr-pre", JSON.stringify({n:N, items:plan.map(x=>[x.d.n,x.q])})); }catch(e){} TRtoast("Η προπαραγγελία κρατήθηκε 🍷"); setTimeout(() => location.href = "book.html" + (location.search.includes("clean") ? "?clean" : ""), 600); };
+build();
+})();
+</script>
+</body>
+</html>
