@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0b">
+<title>Get Fit Games · 24 Ιανουαρίου · GET FIT Εύοσμος</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@1,800;1,900&family=Geologica:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("gf-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="gf.css">
+<style>
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+@media(max-width:860px){.ch{grid-template-columns:1fr 1fr}}
+.ch div{background:var(--bk2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.ch b{font:900 italic 34px/1 var(--disp);text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+.reg{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.reg{grid-template-columns:1fr}}
+.box{background:var(--bk2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.team{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+</style>
+</head>
+<body data-page="games">
+<section class="phero">
+  <div class="wrap"><span class="kick">24 Ιανουαρίου · εγγραφές από 1 Δεκεμβρίου</span><h1 style="margin-top:10px">Get Fit <span class="t">Games</span></h1><p class="lead" style="margin-top:12px">«Δεν είναι απλώς ένας αγώνας. Είναι μια νέα αθλητική πρόκληση!» Για αθλητές του γυμναστηρίου και για όλους όσοι αγαπούν την άσκηση, την προσπάθεια και τον υγιή ανταγωνισμό.</p></div>
+</section>
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <h2>4 πεδία, <span class="t">1 πρόκληση.</span></h2>
+    <div class="ch"><div class="rv"><b>Αντοχή</b><span class="small">Πόσο κρατάς όταν όλα καίνε;</span></div><div class="rv"><b>Δύναμη</b><span class="small">Βάρη, λαβές, έλξεις.</span></div><div class="rv"><b>Ταχύτητα</b><span class="small">Χρόνος, sprint, εκρηκτικότητα.</span></div><div class="rv"><b>Ομάδα</b><span class="small">Το ομαδικό πνεύμα μετράει.</span></div></div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap reg">
+    <div><span class="kick">Είσαι έτοιμος να παίξεις;</span><h2 style="margin:10px 0">Δήλωσε <span class="t">συμμετοχή.</span></h2><p class="lead">«Μην μένεις θεατής! Η εμπειρία έρχεται μέσα από τη συμμετοχή.»</p><div class="pic" style="aspect-ratio:16/10;margin-top:20px"><img src="img/trainer.jpg" alt="Ο προπονητής του GET FIT" loading="lazy"></div></div>
+    <form class="box" id="rf" novalidate>
+      <div class="field"><span>Συμμετοχή</span><div class="seg" id="mode"><button type="button" class="on" data-m="solo">Ατομικά</button><button type="button" data-m="team">Ομάδα των 3</button></div></div>
+      <label class="field"><span>Ονοματεπώνυμο</span><input id="rn" autocomplete="name"></label>
+      <div id="tm" style="display:none" class="field"><span>Συμπαίκτες</span><div class="team"><input placeholder="Όνομα 2" class="tmi"><input placeholder="Όνομα 3" class="tmi"><input placeholder="Όνομα ομάδας" id="tname"></div></div>
+      <label class="field"><span>Κατηγορία</span><select id="rc" class="ph" data-note="Ενδεικτικές κατηγορίες"><option>Rookie</option><option>Intermediate</option><option>RX</option></select></label>
+      <label class="field"><span>Κινητό</span><input id="rm" inputmode="tel" autocomplete="tel"></label>
+      <p class="err" id="re"></p>
+      <button class="btn btn-t" type="submit">Είμαι μέσα 🏆</button>
+    </form>
+  </div>
+</section>
+<script src="gf.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s); let mode = "solo";
+document.querySelectorAll("#mode button").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b)); $("#tm").style.display = mode==="team" ? "" : "none"; });
+$("#rf").onsubmit = e => { e.preventDefault(); const n = $("#rn").value.trim(), m = $("#rm").value.replace(/\D/g,"");
+  if(!n || m.length < 10){ $("#re").textContent = "Όνομα και κινητό."; return; }
+  e.target.innerHTML = `<div style="text-align:center;padding:20px 0"><h2 class="t">You're in! 🏆</h2><p style="margin-top:10px">${mode==="team" ? "Η ομάδα " + ($("#tname").value.trim()||"σας").replace(/[<>&]/g,"") : n.split(" ")[0].replace(/[<>&]/g,"")} · κατηγορία ${$("#rc").value} · 24 Ιανουαρίου.</p><p class="small" style="margin-top:8px">Θα λάβεις SMS με το πρόγραμμα των δοκιμασιών. (demo)</p></div>`; GFtoast("🏆 Η συμμετοχή καταχωρήθηκε"); };
+})();
+</script>
+</body>
+</html>
