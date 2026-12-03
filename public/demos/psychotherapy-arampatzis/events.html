@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf7">
+<title>Σεμινάρια & ομιλίες ψυχικής υγείας · Χρήστος Αραμπατζής · Καλαμαριά</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ca-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ca.css">
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.flt button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:700;font-size:14px}
+.flt button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.list{display:grid;gap:12px;margin-top:26px}
+.e{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--line)}
+@media(max-width:700px){.e{grid-template-columns:70px 1fr}.e .act{grid-column:1/-1}}
+.e .dt{text-align:center;border-right:1.5px solid var(--line);padding-right:12px}
+.e .dt b{display:block;font:600 34px/1 var(--serif);color:var(--teal)}
+.e .dt span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#7f8d8f}
+.e h3{font-size:21px}
+.e p{font-size:14.5px;color:var(--ink2)}
+.e .tg{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--sky);color:var(--teal);margin-right:6px}
+.e.past{opacity:.5}
+.e.past .act{display:none}
+.e .act{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+@media(max-width:700px){.e .act{align-items:stretch}}
+.price{font:600 22px/1 var(--serif)}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(15,25,27,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:22px;padding:24px;width:min(460px,100%);display:grid;gap:12px;max-height:92vh;overflow:auto}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--teal);color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px)}
+@media(max-width:860px){.rs{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="ev">
+<section class="phero"><div class="wrap"><span class="kick">Πολυχώρος Ψυχικής Υγείας</span><h1>Σεμινάρια <em>& ομιλίες.</em></h1><p class="lead" style="margin-top:12px">Βιωματικά σεμινάρια, εργαστήρια συστημικής αναπαράστασης και δωρεάν ομιλίες, δια ζώσης στην Καλαμαριά ή online. Λόγω του βιωματικού χαρακτήρα, οι θέσεις είναι περιορισμένες.</p>
+<div class="flt" id="flt"><button data-f="all" class="on">Όλα</button><button data-f="seminar">Βιωματικά σεμινάρια</button><button data-f="systemic">Συστημικές αναπαραστάσεις</button><button data-f="free">Δωρεάν ομιλίες</button><button data-f="online">Online</button></div></div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="list" id="list"></div></div></section>
+<section class="sec" id="restart" style="padding-top:0">
+  <div class="wrap rs rv">
+    <div class="pic zoom" style="aspect-ratio:3/4;max-width:380px"><img src="img/restart.jpg" alt="Αφίσα του προγράμματος RESTART MY SELF" loading="lazy"></div>
+    <div><span class="kick" style="color:var(--sun2)">Online πρόγραμμα</span><h2 style="margin:10px 0">RESTART <em>MYSELF</em></h2><p class="lead">«Μήπως δεν χρειάζεσαι απλώς διακοπές… αλλά μια πραγματική επανεκκίνηση;» Ένα ολοκληρωμένο πρόγραμμα προσωπικής επανεκκίνησης που παρακολουθείς όπου και όποτε θέλεις.</p><ul style="margin:16px 0 0 18px;line-height:2"><li>2 βιντεοσκοπημένες παρουσιάσεις</li><li>2 καθοδηγούμενοι διαλογισμοί υψηλής ποιότητας</li></ul><p class="price" style="margin-top:14px;color:var(--sun2)">30€</p><button class="btn btn-sun" type="button" data-buy style="margin-top:14px">Θέλω το πρόγραμμα</button></div>
+  </div>
+</section>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script src="ca.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), today = new Date().toISOString().slice(0,10);
+const L = {seminar:"Βιωματικό σεμινάριο",systemic:"Συστημική αναπαράσταση",free:"Δωρεάν ομιλία",online:"Online · Zoom"};
+let f = new URLSearchParams(location.search).get("f") || "all";
+const draw = () => { document.querySelectorAll("#flt button").forEach(b => b.classList.toggle("on", b.dataset.f===f));
+  const list = CA_E.filter(e => f==="all" || e.k===f).sort((a,b) => (a.d<today)-(b.d<today) || (a.d<today ? b.d.localeCompare(a.d) : a.d.localeCompare(b.d)));
+  $("#list").innerHTML = list.map(e => { const d = new Date(e.d+"T12:00"), past = e.d < today;
+    return `<article class="e rv ${past?"past":""} ${e.ph?"ph":""}" ${e.ph?'data-note="Ενδεικτική εκδήλωση: μπαίνει το νέο πρόγραμμα"':""}><div class="dt"><b>${d.getDate()}</b><span>${d.toLocaleDateString("el-GR",{month:"short"})}</span></div><div><span class="tg">${L[e.k]}</span>${past?'<span class="tg" style="background:#eee;color:#888">έγινε</span>':""}<h3 style="margin-top:6px">${e.n}</h3><p>${d.toLocaleDateString("el-GR",{weekday:"long"})} ${e.t}${e.who?` · με την ${e.who}`:" · με τον Χρήστο Αραμπατζή"} · ${e.k==="online"?"μέσω Zoom":"Καπετάν Γκόνη 4"}</p><p>${e.x}</p></div><div class="act"><span class="price">${e.p?e.p+"€":"Δωρεάν"}</span><button class="btn btn-teal" type="button" data-ev="${e.d}|${e.n}" style="min-height:42px">Κράτηση θέσης</button></div></article>`; }).join(""); CAreveal(); };
+document.querySelectorAll("#flt button").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+const open = (title, price, isProg) => { $("#mbox").innerHTML = `<span class="kick">${isProg?"Online πρόγραμμα":"Κράτηση θέσης"}</span><h3 style="font-size:24px">${title}</h3>
+  <label class="field"><span>Ονοματεπώνυμο</span><input id="mn"></label><label class="field"><span>Κινητό</span><input id="mm" inputmode="tel"></label><label class="field"><span>Email</span><input id="me" type="email"></label>
+  ${!isProg && price ? `<label style="display:flex;gap:8px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="young"> Είμαι έως 30 ετών <span class="ph" data-note="Η έκπτωση ίσχυσε σε σεμινάριο του Μαΐου">(50% έκπτωση)</span></label>` : ""}
+  <p class="small" id="mp">${price?`Συμμετοχή: <b>${price}€</b>`:"Είσοδος ελεύθερη · απαραίτητη η δήλωση"}</p><p class="err" id="mer"></p>
+  <div style="display:flex;gap:8px"><button class="btn btn-line" type="button" id="mc">Άκυρο</button><button class="btn btn-sun" type="button" id="mg" style="flex:1">Επιβεβαίωση</button></div>`;
+  $("#modal").classList.add("on"); $("#mc").onclick = () => $("#modal").classList.remove("on");
+  const y = $("#young"); if(y) y.onchange = () => $("#mp").innerHTML = `Συμμετοχή: <b>${y.checked ? price/2 : price}€</b>`;
+  $("#mg").onclick = () => { const n = $("#mn").value.trim(), m = $("#mm").value.replace(/\D/g,""); if(!n || m.length < 10){ $("#mer").textContent = "Όνομα και κινητό."; return; }
+    $("#mbox").innerHTML = `<div style="text-align:center;padding:16px 0"><h3 style="font-size:28px">Η θέση σου κρατήθηκε 🌿</h3><p style="margin:10px 0">${title}</p><p class="small">Θα λάβεις επιβεβαίωση στο κινητό/email. (demo: δεν στέλνεται τίποτα)</p><button class="btn btn-teal" type="button" id="mx2" style="margin-top:14px">ΟΚ</button></div>`; $("#mx2").onclick = () => $("#modal").classList.remove("on"); }; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-ev]"); if(b){ const [d,n] = b.dataset.ev.split("|"); const ev = CA_E.find(x=>x.d===d); open(`${n} · ${new Date(d+"T12:00").toLocaleDateString("el-GR",{day:"numeric",month:"long"})}`, ev.p, false); }
+  if(e.target.closest("[data-buy]")) open("RESTART MYSELF", 30, true); });
+$("#modal").onclick = e => { if(e.target.id === "modal") $("#modal").classList.remove("on"); };
+draw();
+})();
+</script>
+</body>
+</html>

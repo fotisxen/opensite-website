@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf7">
+<title>Ραντεβού · Ψυχοθεραπεία & coaching · Χρήστος Αραμπατζής</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ca-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ca.css">
+<style>
+.ct{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+.form{background:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 1px 0 var(--line)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px}
+.ch button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.side{background:var(--teal);color:#fff;border-radius:24px;padding:24px;display:grid;gap:12px}
+.side a{text-decoration:underline}
+.map{border-radius:16px;overflow:hidden}
+.map iframe{width:100%;height:240px;border:0}
+</style>
+</head>
+<body data-page="ct">
+<section class="phero"><div class="wrap"><span class="kick">Ραντεβού</span><h1>Ας κάνουμε <em>το πρώτο βήμα.</em></h1><p class="lead" style="margin-top:12px">Πείτε μου τι σας ενδιαφέρει και πώς προτιμάτε να συναντηθούμε. Επικοινωνώ μαζί σας διακριτικά.</p></div></section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap ct">
+    <form class="form" id="f" novalidate>
+      <div class="field"><span>Τι σας ενδιαφέρει;</span><div class="ch" data-k="what"><button type="button" class="on">Ψυχοθεραπεία</button><button type="button">Life coaching</button><button type="button">Business coaching</button><button type="button">Relationship coaching</button><button type="button">Hypnosis</button></div></div>
+      <div class="field"><span>Πώς;</span><div class="ch" data-k="how"><button type="button" class="on">Δια ζώσης · Καλαμαριά</button><button type="button">Online</button></div></div>
+      <div class="field"><span>Πότε σας βολεύει;</span><div class="ch" data-k="when"><button type="button">Πρωί</button><button type="button" class="on">Απόγευμα</button><button type="button">Σαββατοκύριακο</button></div></div>
+      <label class="field"><span>Όνομα</span><input id="n" autocomplete="name"></label>
+      <label class="field"><span>Κινητό ή email</span><input id="c"></label>
+      <label class="field"><span>Κάτι που θέλετε να ξέρω (προαιρετικό)</span><textarea id="x" rows="3"></textarea></label>
+      <label style="display:flex;gap:10px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="g"> Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για την επικοινωνία μας.</label>
+      <p class="err" id="e"></p>
+      <button class="btn btn-teal" type="submit">Αποστολή</button>
+    </form>
+    <aside class="side">
+      <span class="kick" style="color:var(--sun2)">Πολυχώρος Ψυχικής Υγείας</span>
+      <p style="font:600 22px/1.25 var(--serif)">Καπετάν Γκόνη 4 (Σοφούλη), Καλαμαριά</p>
+      <p><a href="tel:+306944528509">6944 528 509</a><br><a href="mailto:11startlife@gmail.com">11startlife@gmail.com</a></p>
+      <p class="ph" data-note="Ενδεικτικό" style="font-size:14px;color:#c8dcda">Συνεδρίες περίπου 50 λεπτών, κατόπιν ραντεβού.</p>
+      <div class="map"><iframe title="Χάρτης: Καπετάν Γκόνη 4, Καλαμαριά" loading="lazy" src="https://maps.google.com/maps?q=%CE%9A%CE%B1%CF%80%CE%B5%CF%84%CE%AC%CE%BD%20%CE%93%CE%BA%CF%8C%CE%BD%CE%B7%204%2C%20%CE%9A%CE%B1%CE%BB%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC&z=16&output=embed"></iframe></div>
+    </aside>
+  </div>
+</section>
+<script src="ca.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s);
+document.querySelectorAll(".ch").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => { g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); }));
+$("#f").onsubmit = e => { e.preventDefault(); const n = $("#n").value.trim(), c = $("#c").value.trim();
+  if(!n || c.length < 6){ $("#e").textContent = "Συμπληρώστε όνομα και τρόπο επικοινωνίας."; return; }
+  if(!$("#g").checked){ $("#e").textContent = "Χρειάζεται η συγκατάθεσή σας."; return; }
+  const v = k => document.querySelector(`[data-k=${k}] .on`).textContent;
+  e.target.innerHTML = `<div style="text-align:center;padding:24px 0"><span class="kick">Ευχαριστώ</span><h2 style="margin:10px 0">Θα τα πούμε σύντομα, ${n.split(" ")[0].replace(/[<>&]/g,"")}.</h2><p class="lead" style="margin:0 auto">${v("what")} · ${v("how")} · ${v("when")}</p><p class="small" style="margin-top:10px">(demo: δεν στέλνεται τίποτα)</p></div>`; CAtoast("🌿 Το μήνυμα στάλθηκε"); };
+})();
+</script>
+</body>
+</html>

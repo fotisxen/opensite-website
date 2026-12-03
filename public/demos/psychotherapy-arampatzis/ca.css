@@ -1,0 +1,78 @@
+/* Χρήστος Αραμπατζής · Πολυχώρος Ψυχικής Υγείας · OpenSite demo */
+:root{--teal:#1f5f66;--teal2:#154349;--sun:#f0a04b;--sun2:#f6c27a;--sky:#e8f1f1;--paper:#fbfaf7;--ink:#1f2a2c;--ink2:#56666a;--line:#dfe6e5;
+--serif:"Source Serif 4",Georgia,serif;--sans:"Open Sans",system-ui,sans-serif;--r:20px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16.5px/1.65 var(--sans);color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,74px)}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:22px}
+h1 em,h2 em{font-style:italic;color:var(--sun)}
+.kick{font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:clamp(16.5px,1.7vw,19px);color:var(--ink2);max-width:56ch}
+.sec{padding:clamp(64px,9vw,110px) 0}
+.tl{background:var(--teal);color:#eef5f4}.tl .lead{color:#c8dcda}
+.sk{background:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;transition:all .25s var(--ease)}
+.btn-sun{background:var(--sun);color:#2a1a05}.btn-sun:hover{background:var(--sun2)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-line{border:1.5px solid currentColor}
+.small{font-size:14px;color:#7f8d8f}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;justify-content:space-between;align-items:center;height:74px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .tree{width:40px;height:40px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:var(--sun2);font-size:20px}
+.brand b{display:block;font:600 19px/1.1 var(--serif)}
+.brand small{font-size:11px;letter-spacing:.12em;color:#7f8d8f}
+.nav{display:flex;gap:22px}
+.nav a{font-weight:600;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.nav a.on,.nav a:hover{border-color:var(--sun)}
+.hdr .btn{min-height:44px;padding:0 18px}
+.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.burger span{width:22px;height:2px;background:currentColor}
+@media(max-width:900px){.nav{display:none}.burger{display:flex}.hdr .btn .t{display:none}.brand small{display:none}}
+.mmenu{position:fixed;inset:0;z-index:70;background:var(--teal);color:#fff;opacity:0;pointer-events:none;transition:opacity .35s;padding:110px 0 0}
+.mmenu.on{opacity:1;pointer-events:auto}
+.mmenu .l{display:block;font:600 36px/1.4 var(--serif)}
+.mmenu .x{position:absolute;right:16px;top:16px;width:48px;height:48px;font-size:34px;color:#fff}
+.phero{padding:60px 0 40px;background:linear-gradient(180deg,var(--sky),var(--paper))}
+.phero h1{margin-top:12px}
+.pic{border-radius:var(--r);overflow:hidden;background:var(--sky)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.zoom{cursor:zoom-in}
+.field{display:flex;flex-direction:column;gap:6px}
+.field span{font-size:13px;font-weight:700;color:#6c7b7d}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.err{color:#b4442c;font-weight:600;font-size:14px;min-height:1em}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(15,25,27,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;max-width:min(900px,100%);border-radius:12px}
+.lb .x{position:absolute;top:12px;right:12px;color:#fff;font-size:38px;width:54px;height:54px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:99;background:var(--teal);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .35s var(--ease);max-width:calc(100% - 30px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.foot{background:var(--teal2);color:#c3d6d4;padding:70px 0 30px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.foot h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--sun2);margin-bottom:14px}
+.foot li{list-style:none;margin:8px 0}
+.foot a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:46px;padding-top:20px;border-top:1px solid #29595f;font-size:13px}
+.foot-bottom a{text-decoration:underline}
+.help{background:#1b4f55;border-radius:14px;padding:12px 16px;margin-top:26px;font-size:14px}
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:45}.mbar .btn{min-height:50px;box-shadow:0 10px 26px -12px rgba(0,0,0,.45)}body{padding-bottom:70px}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.notes .ph{position:relative;outline:1.5px dashed rgba(240,160,75,.9);outline-offset:4px;border-radius:6px}
+.notes .ph::after{content:attr(data-note);position:absolute;left:0;top:calc(100% + 8px);z-index:6;background:#fff4d9;color:#6b4a1d;font:600 11.5px/1.35 var(--sans);padding:6px 9px;border-radius:8px;width:max-content;max-width:240px;box-shadow:0 8px 20px -10px rgba(0,0,0,.35);letter-spacing:0;text-transform:none}
+.notes-toggle{position:fixed;left:14px;bottom:14px;z-index:58;background:#fff4d9;color:#6b4a1d;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+html.clean .notes-toggle{display:none}
+@media(max-width:700px){.notes-toggle{bottom:84px}}
