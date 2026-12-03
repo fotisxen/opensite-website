@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f5f2">
+<title>Συλλογή & Βρες το σχήμα σου · Οπτικά Περί Οφθαλμού</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("po-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="po.css">
+<style>
+.shape{background:#fff;border-radius:16px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;box-shadow:0 1px 0 var(--line)}
+@media(max-width:900px){.shape{grid-template-columns:1fr}}
+.shape>div{min-width:0}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:16px}
+.faces button{min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:10px 2px 8px;font-size:11px!important;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.faces button svg{width:30px;height:40px}
+.faces button.on{border-color:var(--rust);background:#fbf3ef;color:var(--rust)}
+.advice{background:var(--paper);border-radius:12px;padding:18px}
+.advice b{font:500 24px/1.1 var(--disp)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 20px}
+.flt button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:600;font-size:13.5px}
+.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card .pic{aspect-ratio:4/5}
+.card b{display:block;font:500 19px/1.1 var(--disp);margin-top:10px}
+.card .small{display:block}
+.card button{margin-top:6px;font-size:13px;font-weight:600;color:var(--rust)}
+.card.match{outline:2px solid var(--rust);outline-offset:4px;border-radius:6px}
+.mt{display:inline-block;background:var(--rust);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;margin-top:6px}
+</style>
+</head>
+<body data-page="col">
+<section class="phero"><div class="wrap"><span class="tag">Συλλογή</span><h1>Find <span class="r" style="font-weight:600">your pair.</span></h1><p class="lead" style="margin-top:12px">Ένα μικρό δείγμα από τα 80+ brands μας. Πάτα ♡ σε ό,τι θες να δοκιμάσεις και το κρατάμε στο κατάστημα.</p></div></section>
+<section style="padding-bottom:20px" id="shape">
+  <div class="wrap shape rv">
+    <div><span class="tag">Βρες το σχήμα σου</span><h2 style="margin:10px 0 8px;font-size:clamp(32px,4vw,48px)">Ποιο είναι το <span class="r" style="font-weight:600">πρόσωπό σου;</span></h2><p class="small">Διάλεξε το πιο κοντινό σχήμα και σου δείχνουμε τους σκελετούς που ταιριάζουν.</p>
+      <div class="faces" id="faces"></div></div>
+    <div class="advice" id="adv"></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="flt" id="flt"></div><div class="grid" id="grid"></div></div></section>
+<script src="po.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const FACES = {
+  oval:{n:"Οβάλ",p:"M20 4 C34 4 38 20 38 28 C38 42 30 48 20 48 C10 48 2 42 2 28 C2 20 6 4 20 4Z",ok:["aviator","square","rect","round","cat"],t:"Τυχερό σχήμα: σχεδόν όλα σου πάνε. Δοκίμασε κάτι τολμηρό, όπως ένα oversized τετράγωνο."},
+  round:{n:"Στρογγυλό",p:"M20 5 C33 5 38 16 38 27 C38 39 31 47 20 47 C9 47 2 39 2 27 C2 16 7 5 20 5Z",ok:["rect","square","aviator"],t:"Γωνιώδεις και ορθογώνιοι σκελετοί «δίνουν» μήκος και γραμμή στο πρόσωπο."},
+  square:{n:"Τετράγωνο",p:"M6 6 H34 Q38 6 38 12 V40 Q38 46 32 47 H8 Q2 46 2 40 V12 Q2 6 6 6Z",ok:["round","aviator","cat"],t:"Στρογγυλά και οβάλ σχήματα μαλακώνουν το δυνατό σαγόνι."},
+  heart:{n:"Καρδιά",p:"M4 8 Q20 2 36 8 Q38 24 30 38 Q24 47 20 48 Q16 47 10 38 Q2 24 4 8Z",ok:["round","aviator","rect"],t:"Ελαφριοί, μεταλλικοί ή aviator σκελετοί ισορροπούν το φαρδύ μέτωπο."},
+  long:{n:"Μακρόστενο",p:"M20 2 C31 2 34 14 34 26 C34 40 29 50 20 50 C11 50 6 40 6 26 C6 14 9 2 20 2Z",ok:["square","round","cat"],t:"Ψηλοί, oversized σκελετοί «κόβουν» το μήκος και φέρνουν ισορροπία."}
+};
+const SN = {aviator:"Aviator",square:"Τετράγωνα",rect:"Ορθογώνια",round:"Στρογγυλά/οβάλ",cat:"Cat-eye"};
+let face = null, F = new URLSearchParams(location.search).get("b") || "all";
+$("#faces").innerHTML = Object.entries(FACES).map(([k,f]) => `<button type="button" data-f="${k}"><svg viewBox="0 0 40 52" aria-hidden="true"><path d="${f.p}" fill="none" stroke="currentColor" stroke-width="2"/></svg>${f.n}</button>`).join("");
+$$("#faces button").forEach(b => b.onclick = () => { face = b.dataset.f; draw(); document.getElementById("grid").scrollIntoView({behavior:"smooth", block:"start"}); });
+function draw(){
+  $$("#faces button").forEach(b => b.classList.toggle("on", b.dataset.f===face));
+  $("#adv").innerHTML = face ? `<span class="tag">Πρόσωπο: ${FACES[face].n}</span><p style="margin:10px 0"><b>${FACES[face].ok.map(s=>SN[s]).join(" · ")}</b></p><p class="small ph" data-note="Ενδεικτικός οδηγός: τον προσαρμόζει ο οπτικός σας">${FACES[face].t}</p><p class="small" style="margin-top:10px">Οι σκελετοί που ταιριάζουν σημειώνονται παρακάτω με κόκκινο. Για σιγουριά, έλα να τους δοκιμάσεις.</p>` : `<b>Διάλεξε σχήμα προσώπου ←</b><p class="small" style="margin-top:8px">Ή δες όλη τη συλλογή παρακάτω.</p>`;
+  const brands = ["all", ...new Set(PO_F.map(f=>f.b))];
+  $("#flt").innerHTML = brands.map(b => `<button type="button" data-b="${b}" class="${b===F?"on":""}">${b==="all"?"Όλα":b}</button>`).join("") + `<button type="button" data-b="optical" class="${F==="optical"?"on":""}">Οράσεως</button><button type="button" data-b="sun" class="${F==="sun"?"on":""}">Ηλίου</button>`;
+  $$("#flt button").forEach(b => b.onclick = () => { F = b.dataset.b; draw(); });
+  const list = PO_F.filter(f => F==="all" || f.b===F || f.t===F).sort((a,b) => face ? (FACES[face].ok.includes(b.s) - FACES[face].ok.includes(a.s)) : 0);
+  $("#grid").innerHTML = list.map(f => { const m = face && FACES[face].ok.includes(f.s); return `<article class="card ${m?"match":""}"><div class="pic zoom"><img src="img/${f.id}.jpg" alt="${f.b} ${f.n}" loading="lazy"></div><b>${f.b}</b><span class="small">${f.n} · ${SN[f.s]} · ${f.t==="sun"?"ηλίου":"οράσεως"}</span>${m?'<span class="mt">Σου ταιριάζει</span><br>':""}<button type="button" data-wish="${f.id}">♡ Θέλω να το δοκιμάσω</button></article>`; }).join("");
+  POsave();
+}
+draw();
+})();
+</script>
+</body>
+</html>
