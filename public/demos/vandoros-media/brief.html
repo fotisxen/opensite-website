@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070707">
+<title>Brief · Book your video · Vandoros Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("vm-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="vm.css">
+<style>
+.bw{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:960px){.bw{grid-template-columns:1fr}}
+.q{border:1px solid var(--line);padding:22px;margin-bottom:14px;background:var(--bg2)}
+.q h3{font-size:17px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.q h3 i{font-style:normal;color:var(--mag)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{padding:10px 14px;background:var(--bg3);border:1px solid #2a2a2a;font-size:14px;font-weight:500}
+.ch button.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.board{position:sticky;top:96px;border:1px solid var(--line);background:#0c0c0c;padding:22px}
+@media(max-width:960px){.board{position:relative;top:0}}
+.board .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.frame{margin:16px auto;background:#000;border:1px solid #333;position:relative;display:grid;place-items:center;transition:aspect-ratio .4s,width .4s;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.frame span{position:relative;font:600 11px/1 var(--disp);letter-spacing:.2em;background:rgba(0,0,0,.6);padding:6px 8px}
+.tl{display:flex;height:34px;margin:12px 0 6px;border:1px solid #333}
+.tl div{display:grid;place-items:center;font:600 10px/1 var(--disp);letter-spacing:.08em;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.shots{list-style:none;counter-reset:s;display:grid;gap:8px;margin-top:14px}
+.shots li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;font-size:14px;padding:10px 12px;background:var(--bg2);border-left:3px solid var(--mag)}
+.shots li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 13px/1.4 var(--disp);color:var(--mag)}
+.shots li small{color:var(--mut);font-family:var(--disp);letter-spacing:.08em}
+.done{text-align:center;padding:30px 10px}
+</style>
+</head>
+<body data-page="brief">
+<section class="phero">
+  <div class="wrap">
+    <span class="hash">Book your video</span>
+    <h1>Το brief σας, <span class="mag">σε 2 λεπτά.</span></h1>
+    <p class="lead" style="margin-top:14px">Απαντήστε σε λίγες ερωτήσεις και δείτε δίπλα να «στήνεται» το shot list και το storyboard του βίντεο σας. Στο τέλος το στέλνετε με ένα κλικ.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:40px">
+  <div class="wrap bw">
+    <div>
+      <div class="q"><h3><i>01</i>Τι βίντεο χρειάζεστε;</h3><div class="ch" data-k="type"></div></div>
+      <div class="q"><h3><i>02</i>Πού θα παίξει;</h3><div class="ch" data-k="fmt"></div></div>
+      <div class="q"><h3><i>03</i>Διάρκεια</h3><div class="ch" data-k="len"></div></div>
+      <div class="q"><h3><i>04</i>Extras</h3><div class="ch" data-k="ext" data-multi="1"></div></div>
+      <div class="q"><h3><i>05</i>Στοιχεία</h3>
+        <div style="display:grid;gap:12px">
+          <label class="field"><span>Επιχείρηση / brand</span><input id="bn" placeholder="π.χ. Café Λευκός Πύργος"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="field"><span>Όνομα</span><input id="bp" autocomplete="name"></label><label class="field"><span>Κινητό / email</span><input id="bc"></label></div>
+          <label class="field"><span>Πότε το θέλετε online;</span><input id="bd" type="date"></label>
+          <label class="field"><span>Κάτι ακόμα;</span><textarea id="bx" rows="2" placeholder="Ιδέες, αναφορές, μουσική…"></textarea></label>
+          <p class="err" id="be"></p>
+          <button class="btn btn-mag" id="go" type="button">Στείλτε το brief</button>
+        </div>
+      </div>
+    </div>
+    <aside class="board" id="board">
+      <div class="hd"><span class="hash">Storyboard · live</span><span class="small" id="spec"></span></div>
+      <div class="frame" id="frame"><img id="fimg" alt=""><span id="flab"></span></div>
+      <div class="tl" id="tl"></div>
+      <div style="display:flex;justify-content:space-between" class="small"><span>0s</span><span id="tend"></span></div>
+      <ol class="shots" id="shots"></ol>
+      <p class="small ph" data-note="Τα πλάνα είναι ενδεικτικά: ο Κωνσταντίνος τα προσαρμόζει" style="margin-top:12px">Πρόταση πλάνων βάσει των απαντήσεών σας.</p>
+    </aside>
+  </div>
+</section>
+<script src="vm.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const O = {
+  type:[["promo","Promo επιχείρησης","rothaus"],["estate","Real estate / βίλα","edma-villa"],["night","Club / event","gold-club"],["travel","Travel / ξενοδοχείο","gran-canaria"],["yt","YouTube / vlog","damian-prosa"],["product","Προϊόν / έργο","athanasiadis"]],
+  fmt:[["reel","Instagram Reels · 9:16","9/16"],["yt","YouTube / site · 16:9","16/9"],["feed","Feed · 1:1","1/1"]],
+  len:[["15","15″"],["30","30″"],["60","60″"],["120","2′"]],
+  ext:[["drone","Εναέρια πλάνα"],["people","Ηθοποιοί / μοντέλα"],["sub","Υπότιτλοι"],["music","Μουσική με άδεια"],["photo","+ Φωτογραφίες"]]
+};
+const S = {type:"promo", fmt:"reel", len:"30", ext:new Set(["sub"])};
+// πλάνα ανά τύπο: [όνομα, βάρος, χρώμα]
+const SH = {
+  promo:[["Hook: το πιο δυνατό πλάνο",1,"#ff2d87"],["Ο χώρος, wide",2,"#8b5cf6"],["Λεπτομέρειες: πιάτα / προϊόντα",3,"#ff8a00"],["Άνθρωποι & ατμόσφαιρα",2,"#22c55e"],["Logo & call to action",1,"#ff2d87"]],
+  estate:[["Hook: εναέρια άφιξη",1,"#ff2d87"],["Εξωτερικά & πισίνα",2,"#8b5cf6"],["Εσωτερικά, slow gimbal",3,"#ff8a00"],["Θέα / ηλιοβασίλεμα",2,"#22c55e"],["Στοιχεία & επικοινωνία",1,"#ff2d87"]],
+  night:[["Hook: φώτα & κόσμος",1,"#ff2d87"],["DJ / σκηνή",2,"#8b5cf6"],["Bar & cocktails",2,"#ff8a00"],["Crowd moments",3,"#22c55e"],["Ημερομηνία επόμενου event",1,"#ff2d87"]],
+  travel:[["Hook: τοπίο",1,"#ff2d87"],["Άφιξη / δρόμος",2,"#8b5cf6"],["Εμπειρίες & φαγητό",3,"#ff8a00"],["Ηλιοβασίλεμα",2,"#22c55e"],["Τίτλος & credits",1,"#ff2d87"]],
+  yt:[["Cold open",1,"#ff2d87"],["Intro & τίτλος",1,"#8b5cf6"],["Κυρίως θέμα, A-roll",4,"#ff8a00"],["B-roll / cutaways",2,"#22c55e"],["Outro & subscribe",1,"#ff2d87"]],
+  product:[["Hook: reveal",1,"#ff2d87"],["Macro λεπτομέρειες",3,"#8b5cf6"],["Το προϊόν σε χρήση",2,"#ff8a00"],["Συσκευασία / σύνολο",1,"#22c55e"],["Πού θα το βρείτε",1,"#ff2d87"]]
+};
+$$(".ch").forEach(box => { const k = box.dataset.k, multi = !!box.dataset.multi;
+  box.innerHTML = O[k].map(o => `<button type="button" data-v="${o[0]}">${o[1]}</button>`).join("");
+  $$("button",box).forEach(b => b.onclick = () => { const v = b.dataset.v; if(multi){ S[k].has(v) ? S[k].delete(v) : S[k].add(v); } else S[k] = v; draw(); }); });
+function draw(){
+  $$(".ch").forEach(box => { const k = box.dataset.k; $$("button",box).forEach(b => b.classList.toggle("on", box.dataset.multi ? S[k].has(b.dataset.v) : S[k]===b.dataset.v)); });
+  const t = O.type.find(x=>x[0]===S.type), f = O.fmt.find(x=>x[0]===S.fmt), L = +S.len;
+  const fr = $("#frame"); fr.style.aspectRatio = f[2]; fr.style.width = S.fmt==="reel" ? "44%" : S.fmt==="feed" ? "60%" : "100%";
+  $("#fimg").src = `img/${t[2]}.jpg`; $("#fimg").alt = t[1]; $("#flab").textContent = `${f[1].split(" · ")[1]} · ${L>=60?L/60+"′":L+"″"}`;
+  $("#spec").textContent = `${t[1]} · ${f[1].split(" · ")[0]}`;
+  let shots = SH[S.type].slice(); if(S.ext.has("drone") && S.type!=="estate") shots.splice(1,0,["Εναέριο establishing πλάνο",1,"#38bdf8"]);
+  if(S.ext.has("people")) shots.splice(shots.length-1,0,["Σκηνή με ηθοποιό / μοντέλο",2,"#eab308"]);
+  const W = shots.reduce((a,s)=>a+s[1],0); let acc = 0;
+  $("#tl").innerHTML = shots.map(s => `<div style="flex:${s[1]};background:${s[2]}">${Math.round(s[1]/W*L)}″</div>`).join("");
+  $("#tend").textContent = L>=60 ? L/60+"′" : L+"″";
+  $("#shots").innerHTML = shots.map(s => { const a = Math.round(acc/W*L); acc += s[1]; const b = Math.round(acc/W*L); return `<li><span>${s[0]}${S.ext.has("sub")&&s[0].startsWith("Hook")?" + υπότιτλοι":""}</span><small>${a}–${b}″</small></li>`; }).join("")
+    + (S.ext.has("photo") ? `<li><span>Bonus: φωτογραφίες από το γύρισμα</span><small>+</small></li>` : "");
+}
+draw();
+$("#go").onclick = () => { const n = $("#bn").value.trim(), p = $("#bp").value.trim(), c = $("#bc").value.trim();
+  if(!n || !p || c.length < 6){ $("#be").textContent = "Συμπληρώστε επιχείρηση, όνομα και τρόπο επικοινωνίας."; return; }
+  const t = O.type.find(x=>x[0]===S.type)[1];
+  $("#board").innerHTML = `<div class="done"><span class="hash">Brief received</span><h2 style="margin:14px 0;font-size:40px">Ευχαριστούμε, ${p.split(" ")[0].replace(/[<>&]/g,"")}!</h2><p style="color:#bdbdbd">${t} για «${n.replace(/[<>&]/g,"")}» · ${S.len>=60?S.len/60+"′":S.len+"″"}. Ο Κωνσταντίνος θα σας στείλει πρόταση και διαθέσιμες ημερομηνίες γυρίσματος.</p><p class="small" style="margin-top:12px">(demo: δεν στέλνεται τίποτα)</p><a class="btn btn-ghost" href="work.html" style="margin-top:20px">Δείτε το portfolio</a></div>`;
+  VMtoast("Το brief στάλθηκε ●"); };
+})();
+</script>
+</body>
+</html>
