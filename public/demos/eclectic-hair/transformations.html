@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d0d">
+<title>Πριν & μετά · Μεταμορφώσεις · Eclectic Hair Θεσσαλονίκη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@200;300;400;700;800&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("ec-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="ec.css">
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.flt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font:700 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;margin-top:36px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.item h3{font-size:22px;margin-top:14px;font-weight:400}
+.item p{font-size:14.5px;color:var(--ink2)}
+.item .tags{display:flex;gap:6px;margin-top:8px}
+.item .tags span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+.cta{background:var(--ink);color:#fff;border-radius:4px;padding:clamp(30px,5vw,60px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body data-page="tr">
+
+<section class="phero">
+  <div class="wrap">
+    <span class="over">Before & after</span>
+    <h1>Μεταμορ<b class="thick">φώσεις.</b></h1>
+    <p class="lead" style="margin-top:14px">«We didn’t just switch up the colour, we gave it a whole new vibe.» Σύρετε τη γραμμή σε κάθε φωτογραφία για να δείτε το πριν και το μετά.</p>
+    <div class="flt" id="flt"><button class="on" data-f="all">Όλα</button><button data-f="balayage">Balayage</button><button data-f="blonde">Ξανθά</button><button data-f="color">Χρώμα</button><button data-f="cut">Κούρεμα</button></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta"><div><span class="over" style="color:var(--blond)">Ready for a change?</span><h2 style="margin-top:12px;font-size:clamp(34px,4.5vw,56px)">Η δική σου σειρά.</h2></div><a class="btn btn-blond" href="book.html">Κλείσε ραντεβού</a></div>
+  </div>
+</section>
+
+<script src="ec.js"></script>
+<script>
+(() => {
+const T = [
+  {id:"10", t:"Φυσικό balayage", d:"Από θαμπές, άνισες άκρες σε ζεστό, φυσικό balayage με κίνηση.", f:["balayage","blonde"]},
+  {id:"11", t:"Ψυχρό ξανθό", d:"Από κίτρινες άκρες και σκούρα ρίζα σε ενιαίο, ψυχρό ξανθό.", f:["blonde","color"]},
+  {id:"09", t:"Χάλκινο κόκκινο", d:"«This red owns the moment.» Από ξεθωριασμένο ξανθό σε έντονο χάλκινο.", f:["color"]},
+  {id:"07", t:"Κοντό & ξανθό", d:"«An incredible short hair transformation!» Νέο κούρεμα και ψυχρό ξανθό.", f:["cut","blonde"]},
+  {id:"06", t:"Λείο ξανθό", d:"Από ταλαιπωρημένα, κίτρινα μήκη σε λαμπερό, ίσιο ξανθό.", f:["blonde","color"]}
+];
+const L = {balayage:"Balayage", blonde:"Ξανθά", color:"Χρώμα", cut:"Κούρεμα"};
+const g = document.getElementById("grid");
+g.innerHTML = T.map(x => `<article class="item rv" data-f="${x.f.join(" ")}"><div class="ba" ${x.id==="06"?'style="aspect-ratio:634/1180"':""}><img src="img/ba${x.id}-before.jpg" alt="Πριν: ${x.t}" loading="lazy"><img class="aft" src="img/ba${x.id}-after.jpg" alt="Μετά: ${x.t}" loading="lazy"></div><h3>${x.t}</h3><p>${x.d}</p><div class="tags">${x.f.map(f=>`<span>${L[f]}</span>`).join("")}</div></article>`).join("");
+ECba(g); ECreveal();
+document.querySelectorAll("#flt button").forEach(b => b.onclick = () => { document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  g.querySelectorAll(".item").forEach(it => it.style.display = (b.dataset.f==="all" || it.dataset.f.includes(b.dataset.f)) ? "" : "none"); });
+})();
+</script>
+</body>
+</html>
