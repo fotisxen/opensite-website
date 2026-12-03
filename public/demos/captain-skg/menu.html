@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0e0e">
+<title>Μενού & online παραγγελία · ΚΑΠΤΑΙΝ σουβλάκι Θεσσαλονίκη</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mansalva&family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("cp-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="cp.css">
+<style>
+.bld{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.bld{grid-template-columns:1fr}}
+.stage{position:sticky;top:96px;background:var(--ink);color:var(--chalk);border-radius:28px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:420px}
+@media(max-width:900px){.stage{position:relative;top:0}}
+.pita{position:relative;width:min(300px,80vw);aspect-ratio:1.25;margin-top:10px}
+.pita .bread{position:absolute;inset:18% 0 0;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(circle at 30% 30%,#f3d9a6,#d9a95e 70%,#b9843d);box-shadow:inset 0 -14px 26px rgba(120,70,20,.35),0 30px 40px -24px #000}
+.pita .paper{position:absolute;left:-4%;right:-4%;bottom:-6%;height:52%;background:linear-gradient(160deg,#fff,#e9e4da);clip-path:polygon(0 20%,50% 0,100% 20%,92% 100%,8% 100%);box-shadow:0 10px 20px -10px #000}
+.pita .paper::after{content:"ΚΑΠΤΑΙΝ";position:absolute;left:0;right:0;bottom:22%;text-align:center;font:400 22px/1 var(--brush);color:#111;opacity:.75}
+.layer{position:absolute;left:12%;right:12%;height:14%;border-radius:40px;transition:transform .45s var(--ease),opacity .45s;transform:translateY(-40px) scale(.6);opacity:0}
+.layer.on{transform:none;opacity:1}
+.stage h3{font-size:30px;text-align:center}
+.stage .sum{font-size:14.5px;color:#c9c3b6;text-align:center;min-height:44px;max-width:34ch}
+.opts h3{font-size:30px;margin:28px 0 12px}
+.opts h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid #d3c9b5;background:#fff;border-radius:999px;padding:11px 17px;font-weight:700;font-size:15.5px;display:inline-flex;gap:8px;align-items:center;transition:all .2s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on::before{content:"✓";color:var(--gold)}
+.addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:2px dashed #d3c9b5}
+.qty.big button{width:44px;height:44px;font-size:22px}
+/* menu list */
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.cats button{padding:10px 18px;border-radius:999px;border:2px solid var(--ink);font:800 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.cats button.on{background:var(--ink);color:#fff}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:760px){.mlist{grid-template-columns:1fr}}
+.mi{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:18px 0;border-bottom:1px solid #ddd4c2}
+.mi b{font:800 22px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.mi p{font-size:14.5px;color:#625d52;grid-column:1}
+.mi button{grid-row:1/span 2;grid-column:2;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;line-height:1}
+/* party */
+.party{background:var(--ink);color:var(--chalk);border-radius:30px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:860px){.party{grid-template-columns:1fr}}
+.party input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.party .seg{background:#262626}
+.party .seg button.on{background:var(--red)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.res div{background:#1d1d1d;border-radius:18px;padding:18px 10px;text-align:center}
+.res b{display:block;font:800 54px/1 var(--cond);color:var(--gold)}
+.res span{font-size:13.5px;color:#c9c3b6}
+.big-n{font:800 70px/1 var(--cond);color:#fff}
+</style>
+</head>
+<body data-page="menu">
+
+<section class="phero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">Μενού & online παραγγελία</span>
+    <h1>Πεινάς, αρχηγέ;</h1>
+    <p class="lead" style="color:#c9c3b6">Φτιάξε την πίτα σου όπως τη θέλεις, πρόσθεσε ό,τι άλλο τραβάει η όρεξη και στείλε την παραγγελία. Παραλαβή από την Κορομηλά ή delivery.</p>
+  </div>
+</section>
+
+<section class="sec" id="builder">
+  <div class="wrap bld">
+    <div class="stage">
+      <span class="eyebrow" style="color:var(--gold)">Η πίτα σου</span>
+      <div class="pita" id="pita" aria-hidden="true"><div class="bread"></div><div id="layers"></div><div class="paper"></div></div>
+      <h3 id="pName">Πίτα χοιρινό</h3>
+      <p class="sum" id="pSum"></p>
+    </div>
+    <div class="opts">
+      <h3>1. Κρέας</h3>
+      <div class="chips" data-g="meat" data-one="1"></div>
+      <h3>2. Υλικά</h3>
+      <div class="chips" data-g="veg"></div>
+      <h3>3. Σάλτσα</h3>
+      <div class="chips" data-g="sauce"></div>
+      <h3>4. Πίτα</h3>
+      <div class="chips" data-g="bread" data-one="1"></div>
+      <div class="addrow">
+        <span class="qty big"><button id="pm" aria-label="Λιγότερες">−</button><span id="pq">1</span><button id="pp" aria-label="Περισσότερες">+</button></span>
+        <button class="btn btn-red" id="pAdd" style="flex:1;min-width:220px">Βάλ’ την στην παραγγελία</button>
+      </div>
+      <p class="small" style="margin-top:12px">Τα υλικά και οι επιλογές είναι <span class="ph" data-note="Μπαίνουν τα δικά σας υλικά & τιμές">ενδεικτικά</span>· αλλάζουν από εσάς όποτε θέλετε.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="menu">
+  <div class="wrap">
+    <span class="eyebrow">Όλο το μενού</span>
+    <h2 style="margin-top:14px">Και κάτι ακόμα;</h2>
+    <div class="cats" id="cats"></div>
+    <div class="mlist ph" id="mlist" data-note="Ενδεικτικό μενού: μπαίνουν τα δικά σας πιάτα & τιμές"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="party">
+  <div class="wrap">
+    <div class="party rv">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Για παρέα, γραφείο, ματς</span>
+        <h2 style="margin:14px 0">Πόσα να πάρουμε;</h2>
+        <p style="color:#c9c3b6">Πες μας πόσοι είστε και πόσο πεινάτε. Ο Καπταίν υπολογίζει πίτες, καλαμάκια και πατάτες, και τα βάζει όλα στην παραγγελία με ένα κλικ.</p>
+        <div style="margin-top:26px"><div style="display:flex;justify-content:space-between;align-items:end"><span class="field"><span style="color:#bdb6a8">Άτομα</span></span><span class="big-n" id="ppl">6</span></div>
+        <input type="range" id="pplR" min="2" max="40" value="6" aria-label="Αριθμός ατόμων"></div>
+        <div class="field" style="margin-top:18px"><span style="color:#bdb6a8">Πείνα</span><div class="seg" id="hung"><button data-h="0.8">Τσιμπολόγημα</button><button data-h="1" class="on">Κανονική</button><button data-h="1.35">Καπταίν-πείνα</button></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <div class="res"><div><b id="rP">6</b><span>τυλιχτές πίτες</span></div><div><b id="rK">6</b><span>καλαμάκια σκέτα</span></div><div><b id="rF">2</b><span>μερίδες πατάτες</span></div></div>
+        <p style="color:#c9c3b6;font-size:14.5px">Μοιρασμένα μισά χοιρινό, μισά κοτόπουλο. Μπορείς να τα αλλάξεις μετά στο καλάθι.</p>
+        <button class="btn btn-red" id="partyAdd">Βάλ’ τα όλα στην παραγγελία</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="cp.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const G = {
+  meat:[["pork","Χοιρινό","#8a4a26"],["chicken","Κοτόπουλο","#d9a35c"],["mix","Μισό-μισό","#a8693a"]],
+  veg:[["tomato","Ντομάτα","#d6402f",1],["onion","Κρεμμύδι","#efe2ef",1],["fries","Πατάτες","#f2c14e",1],["lettuce","Μαρούλι","#7cb342"],["pepper","Πιπεριά","#4f9a3a"],["parsley","Μαϊντανός","#2e7d32"]],
+  sauce:[["tzatziki","Τζατζίκι","#f4f4ee",1],["mustard","Μουστάρδα","#e8b923"],["ketchup","Κέτσαπ","#b3261e"],["spicy","Καυτερή","#e5541d"],["yogurt","Σως γιαουρτιού","#efeadc"]],
+  bread:[["classic","Κλασική","",1],["thin","Λεπτή","",0],["wholegrain","Ολικής","",0]]
+};
+const st = { meat:"pork", veg:new Set(["tomato","onion","fries"]), sauce:new Set(["tzatziki"]), bread:"classic" }; let q = 1;
+$$(".chips").forEach(box => { const g = box.dataset.g, one = !!box.dataset.one;
+  box.innerHTML = G[g].map(([k,n]) => `<button class="chip" data-k="${k}" type="button">${n}</button>`).join("");
+  $$(".chip",box).forEach(c => c.onclick = () => { const k = c.dataset.k;
+    if(one) st[g] = k; else st[g].has(k) ? st[g].delete(k) : st[g].add(k);
+    render(); });
+});
+const nameOf = (g,k) => G[g].find(x=>x[0]===k)[1];
+function render(){
+  $$(".chips").forEach(box => { const g = box.dataset.g; $$(".chip",box).forEach(c => c.classList.toggle("on", box.dataset.one ? st[g]===c.dataset.k : st[g].has(c.dataset.k))); });
+  const L = [["meat",st.meat]].concat([...st.veg].map(k=>["veg",k]), [...st.sauce].map(k=>["sauce",k]));
+  $("#layers").innerHTML = L.map(([g,k],i) => { const c = G[g].find(x=>x[0]===k)[2]; const top = 66 - i*Math.min(6.5, 36/L.length);
+    const shape = g==="meat" ? `height:20%;border-radius:30px;background:repeating-linear-gradient(90deg,${c} 0 18px,${shade(c)} 18px 26px)` : g==="sauce" ? `height:7%;border-radius:50%;background:${c};left:18%;right:18%;opacity:.95` : `height:9%;background:radial-gradient(circle,${c} 40%,transparent 42%) 0 0/22px 22px`;
+    return `<div class="layer" style="top:${top}%;${shape};z-index:${i+1}"></div>`; }).join("");
+  requestAnimationFrame(() => $$(".layer").forEach((l,i) => setTimeout(() => l.classList.add("on"), i*60)));
+  $("#pName").textContent = "Πίτα " + nameOf("meat",st.meat).toLowerCase();
+  const parts = [...st.veg].map(k=>nameOf("veg",k).toLowerCase()).concat([...st.sauce].map(k=>nameOf("sauce",k).toLowerCase()));
+  $("#pSum").textContent = (parts.length ? "με " + parts.join(", ") : "σκέτη, μόνο κρέας") + " · πίτα " + nameOf("bread",st.bread).toLowerCase();
+  $("#pq").textContent = q;
+}
+function shade(h){ const n = parseInt(h.slice(1),16); const f = v => Math.max(0,(v-40)).toString(16).padStart(2,"0"); return "#"+f(n>>16)+f((n>>8)&255)+f(n&255); }
+$("#pm").onclick = () => { q = Math.max(1,q-1); render(); }; $("#pp").onclick = () => { q++; render(); };
+$("#pAdd").onclick = () => CPadd($("#pName").textContent, $("#pSum").textContent, q);
+render();
+
+/* ενδεικτικό μενού (χωρίς τιμές) */
+const M = {
+  "Πίτες":[["Πίτα χοιρινό","Καλαμάκι ή γύρος, ντομάτα, κρεμμύδι, πατάτες, τζατζίκι"],["Πίτα κοτόπουλο","Καλαμάκι κοτόπουλο, ντομάτα, πατάτες, σως"],["Πίτα κεμπάπ","Κεμπάπ, ντομάτα, κρεμμύδι, πάπρικα, γιαούρτι"],["Πίτα λουκάνικο","Χωριάτικο λουκάνικο, μουστάρδα, ντομάτα"]],
+  "Καλαμάκια":[["Καλαμάκι χοιρινό","Στη σχάρα, με ψωμάκι και λεμόνι"],["Καλαμάκι κοτόπουλο","Μαριναρισμένο μπούτι, στη σχάρα"],["Κεμπάπ","Χειροποίητο, στα κάρβουνα"],["Λουκάνικο","Χωριάτικο, στη σχάρα"]],
+  "Μερίδες":[["Μερίδα χοιρινό","3 καλαμάκια, πατάτες, ντομάτα, πίτα, τζατζίκι"],["Μερίδα κοτόπουλο","3 καλαμάκια, πατάτες, σαλάτα, πίτα"],["Ποικιλία για 2","Καλαμάκια, κεμπάπ, λουκάνικο, πατάτες, σάλτσες"]],
+  "Πατάτες & σαλάτες":[["Πατάτες τηγανητές","Η γενναία μερίδα του Καπταίν"],["Πατάτες με τυρί","Με τριμμένη φέτα και ρίγανη"],["Χωριάτικη","Ντομάτα, αγγούρι, κρεμμύδι, φέτα, ελιές"],["Τζατζίκι","Σπιτικό, για βούτηγμα"]],
+  "Αναψυκτικά":[["Coca-Cola 330ml",""],["Νερό 500ml",""],["Μπύρα",""]]
+};
+let cat = Object.keys(M)[0];
+const drawM = () => { $("#cats").innerHTML = Object.keys(M).map(c => `<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $$("#cats button").forEach(b => b.onclick = () => { cat = b.dataset.c; drawM(); });
+  $("#mlist").innerHTML = M[cat].map(([n,d]) => `<div class="mi"><b>${n}</b>${d?`<p>${d}</p>`:"<p></p>"}<button type="button" aria-label="Προσθήκη ${n}" data-n="${n}">+</button></div>`).join("");
+  $$("#mlist button").forEach(b => b.onclick = () => CPadd(b.dataset.n)); };
+drawM();
+
+/* παρέα */
+let H = 1;
+const calc = () => { const n = +$("#pplR").value; $("#ppl").textContent = n;
+  const p = Math.round(n*H), k = Math.round(n*1.2*H), f = Math.max(1,Math.ceil(n/3*H));
+  $("#rP").textContent = p; $("#rK").textContent = k; $("#rF").textContent = f; return {n,p,k,f}; };
+$("#pplR").oninput = calc;
+$$("#hung button").forEach(b => b.onclick = () => { $$("#hung button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); H = +b.dataset.h; calc(); });
+calc();
+$("#partyAdd").onclick = () => { const r = calc(); const hp = Math.ceil(r.p/2), hk = Math.ceil(r.k/2);
+  CPadd("Πίτα χοιρινό","για την παρέα · κλασική",hp); CPadd("Πίτα κοτόπουλο","για την παρέα · κλασική",r.p-hp);
+  CPadd("Καλαμάκι χοιρινό","",hk); CPadd("Καλαμάκι κοτόπουλο","",r.k-hk); CPadd("Πατάτες τηγανητές","",r.f);
+  CPtoast(`Έτοιμο! Παραγγελία για ${r.n} άτομα 🎉`); setTimeout(CPopen, 700); };
+})();
+</script>
+</body>
+</html>

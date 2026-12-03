@@ -11,7 +11,7 @@ export type Demo = {
 
 export const DEMOS: Demo[] = [
   { slug: "viacrete", name: "ViaCrete.gr Travel Services", kind: "Online ταξιδιωτικό γραφείο 3 σελίδων EL/EN · έμφαση στη νομική κάλυψη: στοιχεία επιχείρησης & ΜΗ.Τ.Ε., όροι, ακυρώσεις, GDPR, cookies με ισότιμη απόρριψη, παράπονα· + WordPress plugin (Κρήτη)", created: "2026-12-03" },
-  { slug: "captain-skg", name: "Captain", kind: "Ψαροταβέρνα & all day · μενού ημέρας, online κράτηση τραπεζιού, γκαλερί, FAQ (Θεσσαλονίκη)", created: "2026-12-02", instagram: "https://www.instagram.com/captain.skg/" },
+  { slug: "captain-skg", name: "ΚΑΠΤΑΙΝ · Meat Greek", kind: "Σουβλατζίδικο 3 σελίδων · «Φτιάξε την πίτα σου» με ζωντανή πίτα, online παραγγελία παραλαβή/delivery, «Πόσα να πάρουμε;» για παρέα, γκαλερί & χάρτης (Προξένου Κορομηλά 9)", created: "2026-12-03", instagram: "https://www.instagram.com/captain.skg/" },
   { slug: "epavli-marokkou", name: "Έπαυλη Μαρόκκου", kind: "Χώρος εκδηλώσεων · υπηρεσίες γάμου/βάπτισης/εταιρικών, αίτημα προσφοράς με ημερομηνία & άτομα, γκαλερί, διαδικασία 4 βημάτων (Θεσσαλονίκη)", created: "2026-12-02", instagram: "https://www.instagram.com/epavlimarokkou/" },
   { slug: "maori-cafe", name: "Maori Cafe", kind: "Specialty coffee & brunch · μενού με τιμές, take away, γκαλερί, FAQ (Θεσσαλονίκη)", created: "2026-12-02", instagram: "https://www.instagram.com/maori_cafe_skg/" },
   { slug: "eclectic-hair", name: "Eclectic Hair", kind: "Κομμωτήριο · τιμοκατάλογος υπηρεσιών, online ραντεβού με επιλογή υπηρεσίας, before/after, FAQ (Θεσσαλονίκη)", created: "2026-12-02", instagram: "https://www.instagram.com/eclectichairskg/" },

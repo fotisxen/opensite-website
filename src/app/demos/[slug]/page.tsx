@@ -27,7 +27,8 @@ export default async function DemoPage({
     <>
       <meta httpEquiv="refresh" content={`0;url=${href}`} />
       <script
-        dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(href)})` }}
+        // keep ?clean (and any #hash) so pitch links open the demo without the notes
+        dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(href)}+location.search+location.hash)` }}
       />
       <p style={{ padding: "120px 16px", textAlign: "center" }}>
         <a href={href}>Άνοιγμα demo →</a>
