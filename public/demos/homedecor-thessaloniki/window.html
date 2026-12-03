@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#474b33">
+<title>Σχεδιάστε το παράθυρό σας · Κουρτίνες & στόρια · Οικίας Ένδυση</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("oi-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="oi.css">
+<style>
+.cfg{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:960px){.cfg{grid-template-columns:1fr}}
+.scene{position:sticky;top:96px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -45px rgba(40,35,25,.6)}
+@media(max-width:960px){.scene{position:relative;top:0}}
+.scene svg{display:block;width:100%;height:auto}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.meter span{font-size:13px;color:#7b7466;font-weight:700;letter-spacing:.04em}
+.meter .bar{height:8px;border-radius:8px;background:var(--linen);overflow:hidden;margin-top:6px}
+.meter .bar i{display:block;height:100%;border-radius:8px;transition:width .5s var(--ease)}
+.panel{display:flex;flex-direction:column;gap:20px}
+.grp h3{font-size:20px;margin-bottom:10px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:520px){.types{grid-template-columns:repeat(3,1fr)}}
+.types button{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13.5px;font-weight:500;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.types button svg{width:34px;height:28px}
+.types button.on{border-color:var(--olive);background:#f4f3ec;box-shadow:inset 0 0 0 1px var(--olive)}
+.seg{display:flex;background:var(--linen);border-radius:999px;padding:4px}
+.seg button{flex:1;padding:10px 8px;border-radius:999px;font-weight:700;font-size:14.5px}
+.seg button.on{background:#fff;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw button.on{box-shadow:0 0 0 2.5px var(--olive)}
+.rng{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.rng input{grid-column:1/-1;width:100%;accent-color:var(--olive)}
+.rng b{font:600 18px/1 var(--serif)}
+.sumbox{background:var(--linen);border-radius:16px;padding:18px}
+.sumbox ul{list-style:none;display:grid;gap:4px;margin-top:8px;font-size:15.5px}
+.mform{background:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 1px 0 var(--line)}
+.mform .full{grid-column:1/-1}
+@media(max-width:600px){.mform{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="win">
+
+<section class="phero">
+  <div class="wrap">
+    <span class="kick">Διαμορφωτής</span>
+    <h1>Σχεδιάστε <i>το παράθυρό σας.</i></h1>
+    <p class="lead" style="margin-top:12px">Διαλέξτε τύπο, ύφασμα, χρώμα και διαστάσεις και δείτε αμέσως πώς θα δείχνει και πόσο φως θα μπαίνει. Μετά, κλείστε ραντεβού μέτρησης.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap cfg">
+    <div class="scene" id="scene">
+      <svg id="svg" viewBox="0 0 600 440" role="img" aria-label="Προεπισκόπηση παραθύρου"></svg>
+      <div class="meters"><div class="meter"><span>Φως στον χώρο · <b id="lt">—</b></span><div class="bar"><i id="ltb" style="background:#e3b75a"></i></div></div><div class="meter"><span>Ιδιωτικότητα · <b id="pv">—</b></span><div class="bar"><i id="pvb" style="background:var(--olive)"></i></div></div></div>
+    </div>
+    <div class="panel">
+      <div class="grp"><h3>1. Τύπος</h3><div class="types" id="types"></div></div>
+      <div class="grp" id="opG"><h3>2. Ύφασμα</h3><div class="seg" id="op"></div></div>
+      <div class="grp"><h3>3. Χρώμα <span class="small" id="cn"></span></h3><div class="sw" id="sw"></div></div>
+      <div class="grp"><h3>4. Διαστάσεις ανοίγματος</h3>
+        <div class="rng"><span>Πλάτος</span><b id="wv"></b><input type="range" id="W" min="60" max="400" step="5" value="200" aria-label="Πλάτος σε εκατοστά"></div>
+        <div class="rng" style="margin-top:10px"><span>Ύψος</span><b id="hv"></b><input type="range" id="H" min="60" max="300" step="5" value="240" aria-label="Ύψος σε εκατοστά"></div>
+        <div class="rng" style="margin-top:10px"><span id="ol">Άνοιγμα</span><b id="ov"></b><input type="range" id="O" min="0" max="100" value="20" aria-label="Άνοιγμα / κλίση"></div>
+      </div>
+      <div class="sumbox"><b style="font:600 20px/1 var(--serif)">Η επιλογή σας</b><ul id="sum"></ul><p class="small ph" data-note="Τιμή μετά τη μέτρηση: δεν μπαίνουν τιμές online" style="margin-top:8px">Η τελική πρόταση δίνεται μετά τη μέτρηση στον χώρο σας.</p></div>
+      <a class="btn btn-olive" href="#measure">Ραντεβού μέτρησης με αυτή την επιλογή →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec lin" id="measure">
+  <div class="wrap">
+    <span class="kick">Ραντεβού μέτρησης</span>
+    <h2 style="margin:14px 0 24px">Ερχόμαστε <i>να μετρήσουμε.</i></h2>
+    <form class="mform" id="mf" novalidate>
+      <label class="field"><span>Ονοματεπώνυμο</span><input id="mn" autocomplete="name"></label>
+      <label class="field"><span>Κινητό</span><input id="mt" inputmode="tel" autocomplete="tel"></label>
+      <label class="field"><span>Περιοχή</span><select id="ma"><option>Καλαμαριά</option><option>Κέντρο Θεσσαλονίκης</option><option>Πυλαία / Πανόραμα</option><option>Θέρμη</option><option>Περαία / Επανομή</option><option>Άλλη περιοχή</option></select></label>
+      <label class="field"><span>Πόσα παράθυρα / ανοίγματα;</span><input id="mq" type="number" min="1" value="1"></label>
+      <label class="field"><span>Προτιμώμενη μέρα</span><input id="md" type="date"></label>
+      <label class="field"><span>Ώρα</span><select id="mh"><option>Πρωί (09–13)</option><option>Απόγευμα (17–20)</option></select></label>
+      <label class="field full"><span>Η επιλογή σας (από τον διαμορφωτή)</span><textarea id="mx" rows="2"></textarea></label>
+      <p class="err full" id="me"></p>
+      <button class="btn btn-olive full" type="submit">Κλείστε ραντεβού μέτρησης</button>
+    </form>
+  </div>
+</section>
+
+<script src="oi.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const T = [
+  ["wave","Κουρτίνα wave",'<path d="M4 4h26M6 6c2 6 0 14 2 20M12 6c2 6 0 14 2 20M18 6c2 6 0 14 2 20M24 6c2 6 0 14 2 20" stroke="currentColor" fill="none" stroke-width="2"/>',"Άνοιγμα"],
+  ["roller","Ρόλερ",'<rect x="4" y="3" width="26" height="4" rx="2" fill="currentColor"/><rect x="6" y="7" width="22" height="14" fill="currentColor" opacity=".45"/>',"Κατέβασμα"],
+  ["zebra","Zebra μέρα-νύχτα",'<rect x="4" y="3" width="26" height="4" rx="2" fill="currentColor"/>'+[0,1,2,3].map(i=>`<rect x="6" y="${8+i*5}" width="22" height="2.5" fill="currentColor"/>`).join(""),"Μέρα ↔ νύχτα"],
+  ["wood","Ξύλινο στόρι",[0,1,2,3,4].map(i=>`<rect x="5" y="${4+i*5}" width="24" height="3" rx="1" fill="currentColor"/>`).join(""),"Κλίση περσίδων"],
+  ["vertical","Κάθετες περσίδες",[0,1,2,3,4].map(i=>`<rect x="${6+i*5}" y="4" width="3" height="20" rx="1" fill="currentColor"/>`).join(""),"Άνοιγμα"],
+  ["awning","Τέντα",'<path d="M3 8h28l-4 9H7z" fill="currentColor" opacity=".6"/><path d="M3 8h28" stroke="currentColor" stroke-width="2"/>',"Άνοιγμα τέντας"]
+];
+const OPQ = [["voile","Διάφανο",.32],["semi","Ημιδιάφανο",.62],["black","Blackout",.97]];
+const COL = [["Λευκό","#f4f1ea"],["Εκρού","#e6dcc8"],["Άμμος","#cdb894"],["Γκρι","#9a978f"],["Ανθρακί","#4a4845"],["Ελαιόλαδο","#6b6f4e"],["Τερακότα","#b0623f"],["Navy","#34495e"]];
+const S = {t:"wave", o:"voile", c:1, W:200, H:240, O:20};
+const qt = new URLSearchParams(location.search).get("t"); if(qt && T.find(x=>x[0]===qt)) S.t = qt;
+$("#types").innerHTML = T.map(t => `<button type="button" data-t="${t[0]}"><svg viewBox="0 0 34 28" aria-hidden="true">${t[2]}</svg>${t[1]}</button>`).join("");
+$("#op").innerHTML = OPQ.map(o => `<button type="button" data-o="${o[0]}">${o[1]}</button>`).join("");
+$("#sw").innerHTML = COL.map((c,i) => `<button type="button" data-c="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}"></button>`).join("");
+$$("#types button").forEach(b => b.onclick = () => { S.t = b.dataset.t; S.O = S.t==="wave"||S.t==="vertical" ? 20 : 60; $("#O").value = S.O; draw(); });
+$$("#op button").forEach(b => b.onclick = () => { S.o = b.dataset.o; draw(); });
+$$("#sw button").forEach(b => b.onclick = () => { S.c = +b.dataset.c; draw(); });
+["W","H","O"].forEach(k => $("#"+k).oninput = e => { S[k] = +e.target.value; draw(); });
+function draw(){
+  $$("#types button").forEach(b => b.classList.toggle("on", b.dataset.t===S.t));
+  $$("#op button").forEach(b => b.classList.toggle("on", b.dataset.o===S.o));
+  $$("#sw button").forEach(b => b.classList.toggle("on", +b.dataset.c===S.c));
+  const t = T.find(x=>x[0]===S.t), col = COL[S.c][1], op = OPQ.find(x=>x[0]===S.o)[2], ext = S.t==="awning";
+  $("#opG").style.display = (S.t==="wood"||ext) ? "none" : "";
+  $("#cn").textContent = "· " + COL[S.c][0]; $("#wv").textContent = S.W+" εκ."; $("#hv").textContent = S.H+" εκ."; $("#ol").textContent = t[3]; $("#ov").textContent = S.O+"%";
+  // διαστάσεις παραθύρου στη σκηνή
+  const ww = 120 + (S.W-60)/340*300, wh = 110 + (S.H-60)/240*200, wx = 300 - ww/2, wy = 40 + (260-wh)/2 + 10;
+  let g = "", cover = 0, eff = op;
+  const sky = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc7e8"/><stop offset="1" stop-color="#e3f0f7"/></linearGradient><pattern id="awn" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="${col}"/><rect x="12" width="12" height="10" fill="#fff" opacity=".85"/></pattern></defs>`;
+  const outside = `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#sky)"/><circle cx="${wx+ww*.78}" cy="${wy+wh*.25}" r="16" fill="#fff6c9"/><path d="M${wx} ${wy+wh} q ${ww*.2} -${wh*.35} ${ww*.4} -${wh*.18} q ${ww*.25} -${wh*.3} ${ww*.6} -${wh*.05} V${wy+wh}z" fill="#9db58a"/>`;
+  const frame = `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="none" stroke="#fff" stroke-width="7"/><line x1="300" y1="${wy}" x2="300" y2="${wy+wh}" stroke="#fff" stroke-width="5"/>`;
+  if(ext){
+    const op2 = S.O/100, depth = 30 + op2*80;
+    g = `<rect width="600" height="440" fill="#f4efe6"/><rect y="380" width="600" height="60" fill="#d9d2c4"/>${outside.replace(/url\(#sky\)/,"#6f8ea8").replace(/#9db58a/,"#5b6d5a")}${frame}
+      <rect x="${wx-30}" y="${wy-26}" width="${ww+60}" height="8" fill="#555"/>
+      <path d="M${wx-30} ${wy-20} L${wx+ww+30} ${wy-20} L${wx+ww+30+op2*10} ${wy-20+depth} L${wx-30-op2*10} ${wy-20+depth} Z" fill="url(#awn)" stroke="#555" stroke-width="1.5"/>
+      <path d="M${wx-30-op2*10} ${wy-20+depth} ${Array.from({length:12},(_,i)=>{const x=wx-30-op2*10+(ww+60+op2*20)/12*(i+1);return `L${x-((ww+60)/24)} ${wy-12+depth} L${x} ${wy-20+depth}`}).join(" ")}" fill="${col}" stroke="#555" stroke-width="1"/>
+      <ellipse cx="300" cy="${wy+wh+30}" rx="${(ww+60)/2*op2+20}" ry="14" fill="#000" opacity="${.12+op2*.12}"/>`;
+    cover = op2*.6; eff = .9;
+  } else {
+    const room = `<rect width="600" height="440" fill="#efe9df"/><rect y="370" width="600" height="70" fill="#c9b79c"/><rect y="366" width="600" height="6" fill="#b8a588"/>`;
+    let cur = "";
+    const rail = `<rect x="${wx-40}" y="${wy-22}" width="${ww+80}" height="6" rx="3" fill="#6b655b"/>`;
+    if(S.t==="wave"){ const open = S.O/100, half = (ww+80)/2, w1 = half*(1-open*.75), n = Math.max(3, Math.round(w1/16));
+      const panel = (x0, dir) => { let p = ""; for(let i=0;i<n;i++){ const x = dir>0 ? x0 + i*w1/n : x0 - (i+1)*w1/n; p += `<rect x="${x}" y="${wy-16}" width="${w1/n+1}" height="${366-(wy-16)}" fill="${col}" opacity="${op}"/><rect x="${x+w1/n*.55}" y="${wy-16}" width="${w1/n*.45}" height="${366-(wy-16)}" fill="#000" opacity="${.07+op*.08}"/>`; } return p; };
+      cur = rail + panel(wx-40, 1) + panel(wx+ww+40, -1); cover = Math.min(1, (w1*2-80)/ww);
+    } else if(S.t==="roller" || S.t==="zebra"){ const down = S.t==="roller" ? S.O/100 : 1, h = wh*down;
+      cur = `<rect x="${wx-8}" y="${wy-14}" width="${ww+16}" height="12" rx="6" fill="#d8d4cc"/>`;
+      if(S.t==="roller") cur += `<rect x="${wx-4}" y="${wy-4}" width="${ww+8}" height="${h}" fill="${col}" opacity="${op}"/><rect x="${wx-4}" y="${wy-4+h}" width="${ww+8}" height="5" fill="#bbb"/>`;
+      else { const shift = S.O/100, band = 18; for(let y = 0; y < wh+4; y += band*2){ cur += `<rect x="${wx-4}" y="${wy-4+y}" width="${ww+8}" height="${band}" fill="${col}" opacity="${op}"/><rect x="${wx-4}" y="${wy-4+y+band}" width="${ww+8}" height="${band}" fill="${col}" opacity="${.15+(op-.15)*shift}"/>`; } }
+      cover = S.t==="roller" ? down : 1; if(S.t==="zebra") eff = op*(.5+.5*S.O/100);
+    } else if(S.t==="wood"){ const tilt = S.O/100, n = Math.round(wh/12); eff = .95;
+      cur = `<rect x="${wx-6}" y="${wy-12}" width="${ww+12}" height="10" fill="#8a6a49"/>`;
+      for(let i=0;i<n;i++){ const y = wy + i*wh/n; cur += `<rect x="${wx-4}" y="${y}" width="${ww+8}" height="${2+tilt*(wh/n-2)}" fill="${col==="#f4f1ea"?"#a47d55":col}" stroke="#00000022"/>`; }
+      cover = .25+tilt*.75; eff = 1;
+    } else if(S.t==="vertical"){ const open = S.O/100, n = Math.round(ww/16);
+      cur = `<rect x="${wx-6}" y="${wy-12}" width="${ww+12}" height="8" fill="#d8d4cc"/>`;
+      for(let i=0;i<n;i++){ const x = wx + i*ww/n; const w = (ww/n)*(1-open*.85); cur += `<rect x="${x}" y="${wy-4}" width="${w}" height="${wh+8}" fill="${col}" opacity="${op}"/>`; }
+      cover = 1-open*.85;
+    }
+    g = room + outside + frame + cur;
+  }
+  const light = Math.round(100*(1 - cover*eff*(ext?.45:.92))), priv = Math.round(100*Math.min(1, cover*(ext?.3:1)*(S.t==="wood"?1:op+.05)));
+  const dark = ext ? 0 : (1-light/100)*.45;
+  $("#svg").innerHTML = sky + g + (dark ? `<rect width="600" height="440" fill="#1b1a17" opacity="${dark}" pointer-events="none"/>` : "") + `<text x="20" y="28" font-family="Alegreya Sans" font-size="14" fill="${ext?"#555":"#7b7466"}">${ext?"Εξωτερική όψη":"Εσωτερικός χώρος"} · ${S.W}×${S.H} εκ.</text>`;
+  $("#lt").textContent = light+"%"; $("#ltb").style.width = light+"%"; $("#pv").textContent = priv+"%"; $("#pvb").style.width = priv+"%";
+  const sumTxt = [t[1], (S.t==="wood"||ext) ? null : OPQ.find(x=>x[0]===S.o)[1]+" ύφασμα", "Χρώμα: "+COL[S.c][0], `Άνοιγμα: ${S.W} × ${S.H} εκ.`].filter(Boolean);
+  $("#sum").innerHTML = sumTxt.map(x=>`<li>✓ ${x}</li>`).join(""); $("#mx").value = sumTxt.join(" · ");
+}
+draw();
+$("#mf").onsubmit = e => { e.preventDefault(); const n = $("#mn").value.trim(), t = $("#mt").value.replace(/\D/g,"");
+  if(!n || t.length < 10){ $("#me").textContent = "Συμπληρώστε ονοματεπώνυμο και κινητό."; return; }
+  e.target.innerHTML = `<div class="full" style="text-align:center;padding:20px 0"><span class="kick">Ευχαριστούμε</span><h3 style="font-size:34px;margin:12px 0">Τα λέμε από κοντά, ${n.split(" ")[0].replace(/[<>&]/g,"")}!</h3><p class="lead" style="margin:0 auto">${$("#ma").value} · ${$("#mq").value} ${+$("#mq").value===1?"άνοιγμα":"ανοίγματα"} · ${$("#mh").value}</p><p class="small" style="margin-top:12px">Θα σας καλέσουμε για να επιβεβαιώσουμε την ώρα της μέτρησης. (demo: δεν στέλνεται τίποτα)</p></div>`;
+  OItoast("Το ραντεβού καταχωρήθηκε 📏"); };
+})();
+</script>
+</body>
+</html>
