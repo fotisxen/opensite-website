@@ -295,7 +295,7 @@ html:not(.notes) .tip{display:none}
   .new span{display:none}
 }
 </style>
-<script src="store.js?v=3"></script>
+<script src="store.js?v=4"></script>
 </head>
 <body>
 <div class="app">
@@ -371,12 +371,12 @@ const PERMS={admin:['Administrator · everything','Διαχειριστής · �
 /* ---------- router ---------- */
 let R={v:'home'};
 const go=(v,id)=>{R={v,id};render();$('#view').scrollTop=0;$('#side').classList.remove('on')};
-const NAV=[['home','◐',['My day','Η μέρα μου','Ma journée']],['inbox','✉',['Website inbox','Εισερχόμενα site','Boîte du site']],['tasks','✓',['Tasks','Εργασίες','Tâches']],['cases','▣',['Cases','Υποθέσεις','Dossiers']],['clients','☺',['Clients','Πελάτες','Clients']],['templates','📝',['Document templates','Πρότυπα εγγράφων','Modèles de documents']],['calendar','◷',['Calendar','Ημερολόγιο','Agenda']],['invoices','$',['Invoices','Τιμολόγια','Factures']],['reports','▤',['Reports','Αναφορές','Rapports']],['settings','⚙',['Settings','Ρυθμίσεις','Paramètres']]];
+const NAV=[['home','◐',['My day','Η μέρα μου','Ma journée']],['inbox','✉',['Website inbox','Εισερχόμενα site','Boîte du site']],['tasks','✓',['Tasks','Εργασίες','Tâches']],['cases','▣',['Cases','Υποθέσεις','Dossiers']],['clients','☺',['Clients','Πελάτες','Clients']],['templates','📝',['Document templates','Πρότυπα εγγράφων','Modèles de documents']],['calendar','◷',['Calendar','Ημερολόγιο','Agenda']],['invoices','$',['Invoices','Τιμολόγια','Factures']],['reports','▤',['Reports','Αναφορές','Rapports']],['settings','⚙',['Settings','Ρυθμίσεις','Paramètres']],['docs','🗂',['Documents & originals','Έγγραφα & πρωτότυπα','Documents et originaux']],['props','🏠',['Properties','Ακίνητα','Propriétés']],['pros','🤝',['Professionals','Συνεργάτες','Professionnels']],['cash','€',['Case expenses','Έξοδα υποθέσεων','Débours']],['taxp','🧾',['Tax declarations','Φορολογικές δηλώσεις','Déclarations fiscales']],['stats','📈',['Statistics','Στατιστικά','Statistiques']],['lists','☰',['Lists & categories','Λίστες & κατηγορίες','Listes et catégories']],['migrate','⇄',['From Ultima','Μεταφορά από Ultima','Depuis Ultima']]];
 function chrome(){
  const mine=S.tasks.filter(t=>t.to===S.me&&!t.done).length,unread=S.inbox.filter(x=>!x.read).length;
  const cnt={tasks:mine||'',inbox:unread||''};
- const GR=[[['Every day','Καθημερινά','Au quotidien'],['home','tasks','inbox']],[['Records','Αρχείο','Dossiers'],['cases','clients','templates']],[['Office','Γραφείο','Bureau'],['calendar','invoices','reports','settings']]];
- $('#nav').innerHTML=GR.map(([g,vs])=>`<div class="sh">${tr(g)}</div>`+vs.map(v=>{const [,ic,lab]=NAV.find(n=>n[0]===v);return `<button class="nv ${R.v===v||(R.v==='case'&&v==='cases')||(R.v==='client'&&v==='clients')||(R.v==='doc'&&v==='templates')?'on':''}" data-v="${v}"><span class="ic">${ic}</span><span>${tr(lab)}</span><em>${cnt[v]||''}</em></button>`}).join('')).join('');
+ const GR=[[['Every day','Καθημερινά','Au quotidien'],['home','tasks','inbox']],[['Records','Αρχείο','Dossiers'],['cases','clients','docs','props','pros','templates']],[['Office','Γραφείο','Bureau'],['calendar','invoices','cash','taxp','reports','stats']],[['Administration','Διαχείριση','Administration'],['settings','lists','migrate']]];
+ $('#nav').innerHTML=GR.map(([g,vs])=>`<div class="sh">${tr(g)}</div>`+vs.map(v=>{const [,ic,lab]=NAV.find(n=>n[0]===v);return `<button class="nv ${R.v===v||(R.v==='case'&&v==='cases')||(R.v==='client'&&v==='clients')||(R.v==='doc'&&v==='templates')||(R.v==='pro'&&v==='pros')?'on':''}" data-v="${v}"><span class="ic">${ic}</span><span>${tr(lab)}</span><em>${cnt[v]||''}</em></button>`}).join('')).join('');
  $$('#nav .nv').forEach(b=>b.onclick=()=>go(b.dataset.v));
  $('#offH').textContent=T('Offices · now','Γραφεία · τώρα','Bureaux · maintenant');
  $('#offs').innerHTML=Object.keys(OFF).map(o=>{const t=ICS.tzNow(OFF[o].tz);return `<div class="${t.open?'op':'cl'}"><b>${offN(o)}</b><i>${t.s}</i></div>`}).join('');
@@ -802,5 +802,6 @@ render();login();
 </script>
 <script src="templates.js?v=1"></script>
 <script src="docgen.js?v=1"></script>
+<script src="ultima.js?v=1"></script>
 </body>
 </html>
