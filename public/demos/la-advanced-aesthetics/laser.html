@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a2e29">
+<title>Laser planner · Laser Alexandrite GentleMax Pro Candela · L.A. Advanced Aesthetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("la-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="la.css">
+<style>
+.pl{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+@media(max-width:900px){.pl{grid-template-columns:1fr}}
+.body{background:#fff;border-radius:26px;padding:20px;box-shadow:0 1px 0 var(--line);position:sticky;top:96px;text-align:center}
+@media(max-width:900px){.body{position:relative;top:0}}
+.body svg{width:min(300px,100%);height:auto}
+.z{fill:#efe4da;stroke:#d8c7b8;stroke-width:1.5;cursor:pointer;transition:fill .25s}
+.z:hover{fill:#e6d3c3}
+.z.on{fill:var(--gold);stroke:#a98657}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;background:#fff}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.card{background:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--line);margin-bottom:18px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat div{background:var(--ivory);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font:300 34px/1 var(--serif)}
+.stat span{font-size:12.5px;color:#9a8b80}
+.tl{display:grid;gap:8px;margin-top:16px;counter-reset:n}
+.tl div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:2px solid var(--gold);padding:8px 12px;background:var(--paper);border-radius:0 12px 12px 0;font-size:14.5px}
+.tl div::before{counter-increment:n;content:counter(n) "η συνεδρία";font-weight:700;min-width:96px}
+.tl .sum{color:#9a8b80;font-size:13px}
+.pkg{display:none;background:var(--esp);color:#fff;border-radius:20px;padding:18px 20px;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pkg.on{display:flex}
+</style>
+</head>
+<body data-page="laser">
+<section class="phero">
+  <div class="wrap">
+    <span class="eye">Laser Alexandrite · GentleMax Pro® Candela</span>
+    <h1>Σχεδιάστε <em>τις συνεδρίες σας.</em></h1>
+    <p class="lead" style="margin-top:12px">Πατήστε στις περιοχές που θέλετε και δείτε πόσες συνεδρίες χρειάζονται περίπου και πότε θα γίνουν. Χάρη στον συνδυασμό 755nm + 1064nm, δεν χρειάζεται να σταματήσετε το καλοκαίρι.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap pl">
+    <div class="body">
+      <svg viewBox="0 0 200 420" role="group" aria-label="Επιλογή περιοχών σώματος">
+        <circle class="z" data-z="face" cx="100" cy="34" r="24"><title>Πρόσωπο / άνω χείλος</title></circle>
+        <path d="M70 66 h60 l10 20 l-4 70 h-72 l-4 -70z" fill="#f4ebe3" stroke="#d8c7b8" stroke-width="1.5"/>
+        <path class="z" data-z="arms" d="M60 70 l-22 110 l12 4 l22 -96z M140 70 l22 110 l-12 4 l-22 -96z"><title>Χέρια</title></path>
+        <ellipse class="z" data-z="underarm" cx="74" cy="88" rx="7" ry="9"/><ellipse class="z" data-z="underarm" cx="126" cy="88" rx="7" ry="9"/>
+        <path class="z" data-z="belly" d="M82 120 h36 v34 h-36z"><title>Κοιλιά / γραμμή</title></path>
+        <path class="z" data-z="bikini" d="M66 158 h68 l-14 30 h-40z"><title>Μπικίνι</title></path>
+        <path class="z" data-z="legs" d="M68 190 h28 l-4 200 h-18z M104 190 h28 l-6 200 h-18z"><title>Πόδια</title></path>
+      </svg>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div>
+      <div class="card">
+        <span class="eye">Οι περιοχές σας</span>
+        <h3 style="font-size:30px;margin-top:8px" id="sel">Πατήστε πάνω στη σιλουέτα</h3>
+        <div class="stat"><div><b id="ses">—</b><span class="ph" data-note="Ενδεικτικά">συνεδρίες</span></div><div><b id="dur">—</b><span class="ph" data-note="Ενδεικτικά">λεπτά / συνεδρία</span></div><div><b id="gap">—</b><span>εβδομάδες κενό</span></div></div>
+      </div>
+      <div class="pkg" id="pkg"><div><b style="font:400 20px/1.2 var(--serif)">Πόδια + Μπικίνι + Μασχάλες</b><div style="color:#cbbdb1;font-size:14px">Το πακέτο τριών περιοχών</div></div><div class="ph" data-note="Από την προσφορά των posts σας"><s style="color:#a8998d">150€</s> <b style="font:300 34px/1 var(--serif);color:var(--gold)">99€</b></div></div>
+      <div class="card" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><div><span class="eye">Χρονοδιάγραμμα</span><h3 style="margin-top:8px">Πότε θα είστε έτοιμες;</h3></div><label class="field" style="min-width:180px"><span>1η συνεδρία</span><input type="date" id="start"></label></div>
+        <div class="tl" id="tl"></div>
+        <p class="small" style="margin-top:12px" id="ready"></p>
+        <button class="btn btn-esp" type="button" id="bookFirst" style="margin-top:16px">Κλείστε την 1η συνεδρία</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="la.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const Z = {face:["Πρόσωπο",15,5,6],underarm:["Μασχάλες",10,6,6],arms:["Χέρια",30,6,8],belly:["Κοιλιά / γραμμή",15,6,6],bikini:["Μπικίνι",15,6,7],legs:["Πόδια",45,8,7],back:["Πλάτη",30,8,8]};
+const S = new Set();
+$("#chips").innerHTML = Object.entries(Z).map(([k,v]) => `<button type="button" data-z="${k}">${v[0]}</button>`).join("");
+const d0 = new Date(); d0.setDate(d0.getDate()+3); if(d0.getDay()===0) d0.setDate(d0.getDate()+1); $("#start").value = `${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,"0")}-${String(d0.getDate()).padStart(2,"0")}`;
+document.addEventListener("click", e => { const t = e.target.closest("[data-z]"); if(!t) return; const k = t.dataset.z; S.has(k) ? S.delete(k) : S.add(k); draw(); });
+$("#start").onchange = draw;
+function draw(){
+  $$("[data-z]").forEach(el => el.classList.toggle("on", S.has(el.dataset.z)));
+  const a = [...S].map(k => Z[k]);
+  $("#pkg").classList.toggle("on", S.has("legs") && S.has("bikini") && S.has("underarm"));
+  if(!a.length){ $("#sel").textContent = "Πατήστε πάνω στη σιλουέτα"; ["ses","dur","gap"].forEach(i=>$("#"+i).textContent="—"); $("#tl").innerHTML = ""; $("#ready").textContent = ""; return; }
+  $("#sel").textContent = a.map(x=>x[0]).join(" · ");
+  const ses = Math.max(...a.map(x=>x[3])), dur = a.reduce((s,x)=>s+x[1],0), gap = Math.max(...a.map(x=>x[2]));
+  $("#ses").textContent = ses; $("#dur").textContent = "~"+dur; $("#gap").textContent = gap;
+  const st = new Date($("#start").value+"T12:00"), out = [];
+  for(let i=0;i<ses;i++){ const d = new Date(st); d.setDate(d.getDate()+i*gap*7); out.push(d); }
+  const f = d => d.toLocaleDateString("el-GR",{day:"numeric",month:"short",year:"numeric"});
+  $("#tl").innerHTML = out.map(d => `<div><span>${f(d)}</span><span class="sum">${[6,7,8].includes(d.getMonth())?"☀️ και το καλοκαίρι":""}</span></div>`).join("");
+  $("#ready").textContent = `Με αυτό το πρόγραμμα, ο κύκλος ολοκληρώνεται περίπου ${out[out.length-1].toLocaleDateString("el-GR",{month:"long",year:"numeric"})}. Οι συνεδρίες προσαρμόζονται μετά την αξιολόγηση.`;
+}
+$("#bookFirst").onclick = () => LAbook({k:"laser", date:$("#start").value, t:null, note: S.size ? "Laser: " + [...S].map(k=>Z[k][0]).join(", ") : ""});
+S.add("legs"); S.add("bikini"); S.add("underarm"); draw();
+})();
+</script>
+</body>
+</html>

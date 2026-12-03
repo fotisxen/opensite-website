@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a2e29">
+<title>Θεραπείες προσώπου, σώματος & laser · L.A. Advanced Aesthetics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("la-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="la.css">
+<style>
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.flt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.flt button.on{background:var(--esp);color:#fff;border-color:var(--esp)}
+.list{display:grid;gap:18px;margin-top:30px}
+.row{display:grid;grid-template-columns:240px 1fr auto;gap:26px;align-items:center;background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 0 var(--line)}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+.row .pic{aspect-ratio:4/3}
+.row h3{font-size:28px;margin-bottom:6px}
+.row p{color:var(--ink2);font-size:15.5px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.facts span{background:var(--ivory);border-radius:999px;padding:6px 12px;font-size:13px}
+.side{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:170px}
+@media(max-width:860px){.side{align-items:flex-start}}
+.quiz{background:var(--blush);border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px;border:1px solid transparent}
+.qs button.on{border-color:var(--esp)}
+</style>
+</head>
+<body data-page="tr">
+<section class="phero">
+  <div class="wrap">
+    <span class="eye">Θεραπείες</span>
+    <h1>Πρόσωπο, σώμα <em>& laser.</em></h1>
+    <p class="lead" style="margin-top:12px">Κάθε επιδερμίδα είναι διαφορετική. Δείτε τις θεραπείες μας ή πείτε μας τι σας απασχολεί και σας προτείνουμε από πού να ξεκινήσετε.</p>
+    <div class="flt" id="flt"><button class="on" data-f="all">Όλες</button><button data-f="face">Πρόσωπο</button><button data-f="body">Σώμα</button><button data-f="laser">Laser</button></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:10px">
+  <div class="wrap">
+    <div class="quiz rv">
+      <div><span class="eye">Τι σας απασχολεί;</span><h3 style="font-size:30px;margin-top:10px" id="qa">Διαλέξτε ένα θέμα</h3><p class="small" id="qp" style="margin-top:6px">Θα σας δείξουμε τις θεραπείες που ταιριάζουν.</p></div>
+      <div class="qs" id="qs"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+<script src="la.js"></script>
+<script>
+(() => {
+const Q = [["Φραγμένοι πόροι & μαύρα στίγματα",["deep","hydra"]],["Θαμπό, κουρασμένο δέρμα",["glow","hydra","micro"]],["Λεπτές γραμμές & πανάδες",["micro","glow"]],["Σημάδια ακμής",["acne","micro"]],["Κατακράτηση & βαριά πόδια",["presso"]],["Σμίλευση σώματος",["ems","presso"]],["Ανεπιθύμητες τρίχες",["laser"]],["Πιο γεμάτα χείλη",["lip"]]];
+let f = "all", hl = null;
+const draw = () => { document.getElementById("list").innerHTML = LA_T.filter(t => (f==="all"||t.c===f) && (!hl||hl.includes(t.k))).map(t => `<article class="row rv"><div class="pic zoom"><img src="img/${t.img}.jpg" alt="${t.n}" loading="lazy"></div><div><h3>${t.n}</h3><p>${t.d}</p><div class="facts"><span class="ph" data-note="Ενδεικτική διάρκεια">⏱ ~${t.dur}′</span><span class="ph" data-note="Ενδεικτικός αριθμός συνεδριών">↻ ${t.ses}</span><span>${t.c==="face"?"Πρόσωπο":t.c==="body"?"Σώμα":"Laser"}</span></div></div><div class="side">${t.p?`<span class="price">${t.p}</span>`:`<span class="small">Ρωτήστε μας για την τιμή</span>`}<button class="btn btn-esp" type="button" data-book data-k="${t.k}">Ραντεβού</button>${t.k==="laser"?`<a class="small" href="laser.html" style="text-decoration:underline">Laser planner →</a>`:""}</div></article>`).join(""); LAreveal(); };
+document.querySelectorAll("#flt button").forEach(b => b.onclick = () => { document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); f = b.dataset.f; draw(); });
+document.getElementById("qs").innerHTML = Q.map((q,i) => `<button type="button" data-i="${i}">${q[0]}</button>`).join("") + `<button type="button" data-i="-1">Όλα</button>`;
+document.querySelectorAll("#qs button").forEach(b => b.onclick = () => { const i = +b.dataset.i; document.querySelectorAll("#qs button").forEach(x=>x.classList.toggle("on", x===b));
+  hl = i < 0 ? null : Q[i][1]; document.getElementById("qa").textContent = i < 0 ? "Όλες οι θεραπείες" : Q[i][0]; document.getElementById("qp").textContent = i < 0 ? "" : `Σας προτείνουμε ${hl.length===1?"μία θεραπεία":hl.length+" θεραπείες"}. Για σιγουριά, κλείστε μια αξιολόγηση επιδερμίδας.`; draw(); });
+draw();
+})();
+</script>
+</body>
+</html>
