@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fcf9f6">
+<title>Angels Gift Card · Δωροκάρτα ομορφιάς · Angels Beauty & Laser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("an-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="an.css">
+<style>
+.gc{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+@media(max-width:900px){.gc{grid-template-columns:1fr}}
+.cardwrap{position:sticky;top:100px;perspective:1200px}
+@media(max-width:900px){.cardwrap{position:relative;top:0}}
+.card{aspect-ratio:1.6;border-radius:22px;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -30px rgba(59,44,37,.7);transition:transform .6s var(--ease),background .4s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 60%);transform:translateX(-100%);animation:shine 4s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.card.t-gold{background:linear-gradient(135deg,#caa56b,#8f6a37)}
+.card.t-nude{background:linear-gradient(135deg,#e8d6c6,#b99a86);color:#3b2c25}
+.card.t-choc{background:linear-gradient(135deg,#4a372e,#22180f)}
+.card.t-xmas{background:linear-gradient(135deg,#7a1f2b,#3b0f17)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card .brand{font:italic 400 34px/1 var(--serif)}
+.card .amt{font:400 46px/1 var(--serif)}
+.card .to{font-size:14px;opacity:.9}
+.card .msg{font:italic 400 18px/1.3 var(--serif);max-width:90%}
+.card .code{font:600 11px/1 var(--sans);letter-spacing:.26em;opacity:.8}
+.panel{display:flex;flex-direction:column;gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px}
+.chips button.on{background:var(--choc);border-color:var(--choc);color:#fff}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw button.on{box-shadow:0 0 0 3px var(--gold)}
+.seg{display:flex;background:var(--nude);border-radius:999px;padding:4px}
+.seg button{flex:1;padding:10px;border-radius:999px;font-weight:600;font-size:14.5px}
+.seg button.on{background:#fff;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+</style>
+</head>
+<body data-page="gift">
+<section class="phero">
+  <div class="wrap"><span class="eye">Angels Gift Card</span><h1>Το πιο όμορφο δώρο <em class="gd">είναι η περιποίηση.</em></h1><p class="lead" style="margin-top:12px">«Επιλέγεις εσύ το ποσό ή την υπηρεσία που θέλεις να προσφέρεις.» Σχεδιάστε την κάρτα εδώ και στείλτε τη με email ή παραλάβετέ τη τυπωμένη.</p></div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap gc">
+    <div class="cardwrap"><div class="card t-gold" id="card"><div class="top"><span class="brand">Angels</span><span class="amt" id="cAmt">50€</span></div><div><div class="to" id="cTo">Για: Μαρία</div><div class="msg" id="cMsg">«Για λίγο χρόνο μόνο για σένα.»</div></div><div class="top"><span class="code" id="cCode">ANGELS · GIFT</span><span class="code">beauty & laser</span></div></div>
+      <div class="pic zoom rv" style="aspect-ratio:16/10;margin-top:18px"><img src="img/giftbox.jpg" alt="Κουτί δώρου Angels με κάρτα «A gift for you», κερί και κλαδί έλατου" loading="lazy"></div></div>
+    <div class="panel">
+      <div class="seg" id="mode"><button class="on" data-m="amt">Ποσό</button><button data-m="svc">Υπηρεσία</button></div>
+      <div id="amtBox"><span class="field"><span>Ποσό</span></span><div class="chips" id="amts" style="margin-top:8px"></div></div>
+      <div id="svcBox" style="display:none"><span class="field"><span>Υπηρεσία</span></span><div class="chips" id="svcs" style="margin-top:8px"></div></div>
+      <div><span class="field"><span>Σχέδιο</span></span><div class="sw" style="margin-top:8px" id="sw"><button class="on" data-t="gold" style="background:linear-gradient(135deg,#caa56b,#8f6a37)" aria-label="Χρυσό"></button><button data-t="nude" style="background:linear-gradient(135deg,#e8d6c6,#b99a86)" aria-label="Nude"></button><button data-t="choc" style="background:linear-gradient(135deg,#4a372e,#22180f)" aria-label="Σοκολά"></button><button data-t="xmas" style="background:linear-gradient(135deg,#7a1f2b,#3b0f17)" aria-label="Χριστουγεννιάτικο"></button></div></div>
+      <label class="field"><span>Για (όνομα)</span><input id="to" value="Μαρία" maxlength="22"></label>
+      <label class="field"><span>Μήνυμα</span><input id="msg" value="Για λίγο χρόνο μόνο για σένα." maxlength="60"></label>
+      <div class="seg" id="del"><button class="on" data-d="email">📧 Με email</button><button data-d="shop">🎁 Παραλαβή από το κατάστημα</button></div>
+      <label class="field"><span id="dl">Email παραλήπτη</span><input id="dest" type="email"></label>
+      <label class="field"><span>Το κινητό σας</span><input id="ph" inputmode="tel"></label>
+      <p class="err" id="e"></p>
+      <button class="btn btn-gold" id="go" type="button">Ολοκλήρωση · <span id="tot">50€</span></button>
+      <p class="small ph" data-note="Ενδεικτικό: τρόποι πληρωμής & ισχύς">Πληρωμή με κάρτα ή στο κατάστημα · ισχύει 12 μήνες.</p>
+    </div>
+  </div>
+</section>
+<script src="an.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const G = {m:"amt", amt:50, svc:AN_T[0], t:"gold", d:"email"};
+$("#amts").innerHTML = [30,50,80,100,150].map(a=>`<button type="button" data-a="${a}">${a}€</button>`).join("");
+$("#svcs").innerHTML = AN_T.filter(t=>t.p).map((t,i)=>`<button type="button" data-s="${t.k}">${t.n} · ${t.p}€</button>`).join("");
+const code = () => "ANG-" + Math.random().toString(36).slice(2,6).toUpperCase();
+function draw(){
+  $$("#mode button").forEach(b=>b.classList.toggle("on", b.dataset.m===G.m)); $("#amtBox").style.display = G.m==="amt"?"":"none"; $("#svcBox").style.display = G.m==="svc"?"":"none";
+  $$("#amts button").forEach(b=>b.classList.toggle("on", +b.dataset.a===G.amt)); $$("#svcs button").forEach(b=>b.classList.toggle("on", b.dataset.s===G.svc.k));
+  $$("#sw button").forEach(b=>b.classList.toggle("on", b.dataset.t===G.t)); $$("#del button").forEach(b=>b.classList.toggle("on", b.dataset.d===G.d));
+  const c = $("#card"); c.className = "card t-" + G.t;
+  const val = G.m==="amt" ? G.amt : G.svc.p;
+  $("#cAmt").textContent = G.m==="amt" ? G.amt+"€" : ""; if(G.m==="svc") $("#cAmt").innerHTML = `<span style="font-size:20px">${G.svc.n}</span>`;
+  $("#cTo").textContent = "Για: " + ($("#to").value.trim() || "…"); $("#cMsg").textContent = "«" + ($("#msg").value.trim() || "…") + "»";
+  $("#tot").textContent = val + "€"; $("#dl").textContent = G.d==="email" ? "Email παραλήπτη" : "Πότε θα την παραλάβετε;"; $("#dest").type = G.d==="email" ? "email" : "date";
+}
+$$("#mode button").forEach(b=>b.onclick=()=>{G.m=b.dataset.m;draw();}); $$("#amts button").forEach(b=>b.onclick=()=>{G.amt=+b.dataset.a;draw();});
+$$("#svcs button").forEach(b=>b.onclick=()=>{G.svc=AN_T.find(t=>t.k===b.dataset.s);draw();}); $$("#sw button").forEach(b=>b.onclick=()=>{G.t=b.dataset.t;draw();});
+$$("#del button").forEach(b=>b.onclick=()=>{G.d=b.dataset.d;$("#dest").value="";draw();}); ["to","msg"].forEach(k=>$("#"+k).oninput=draw);
+$("#go").onclick = () => { const p = $("#ph").value.replace(/\D/g,""), d = $("#dest").value.trim();
+  if(!d){ $("#e").textContent = G.d==="email" ? "Γράψτε το email του παραλήπτη." : "Διαλέξτε ημερομηνία παραλαβής."; return; }
+  if(p.length < 10){ $("#e").textContent = "Γράψτε το κινητό σας."; return; }
+  $("#e").textContent = ""; $("#cCode").textContent = code(); $("#card").style.transform = "rotateY(360deg)";
+  $(".panel").innerHTML = `<div style="text-align:center;padding:20px 0"><span class="eye">Ευχαριστούμε</span><h2 style="margin:12px 0">Το δώρο σας είναι έτοιμο 🎁</h2><p class="lead" style="margin:0 auto">${G.d==="email" ? "Θα σταλεί με email στον παραλήπτη, με τον κωδικό της κάρτας." : "Θα σας περιμένει τυλιγμένη στο κατάστημα."}</p><p class="small" style="margin-top:12px">(demo: δεν γίνεται χρέωση ούτε αποστολή)</p></div>`; ANtoast("🎁 Η Angels Gift Card δημιουργήθηκε!"); };
+draw();
+})();
+</script>
+</body>
+</html>

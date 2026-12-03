@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fcf9f6">
+<title>Θεραπείες & τιμές · Angels Beauty & Laser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("an-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="an.css">
+<style>
+.list{display:grid;gap:0;margin-top:30px;background:#fff;border-radius:26px;padding:10px clamp(18px,3vw,34px);box-shadow:0 1px 0 var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border:0}
+.row h3{font-size:25px}
+.row p{grid-column:1;color:var(--ink2);font-size:15px}
+.row .side{grid-row:1/span 2;grid-column:2;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.row .sig{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--nude);color:var(--gold);padding:5px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.ba figure{position:relative}
+.ba .pic{aspect-ratio:500/728}
+.ba figcaption{position:absolute;bottom:12px;left:12px;background:#fff;border-radius:999px;padding:6px 12px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.eyes{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.eyes{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="tr">
+<section class="phero">
+  <div class="wrap"><span class="eye">Price list</span><h1>Θεραπείες <em class="gd">& τιμές.</em></h1><p class="lead" style="margin-top:12px">Οι τιμές είναι αυτές που δημοσιεύουμε. Για ό,τι δεν έχει τιμή, ρωτήστε μας στο 2317 009 911.</p></div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap"><div class="list" id="list"></div></div>
+</section>
+<section class="sec nd">
+  <div class="wrap eyes">
+    <div class="ba rv"><figure><div class="pic zoom"><img src="img/eyes-before.jpg" alt="Πριν: λεπτές γραμμές γύρω από το μάτι" loading="lazy"></div><figcaption>Before</figcaption></figure><figure><div class="pic zoom"><img src="img/eyes-after.jpg" alt="Μετά: πιο λεία επιδερμίδα γύρω από το μάτι" loading="lazy"></div><figcaption>After</figcaption></figure></div>
+    <div class="rv"><span class="eye">Μεσοθεραπεία ματιών</span><h2 style="margin:12px 0">Το αποτέλεσμα <em class="gd">μιλάει από μόνο του.</em></h2><p class="lead">Ενισχύουμε την ενυδάτωση, τη σφριγηλότητα και την ελαστικότητα, μειώνοντας τις λεπτές γραμμές για πιο ξεκούραστο, φωτεινό βλέμμα.</p><a class="btn btn-gold" href="demo.html#book" style="margin-top:22px">Ραντεβού</a></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center" id="pr">
+    <div class="pic zoom rv" style="aspect-ratio:16/10"><img src="img/presso.jpg" alt="Πρεσσοθεραπεία ποδιών" loading="lazy"></div>
+    <div class="rv"><span class="eye">Και για εκείνον</span><h2 style="margin:12px 0">Όσο περιμένεις, <em class="gd">χαλαρώνεις.</em></h2><p class="lead">«Όταν τη συνοδεύεις για laser… αλλά τελικά φεύγεις πιο χαλαρός από εκείνη.» Πρεσσοθεραπεία με πρόγραμμα χαλάρωσης: γιατί το self-care είναι για όλους.</p></div>
+  </div>
+</section>
+<script src="an.js"></script>
+<script>
+document.getElementById("list").innerHTML = AN_T.map(t => `<div class="row rv"><h3>${t.n}${t.sig?'<span class="sig">signature</span>':""}</h3><p>${t.d}</p><div class="side">${t.p?`<span class="price">${t.p}€</span>`:`<span class="small">ρωτήστε μας</span>`}<a class="btn btn-line" href="demo.html#book" style="min-height:40px;padding:0 16px">Ραντεβού</a></div></div>`).join(""); ANreveal();
+const tc = () => document.getElementById("pr").style.gridTemplateColumns = innerWidth < 800 ? "1fr" : "1fr 1fr"; tc(); addEventListener("resize", tc);
+</script>
+</body>
+</html>
