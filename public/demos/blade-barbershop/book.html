@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#18211c">
+<title>Κλείσε θέση · Blade Barbershop Ευκαρπία</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Sofia+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("bl-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="bl.css">
+<style>
+.bk{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,30px);box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:12px;text-align:left}
+.opt b{display:block;font:800 17px/1.1 var(--slab)}
+.opt small{color:#8b928b}
+.opt.on{border-color:var(--forest);background:var(--forest);color:var(--bone)}.opt.on small{color:var(--neon)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.day{flex:0 0 66px;border:2px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center}
+.day b{display:block;font:800 24px/1 var(--slab)}
+.day small{font-size:12px;text-transform:uppercase;color:#8b928b}
+.day.on{background:var(--neon);border-color:var(--neon)}
+.day:disabled{opacity:.35}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.slots button{border:2px solid var(--line);border-radius:8px;padding:9px 0;font-weight:700}
+.slots button.on{background:var(--forest);color:var(--neon);border-color:var(--forest)}
+.slots button:disabled{opacity:.3;text-decoration:line-through}
+.ref{background:var(--forest);color:var(--bone);border-radius:var(--r);padding:18px;position:sticky;top:90px}
+@media(max-width:900px){.ref{position:relative;top:0}}
+.ref .pic{aspect-ratio:3/4;margin:12px 0}
+</style>
+</head>
+<body data-page="book">
+<section class="phero"><div class="wrap"><span class="kick">Ραντεβού</span><h1>Κλείσε <span class="neon">θέση.</span></h1></div></section>
+<section class="sec" style="padding-top:30px">
+  <div class="wrap bk">
+    <div class="box" id="box">
+      <div><h3>1. Υπηρεσία</h3><div class="opts ph" data-note="Ενδεικτικές υπηρεσίες & διάρκειες" id="svc" style="margin-top:10px"></div></div>
+      <div><h3>2. Μέρα</h3><div class="days" id="days" style="margin-top:10px"></div></div>
+      <div><h3>3. Ώρα</h3><div class="slots" id="slots" style="margin-top:10px"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>Όνομα</span><input id="n" autocomplete="given-name"></label><label class="field"><span>Κινητό</span><input id="m" inputmode="tel" autocomplete="tel"></label></div>
+      <p class="err" id="e"></p>
+      <button class="btn btn-neon" id="go" type="button">Επιβεβαίωση ✂</button>
+      <p class="small">Προτιμάς Fresha; <a href="https://l.fresha.com/3w7v1pc0p" target="_blank" rel="noopener" style="text-decoration:underline">Κλείσε και από εκεί</a> · ή πάρε <a href="tel:+302310681514"><b>2310 681 514</b></a></p>
+    </div>
+    <aside class="ref" id="ref"></aside>
+  </div>
+</section>
+<script src="bl.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const S = [["Κούρεμα","~40′",40],["Κούρεμα & γένια","~60′",60],["Γένια","~20′",20],["Κούρεμα + σχέδιο","~50′",50]];
+const H = {0:null,1:null,2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[9,17]};
+let s = 0, day = null, t = null, ref = null; try{ ref = localStorage.getItem("bl-ref"); }catch(e){}
+const drawRef = () => { const l = BL_L.find(x=>x.img===ref);
+  $("#ref").innerHTML = l ? `<span class="kick" style="color:var(--neon)">Θέλω αυτό</span><div class="pic"><img src="img/${l.img}.jpg" alt="${l.n}"></div><b style="font:800 20px/1.2 var(--slab)">${l.n}</b><p class="small" style="margin-top:6px;color:#b9c2b8">Η φωτογραφία πάει μαζί με το ραντεβού σου. <a href="lookbook.html" style="color:var(--neon)">Άλλαξέ τη</a></p>` : `<span class="kick" style="color:var(--neon)">Έχεις κάτι στο μυαλό σου;</span><p style="margin:12px 0">Διάλεξε κούρεμα από το lookbook και θα το δούμε μαζί στην καρέκλα.</p><a class="btn btn-neon" href="lookbook.html">Lookbook →</a>`; };
+const days = () => { const o = []; for(let i=0;i<10;i++){ const d = new Date(); d.setDate(d.getDate()+i); o.push(d); } return o; };
+function draw(){
+  $("#svc").innerHTML = S.map((x,i)=>`<button class="opt ${i===s?"on":""}" data-i="${i}" type="button"><b>${x[0]}</b><small>${x[1]}</small></button>`).join("");
+  $$("#svc .opt").forEach(b => b.onclick = () => { s = +b.dataset.i; t = null; draw(); });
+  if(!day) day = days().find(d => H[d.getDay()]);
+  $("#days").innerHTML = days().map(d=>`<button class="day ${d.toDateString()===day.toDateString()?"on":""}" data-d="${d.toISOString()}" type="button" ${H[d.getDay()]?"":"disabled"}><small>${d.toLocaleDateString("el-GR",{weekday:"short"})}</small><b>${d.getDate()}</b></button>`).join("");
+  $$(".day").forEach(b => b.onclick = () => { day = new Date(b.dataset.d); t = null; draw(); });
+  const h = H[day.getDay()], now = new Date(), out = [];
+  for(let m = h[0]*60; m + S[s][2] <= h[1]*60; m += 20){ const x = new Date(day); x.setHours(0,m,0,0); if(x < now) continue; out.push({m, busy:(m/20 + day.getDate()) % 3 === 0}); }
+  $("#slots").innerHTML = out.map(o=>`<button type="button" data-m="${o.m}" class="${t===o.m?"on":""}" ${o.busy?"disabled":""}>${String(Math.floor(o.m/60)).padStart(2,"0")}:${String(o.m%60).padStart(2,"0")}</button>`).join("") || `<p class="small">Καμία ώρα σήμερα, διάλεξε άλλη μέρα.</p>`;
+  $$("#slots button").forEach(b => b.onclick = () => { t = +b.dataset.m; draw(); });
+}
+$("#go").onclick = () => { const n = $("#n").value.trim(), m = $("#m").value.replace(/\D/g,"");
+  if(t===null){ $("#e").textContent = "Διάλεξε ώρα."; return; } if(!n || m.length < 10){ $("#e").textContent = "Όνομα και κινητό."; return; }
+  $("#box").innerHTML = `<div style="text-align:center;padding:24px 0"><span class="kick">Κλείστηκε</span><h2 style="margin:10px 0">Τα λέμε, ${n.replace(/[<>&]/g,"")}! ✂</h2><p class="lead" style="margin:0 auto">${S[s][0]} · ${day.toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"})} · ${String(Math.floor(t/60)).padStart(2,"0")}:${String(t%60).padStart(2,"0")}</p><p class="small" style="margin-top:10px">SMS επιβεβαίωσης στο κινητό σου. (demo: δεν στέλνεται τίποτα)</p></div>`; BLtoast("Η θέση σου κλείστηκε ✂"); };
+drawRef(); draw();
+})();
+</script>
+</body>
+</html>

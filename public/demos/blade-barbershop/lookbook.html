@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#18211c">
+<title>Lookbook · Βρες το κούρεμά σου · Blade Barbershop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Sofia+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("bl-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="bl.css">
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.flt button{border:2px solid rgba(255,255,255,.25);border-radius:8px;padding:9px 14px;font:700 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.flt button.on{background:var(--neon);border-color:var(--neon);color:var(--forest)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.cut{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.cut .pic{aspect-ratio:3/4;border-radius:0}
+.cut .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cut b{font:800 17px/1.15 var(--slab)}
+.cut .btn{min-height:40px;font-size:13px;padding:0 12px}
+.cut.pick{box-shadow:0 0 0 3px var(--neon)}
+</style>
+</head>
+<body data-page="look">
+<section class="phero">
+  <div class="wrap"><span class="kick">Lookbook</span><h1>Βρες <span class="neon">το κούρεμά σου.</span></h1><p class="lead" style="color:#c3cbc1;margin-top:10px">Φίλτραρε, πάτα «Θέλω αυτό» και η φωτογραφία έρχεται μαζί στο ραντεβού σου. Τέλος στο «κάτι σαν… ξέρεις».</p>
+  <div class="flt" id="flt"></div></div>
+</section>
+<section class="sec" style="padding-top:30px"><div class="wrap"><div class="grid" id="grid"></div></div></section>
+<script src="bl.js"></script>
+<script>
+(() => {
+const F = [["all","Όλα"],["fade","Fade"],["textured","Textured"],["curly","Μπούκλες"],["design","Σχέδιο"],["classic","Classic"],["beard","Γένια"]];
+let f = "all";
+const draw = () => {
+  document.getElementById("flt").innerHTML = F.map(([k,n]) => `<button data-f="${k}" class="${k===f?"on":""}">${n}</button>`).join("");
+  document.querySelectorAll("#flt button").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+  document.getElementById("grid").innerHTML = BL_L.filter(l => f==="all" || l.t.includes(f)).map(l => `<article class="cut rv"><div class="pic zoom"><img src="img/${l.img}.jpg" alt="${l.n}" loading="lazy"></div><div class="in"><b>${l.n}</b><button class="btn btn-neon" type="button" data-want="${l.img}">Θέλω αυτό ✂</button></div></article>`).join(""); BLreveal();
+  document.querySelectorAll("[data-want]").forEach(b => b.onclick = () => { try{ localStorage.setItem("bl-ref", b.dataset.want); }catch(e){} BLtoast("Το κράτησα! Πάμε για ραντεβού…"); setTimeout(() => location.href = "book.html" + (location.search.includes("clean") ? "?clean" : ""), 700); });
+};
+draw();
+})();
+</script>
+</body>
+</html>
