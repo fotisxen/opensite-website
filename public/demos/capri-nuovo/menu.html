@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b1d16">
+<title>Μενού · Pizza, pasta, risotto, salads · Capri Nuovo Πυλαία</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;1,500&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("cn-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="cn.css">
+<style>
+.tabs{position:sticky;top:78px;z-index:20;background:rgba(251,247,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs a{flex:0 0 auto;padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px}
+.tabs a.on{background:var(--wood);color:var(--cream)}
+.cat{padding:60px 0 10px;display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:start}
+@media(max-width:860px){.cat{grid-template-columns:1fr}}
+.cat .pic{aspect-ratio:4/5;position:sticky;top:150px}
+@media(max-width:860px){.cat .pic{position:relative;top:0;aspect-ratio:16/10}}
+.items{display:grid;gap:0}
+.it2{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:18px 0;border-bottom:1px dashed var(--line);align-items:center}
+.it2 b{font:500 22px/1.2 var(--serif)}
+.it2 p{grid-column:1;font-size:14.5px;color:var(--ink2)}
+.heart{grid-row:1/span 2;grid-column:2;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);font-size:18px;color:var(--tomato)}
+.heart.on{background:var(--tomato);color:#fff;border-color:var(--tomato)}
+.fav{position:fixed;right:14px;bottom:90px;z-index:40;background:var(--wood);color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);display:none}
+.fav.on{display:block}
+</style>
+</head>
+<body data-page="menu">
+<section class="phero"><img class="bg" src="img/pizza-close.jpg" alt="">
+  <div class="wrap"><span class="it" style="color:var(--amber)"><span class="flag"></span>Il menù</span><h1 style="margin-top:12px">Το μενού <i>μας.</i></h1><p class="lead" style="color:#e6d8c6;margin-top:10px">Πατήστε ♡ σε ό,τι σας αρέσει και δείτε τη λίστα σας στο τραπέζι.</p></div>
+</section>
+<nav class="tabs"><div class="wrap"><a href="#pizza" class="on">Pizza</a><a href="#pasta">Pasta</a><a href="#risotto">Risotto</a><a href="#salads">Salads</a></div></nav>
+<div class="wrap" id="menu"></div>
+<button class="fav" id="fav" type="button"></button>
+<section class="sec" style="text-align:center;padding-top:60px"><div class="wrap"><h2>Σας κρατάμε <i>τραπέζι;</i></h2><a class="btn btn-tom" href="book.html" style="margin-top:20px">Διαλέξτε τραπέζι</a></div></section>
+<script src="cn.js"></script>
+<script>
+(() => {
+const M = [
+  ["pizza","Pizza","pizza-cut","Λεπτή, τραγανή ζύμη. «Φτιαγμένη για να τη μοιράζεσαι… ή και όχι!»",[["Margherita","Σάλτσα ντομάτας, mozzarella, βασιλικός"],["Prosciutto e funghi","Ζαμπόν, μανιτάρια, mozzarella"],["Rucola e parmigiano","Ρόκα, παρμεζάνα, ντοματίνια"],["Diavola","Πικάντικο salame, mozzarella"],["Quattro formaggi","Τέσσερα τυριά"]]],
+  ["pasta","Pasta","tagliatelle","Φρέσκα υλικά, αγαπημένες ιταλικές γεύσεις και μπόλικο πάθος.",[["Ταλιατέλες με μανιτάρια","Κρεμώδης σάλτσα, παρμεζάνα"],["Carbonara","Guanciale, κρόκος αυγού, pecorino"],["Penne all'arrabbiata","Πικάντικη σάλτσα ντομάτας"],["Linguine ai frutti di mare","Θαλασσινά, λευκό κρασί"]]],
+  ["risotto","Risotto","pasta-pan","Αργό μαγείρεμα, κρεμώδης υφή, παρμεζάνα στο τέλος.",[["Risotto ai funghi","Μανιτάρια, βούτυρο, παρμεζάνα"],["Risotto con pollo","Κοτόπουλο, λαχανικά"],["Risotto ai frutti di mare","Θαλασσινά"]]],
+  ["salads","Salads","rocket-pizza","Φρέσκιες σαλάτες για να ξεκινήσει το τραπέζι.",[["Caprese","Ντομάτα, mozzarella, βασιλικός"],["Rucola","Ρόκα, παρμεζάνα, βαλσάμικο"],["Caesar","Κοτόπουλο, κρουτόν, σάλτσα caesar"]]]
+];
+let fav = []; try{ fav = JSON.parse(localStorage.getItem("cn-fav")||"[]"); }catch(e){}
+document.getElementById("menu").innerHTML = M.map(c => `<section class="cat" id="${c[0]}"><div class="pic zoom rv"><img src="img/${c[2]}.jpg" alt="${c[1]}" loading="lazy"></div><div><h2>${c[1]}</h2><p class="lead" style="margin:8px 0 10px">${c[3]}</p><div class="items ph" data-note="Ενδεικτικά πιάτα: μπαίνει το δικό σας μενού">${c[4].map(i=>`<div class="it2"><b>${i[0]}</b><p>${i[1]}</p><button class="heart" type="button" data-n="${i[0]}" aria-label="Αγαπημένο: ${i[0]}">♡</button></div>`).join("")}</div></div></section>`).join(""); CNreveal();
+const draw = () => { document.querySelectorAll(".heart").forEach(h => { const on = fav.includes(h.dataset.n); h.classList.toggle("on", on); h.textContent = on ? "♥" : "♡"; });
+  const f = document.getElementById("fav"); f.classList.toggle("on", fav.length>0); f.textContent = `♥ Η λίστα μου (${fav.length})`; };
+document.querySelectorAll(".heart").forEach(h => h.onclick = () => { const n = h.dataset.n; fav = fav.includes(n) ? fav.filter(x=>x!==n) : [...fav, n]; try{ localStorage.setItem("cn-fav", JSON.stringify(fav)); }catch(e){} draw(); });
+document.getElementById("fav").onclick = () => CNtoast("Απόψε: " + fav.join(", "));
+const tabs = [...document.querySelectorAll(".tabs a")];
+addEventListener("scroll", () => { let i = 0; tabs.forEach((t,k) => { if(document.querySelector(t.getAttribute("href")).getBoundingClientRect().top < 200) i = k; }); tabs.forEach((t,k)=>t.classList.toggle("on",k===i)); }, {passive:true});
+draw();
+})();
+</script>
+</body>
+</html>
