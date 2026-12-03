@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3e1112">
+<title>Έπαυλη Μαρόκκου · Restaurant, brunch & cocktail bar · Βασιλίσσης Όλγας 133</title>
+<meta name="description" content="Μία νεοκλασική έπαυλη στη Βασιλίσσης Όλγας 133 που έγινε σημείο συνάντησης: brunch, φαγητό, cocktails και The Backroom κάθε Σάββατο. Κρατήσεις 2310 836 233.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  OpenSite demo για την Έπαυλη Μαρόκκου (@epavlimarokkou), 03/12/2026.
+  Αληθινά (από το Instagram τους): «Μία νεοκλασική έπαυλη μετατρέπεται σε σημείο συνάντησης», restaurant | street food | brunch |
+  cocktail-bar / fine drinking, Βασιλίσσης Όλγας 133, 2310 836 233, Front yard / Back yard (το Backyard ανοίγει 1η Μαΐου),
+  The Backroom κάθε Σάββατο 22:00–02:00 με «80s & 90s Revisited» και τα ονόματα των DJs (21/11 έως 26/12), κρατήσεις Backroom μόνο τηλεφωνικά,
+  τα πιάτα που φαίνονται (burger, flatbread/pizza, σαλάτες, brunch, orange pie με σοκολάτα & παγωτό βανίλια), όλες οι φωτογραφίες.
+  Ενδεικτικά (.ph): ωράριο, ονόματα/περιγραφές πιάτων στο μενού, ιδιωτικές εκδηλώσεις & χωρητικότητες.
+  Σελίδες: demo, menu, backroom, spaces. Κοινά: em.css, em.js.
+-->
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("em-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="em.css">
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:var(--cream);overflow:hidden;padding:120px 0 80px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,22,20,.86),rgba(29,22,20,.45) 60%,rgba(29,22,20,.25)),linear-gradient(0deg,rgba(29,22,20,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{max-width:13ch;margin:20px 0 22px}
+.hero .lead{color:#e8dccb;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:34px;font:400 italic 19px/1.3 var(--serif);color:var(--brass2)}
+.tags span+span::before{content:"·";margin-right:18px;color:#8c7c6e}
+/* intro */
+.intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+@media(max-width:900px){.intro{grid-template-columns:1fr}}
+.intro .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.intro .duo .pic{aspect-ratio:4/5}
+.intro .duo .pic:last-child{margin-bottom:-40px}
+/* day slider */
+.day{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--ox2);color:var(--cream);min-height:600px}
+@media(max-width:900px){.day{grid-template-columns:1fr}}
+.day .vis{position:relative;overflow:hidden;min-height:420px}
+.day .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 6s linear;transform:scale(1.06)}
+.day .vis img.on{opacity:1;transform:scale(1)}
+.day .vis .clock{position:absolute;left:24px;bottom:22px;font:400 64px/1 var(--serif);color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.day .txt{padding:clamp(30px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.day h3{font-size:clamp(30px,3.6vw,44px)}
+.day input[type=range]{width:100%;accent-color:var(--brass);height:34px;margin-top:10px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:#b9a796}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid rgba(216,180,122,.5);padding:8px 14px;font-size:13px;letter-spacing:.06em;color:#e8dccb}
+.chips button.on{background:var(--brass);border-color:var(--brass);color:#fff}
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+@media(max-width:900px){.plates{grid-template-columns:1fr 1fr}}
+.plate .pic{aspect-ratio:4/5}
+.plate p{font:400 italic 17px/1.35 var(--serif);margin-top:10px;color:var(--ink2)}
+/* backroom teaser */
+.br{position:relative;color:#fff;overflow:hidden}
+.br .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.br .grid{grid-template-columns:1fr}}
+.br .poster{aspect-ratio:4/5;max-width:440px}
+.next{border:1px solid rgba(255,255,255,.2);padding:20px 22px;margin:22px 0}
+.next b{font:400 28px/1.2 var(--serif)}
+</style>
+</head>
+<body data-page="home">
+
+<section class="hero">
+  <div class="bg"><img src="img/backyard.jpg" alt="Κόσμος στο Backyard της Έπαυλης Μαρόκκου, μέσα στο πράσινο"></div>
+  <div class="wrap">
+    <span class="kicker">Βασιλίσσης Όλγας 133</span>
+    <h1>Μία νεοκλασική έπαυλη, <em>σημείο συνάντησης.</em></h1>
+    <p class="lead">Από τον πρωινό καφέ στην κρυμμένη αυλή μέχρι τα cocktails της νύχτας και τα Σάββατα στο The Backroom. Όλη η μέρα σας, σε ένα σπίτι.</p>
+    <div class="ctas"><button class="btn btn-brass" type="button" data-book>Κράτηση τραπεζιού</button><a class="btn btn-line" href="menu.html"><span>Φαγητό & ποτό</span></a></div>
+    <div class="tags"><span>restaurant</span><span>street food</span><span>brunch</span><span>cocktail bar</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap intro">
+    <div class="rv">
+      <span class="kicker">Η έπαυλη</span>
+      <h2 style="margin:18px 0 18px">Ένα σπίτι με ιστορία, <em>ανοιχτό όλη μέρα.</em></h2>
+      <p class="lead">Ψηλά ταβάνια, πέτρινοι τοίχοι, μια σκάλα που θυμίζει άλλες εποχές και μια πίσω αυλή που δεν φαντάζεστε από τον δρόμο. Η Έπαυλη Μαρόκκου είναι το σημείο όπου η πόλη κόβει ταχύτητα.</p>
+      <p style="margin-top:16px;font:italic 400 21px/1.4 var(--serif);color:var(--ox)">«City noise outside. Summer vibes inside.»</p>
+      <a class="btn btn-ox" href="spaces.html" style="margin-top:28px">Δείτε τους χώρους</a>
+    </div>
+    <div class="duo rv">
+      <div class="pic zoom"><img src="img/staircase.jpg" alt="Η ξύλινη σκάλα της έπαυλης με ζεστό φωτισμό" loading="lazy"></div>
+      <div class="pic zoom"><img src="img/cozy-corner.jpg" alt="Γωνιά με πέτρινο τοίχο, κρεμαστά φωτιστικά και ξύλινα τραπέζια" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day" aria-label="Η μέρα σας στην Έπαυλη">
+  <div class="vis" id="dayVis"><span class="clock" id="dayClock">09:00</span></div>
+  <div class="txt">
+    <span class="kicker" style="color:var(--brass2)">Η μέρα σας στην Έπαυλη</span>
+    <h3 id="dayT">Πρωινός καφές</h3>
+    <p id="dayP" style="color:#d9c9b6"></p>
+    <div class="chips" id="dayChips"></div>
+    <input type="range" id="dayR" min="9" max="25.5" step="0.5" value="9" aria-label="Ώρα της ημέρας">
+    <div class="ticks"><span>09:00</span><span>14:00</span><span>19:00</span><span>02:00</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-brass" type="button" id="dayBook">Κλείστε για τις 09:00</button></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap center">
+    <span class="kicker">Στο τραπέζι</span>
+    <h2 style="margin-top:18px">Comfort food, <em>done right.</em></h2>
+    <span class="orn"></span>
+    <p class="lead">Από brunch στον ήλιο μέχρι πίτσες για να μοιραστείτε και γλυκά για αργό τελείωμα.</p>
+  </div>
+  <div class="wrap plates">
+    <figure class="plate rv"><div class="pic zoom"><img src="img/omelette.jpg" alt="Ομελέτα με μανιτάρια και ψωμί από το brunch" loading="lazy"></div><p>Το νέο brunch</p></figure>
+    <figure class="plate rv"><div class="pic zoom"><img src="img/pizza-prosciutto.jpg" alt="Πίτσα με προσούτο και ρόκα" loading="lazy"></div><p>Πίτσες για μοίρασμα</p></figure>
+    <figure class="plate rv"><div class="pic zoom"><img src="img/burger.jpg" alt="Burger με μαύρο ψωμάκι και πατάτες" loading="lazy"></div><p>Burgers & street food</p></figure>
+    <figure class="plate rv"><div class="pic zoom"><img src="img/orange-pie.jpg" alt="Πορτοκαλόπιτα με σοκολάτα γάλακτος και παγωτό βανίλια" loading="lazy"></div><p>Πορτοκαλόπιτα, σοκολάτα & βανίλια</p></figure>
+  </div>
+  <div class="wrap center" style="margin-top:36px"><a class="btn btn-line" href="menu.html" style="color:var(--ox)"><span>Όλο το μενού</span></a></div>
+</section>
+
+<section class="sec ox br">
+  <div class="wrap grid">
+    <div class="poster pic zoom rv frame" style="background:#2a0d0e;padding:0"><img src="img/backroom-dec.jpg" alt="Αφίσα The Backroom: Eighties & Nineties Revisited, Σάββατα Δεκεμβρίου" loading="lazy"></div>
+    <div class="rv">
+      <span class="kicker" style="color:var(--brass2)">Κάθε Σάββατο · 22:00 – 02:00</span>
+      <h2 style="margin:18px 0 14px">The Backroom</h2>
+      <p class="lead">Τα 80s και τα 90s επιστρέφουν. Δύο DJs, μία μάχη, όλα τα hits που ξέρετε απέξω.</p>
+      <div class="next" id="nextGig"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-brass" href="backroom.html">Όλο το πρόγραμμα</a><a class="btn btn-line" href="tel:+302310836233"><span>Κράτηση: 2310 836 233</span></a></div>
+    </div>
+  </div>
+</section>
+
+<script src="em.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const M = [
+  {h:9, t:"Πρωινός καφές", p:"«Make time for a proper coffee.» Ένας σωστός καφές με latte art, πριν ξεκινήσει η μέρα.", img:"img/latte.jpg", sp:"front"},
+  {h:11, t:"Brunch στην αυλή", p:"Το νέο brunch menu: ομελέτες, φρέσκες σαλάτες και ηλιόλουστα πρωινά στο Backyard.", img:"img/omelette.jpg", sp:"back"},
+  {h:13.5, t:"Μεσημεριανό", p:"Από lunch plans μέχρι late-night cravings. Πίτσες, burgers και comfort food για μοίρασμα.", img:"img/pizza-prosciutto.jpg", sp:"back"},
+  {h:17.5, t:"Απόγευμα στο Backyard", p:"Μια ήσυχη γωνιά, ηλιοβασίλεμα και ένα ποτήρι κρασί κάτω από τα δέντρα.", img:"img/backyard-table.jpg", sp:"back"},
+  {h:20.5, t:"Δείπνο & fine drinking", p:"Ζεστά φώτα, πέτρινοι τοίχοι, signature cocktails. «Sip different. Pick your vibe, we’ll handle the rest.»", img:"img/cocktail-pour.jpg", sp:"in"},
+  {h:22.5, t:"The Backroom (Σάββατο)", p:"80s & 90s Revisited: δύο DJs, μία μάχη, μέχρι τις 02:00. Κάθε Σάββατο.", img:"img/backroom-crowd.jpg", sp:"backroom"}
+];
+const vis = $("#dayVis");
+vis.insertAdjacentHTML("afterbegin", M.map((m,i)=>`<img src="${m.img}" alt="${m.t}" ${i?'loading="lazy"':''}>`).join(""));
+$("#dayChips").innerHTML = M.map((m,i)=>`<button type="button" data-i="${i}">${m.t.replace(" (Σάββατο)","")}</button>`).join("");
+const hm = h => `${String(Math.floor(h)%24).padStart(2,"0")}:${h%1?"30":"00"}`;
+let cur = -1;
+function set(h){ let i = 0; M.forEach((m,k)=>{ if(h >= m.h) i = k; });
+  $("#dayClock").textContent = hm(h); $("#dayBook").textContent = "Κλείστε για τις " + hm(h);
+  if(i !== cur){ cur = i; vis.querySelectorAll("img").forEach((im,k)=>im.classList.toggle("on",k===i)); $("#dayT").textContent = M[i].t; $("#dayP").textContent = M[i].p;
+    document.querySelectorAll("#dayChips button").forEach((b,k)=>b.classList.toggle("on",k===i)); } }
+$("#dayR").oninput = e => set(+e.target.value);
+document.querySelectorAll("#dayChips button").forEach(b => b.onclick = () => { const h = M[+b.dataset.i].h; $("#dayR").value = h; set(h); });
+$("#dayBook").onclick = () => { const h = +$("#dayR").value, m = M[cur]; const o = {time: hm(h), space: m.sp};
+  if(m.sp === "backroom"){ const d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7)); o.date = d.toISOString().slice(0,10); o.time = "22:00 (Backroom)"; }
+  EMbook(o); };
+set(9);
+// επόμενη βραδιά Backroom
+const today = new Date().toISOString().slice(0,10), g = EM_LINEUP.find(l => l.d >= today);
+$("#nextGig").innerHTML = g ? `<span class="kicker" style="color:var(--brass2)">Επόμενο Σάββατο</span><div style="margin-top:10px"><b>${g.a}</b> <i style="color:var(--brass2)">vs</i> <b>${g.b}</b></div><p class="small" style="color:#c9b8a6;margin-top:6px">${new Date(g.d+"T12:00").toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"})} · 22:00 – 02:00</p>` : `<b>Νέο πρόγραμμα σύντομα</b>`;
+})();
+</script>
+</body>
+</html>

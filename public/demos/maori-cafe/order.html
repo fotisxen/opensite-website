@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8c2b22">
+<title>Coffee run · Παραγγελία καφέ για το γραφείο · MAORI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700;800&family=Playpen+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("mo-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="mo.css">
+<style>
+.run{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:start}
+@media(max-width:960px){.run{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:30px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 #efe4d6;display:flex;flex-direction:column;gap:16px}
+.panel h3{font-size:26px}
+.tray{background:var(--bean);color:var(--cream);border-radius:30px;padding:clamp(20px,3vw,32px);position:sticky;top:96px}
+@media(max-width:960px){.tray{position:relative;top:0}}
+.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin:18px 0;min-height:150px}
+.cupw{position:relative;animation:drop .5s var(--ease)}
+.cupw button{position:absolute;right:-4px;top:-6px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--cup);font-weight:800;font-size:15px;line-height:1}
+.cupw p{font-size:11.5px;text-align:center;color:#d9c8b8;line-height:1.3;margin-top:4px}
+@keyframes drop{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
+.empty{border:2px dashed rgba(255,255,255,.2);border-radius:20px;display:grid;place-items:center;padding:30px;text-align:center;color:#c9b8a6;grid-column:1/-1}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.seg button{flex:1;padding:10px 14px;border-radius:999px;font-weight:700;font-size:14.5px}
+.seg button.on{background:#fff;color:var(--bean)}
+.tray .field span{color:#d9c8b8}
+.tray .field input,.tray .field select{border-color:transparent}
+.done{text-align:center;padding:20px 0}
+.preview{width:110px;margin:0 auto}
+</style>
+</head>
+<body data-page="order">
+
+<section class="phero">
+  <div class="wrap">
+    <span class="tag">☕ Coffee run</span>
+    <h1>Ποιος πίνει τι;</h1>
+    <p class="lead">Ο καθένας βάζει τον καφέ του, με τη ζάχαρη και το γάλα που θέλει. Εμείς γράφουμε το όνομα στο ποτήρι και τα φέρνουμε στο γραφείο ή τα έχουμε έτοιμα για παραλαβή.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap run">
+    <div class="panel">
+      <h3>1. Ο καφές</h3>
+      <label class="field"><span>Όνομα (γράφεται στο ποτήρι)</span><input id="nm" maxlength="12" placeholder="π.χ. Ελένη"></label>
+      <div class="field"><span>Ρόφημα</span><div class="pills" id="drink"></div></div>
+      <div class="field"><span>Ζάχαρη</span><div class="pills" id="sugar"></div></div>
+      <div class="field"><span>Γάλα</span><div class="pills" id="milk"></div></div>
+      <div class="field"><span>Και κάτι να τσιμπήσει; (προαιρετικό)</span><div class="pills" id="snack"></div></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px">
+        <div class="preview" id="prev"></div>
+        <button class="btn btn-cup" id="add" type="button" style="flex:1;min-width:200px">Στον δίσκο ☕</button>
+      </div>
+      <p class="small ph" data-note="Μπαίνουν τα δικά σας ροφήματα & τιμές">Οι επιλογές είναι ενδεικτικές· οι τιμές προστίθενται από τον κατάλογό σας.</p>
+    </div>
+
+    <aside class="tray">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="font-size:28px">Ο δίσκος σας</h3><button class="small" id="usual" style="color:#f3c9bf;text-decoration:underline">↺ Η συνηθισμένη μας</button></div>
+      <div class="cups" id="cups"></div>
+      <div class="sum"><b id="cnt">0 καφέδες</b><div class="seg" id="mode"><button data-m="del" class="on">🛵 Delivery</button><button data-m="pick">🏃 Παραλαβή</button></div></div>
+      <div id="modeF" style="display:grid;gap:12px;margin-top:16px"></div>
+      <label class="field" style="margin-top:12px"><span>Κινητό</span><input id="tel" inputmode="tel" autocomplete="tel"></label>
+      <p class="err" id="err" style="color:#f3c9bf"></p>
+      <button class="btn btn-white" id="send" type="button" style="width:100%;margin-top:4px">Στείλε την παραγγελία</button>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;color:#d9c8b8"><input type="checkbox" id="save" checked> Αποθήκευση ως «η συνηθισμένη μας»</label>
+    </aside>
+  </div>
+</section>
+
+<script src="mo.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D = [["Freddo espresso","#3b2219"],["Freddo cappuccino","#c9a27e"],["Espresso",""],["Cappuccino",""],["Latte",""],["Φίλτρου",""],["Iced matcha","#a9c77a"],["Σοκολάτα",""]];
+const SG = ["Σκέτος","Ολίγη","Μέτριος","Γλυκός","Με στέβια"], MK = ["Κανονικό","Χωρίς λακτόζη","Βρώμης","Χωρίς γάλα"], SN = ["—","Κρουασάν βουτύρου","Κρουασάν σάντουιτς","Panini","Muffin"];
+const st = {d:0, s:2, m:0, n:0};
+const pills = (id, arr, key, lab = x => x) => { const el = $("#"+id); el.innerHTML = arr.map((x,i)=>`<button type="button" data-i="${i}" class="${st[key]===i?"on":""}">${lab(x)}</button>`).join("");
+  $$("button",el).forEach(b => b.onclick = () => { st[key] = +b.dataset.i; draw(); }); };
+const line = () => { const d = D[st.d][0]; return (d.split(" ")[1]||d).slice(0,9) + " · " + SG[st.s].toLowerCase(); };
+function draw(){ pills("drink", D, "d", x => x[0]); pills("sugar", SG, "s"); pills("milk", MK, "m"); pills("snack", SN, "n", x => x==="—" ? "Όχι" : x);
+  $("#prev").innerHTML = MOcup(esc($("#nm").value.trim() || "Εσύ"), line(), D[st.d][1]); }
+$("#nm").oninput = draw;
+let tray = []; try{ tray = JSON.parse(localStorage.getItem("mo-tray")||"[]"); }catch(e){}
+const saveT = () => { try{ localStorage.setItem("mo-tray", JSON.stringify(tray)); }catch(e){} };
+function drawTray(){
+  $("#cups").innerHTML = tray.length ? tray.map((c,i)=>`<div class="cupw">${MOcup(esc(c.nm), c.line, c.cold)}<button type="button" data-r="${i}" aria-label="Αφαίρεση">×</button><p>${esc(c.d)}<br>${c.s}${c.m!=="Κανονικό"?" · "+c.m:""}${c.n?"<br>+ "+c.n:""}</p></div>`).join("") : `<div class="empty"><span class="hand" style="font-size:20px">Ο δίσκος είναι άδειος.<br>Βάλε τον πρώτο καφέ! ☕</span></div>`;
+  $$("[data-r]").forEach(b => b.onclick = () => { tray.splice(+b.dataset.r,1); saveT(); drawTray(); });
+  const n = tray.length, s = tray.filter(c=>c.n).length; $("#cnt").textContent = `${n} ${n===1?"καφές":"καφέδες"}${s?` + ${s} snack`:""}`;
+}
+$("#add").onclick = () => { const nm = $("#nm").value.trim(); if(!nm){ $("#nm").focus(); $("#nm").style.borderColor = "var(--cup)"; MOtoast("Γράψε ένα όνομα για το ποτήρι ✍️"); return; }
+  tray.push({nm, d:D[st.d][0], cold:D[st.d][1], s:SG[st.s], m:MK[st.m], n:st.n?SN[st.n]:"", line:line()}); saveT(); drawTray();
+  MOtoast(`☕ ${nm}: ${D[st.d][0]} ${SG[st.s].toLowerCase()}`); $("#nm").value = ""; $("#nm").style.borderColor = ""; draw(); };
+$("#usual").onclick = () => { let u = null; try{ u = JSON.parse(localStorage.getItem("mo-usual")||"null"); }catch(e){}
+  if(!u){ u = [{nm:"Γιώργος",d:"Freddo espresso",cold:"#3b2219",s:"Μέτριος",m:"Κανονικό",n:"",line:"espresso · μέτριος"},{nm:"Ελένη",d:"Freddo cappuccino",cold:"#c9a27e",s:"Ολίγη",m:"Βρώμης",n:"Κρουασάν βουτύρου",line:"cappuccino · ολίγη"},{nm:"Νίκος",d:"Iced matcha",cold:"#a9c77a",s:"Σκέτος",m:"Κανονικό",n:"",line:"matcha · σκέτος"}]; MOtoast("Παράδειγμα: την επόμενη φορά φορτώνει τη δική σας!"); }
+  tray = u; saveT(); drawTray(); };
+let mode = "del";
+const now = new Date(), wd = now.getDay(), hr = now.getHours() + now.getMinutes()/60, delOpen = wd>=1 && wd<=5 && hr>=8 && hr<17.5;
+function drawMode(){ $$("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m===mode));
+  $("#modeF").innerHTML = mode==="del"
+    ? `<label class="field"><span>Εταιρεία / γραφείο</span><input id="co" placeholder="π.χ. Λογιστικό Παπαδόπουλος"></label><label class="field"><span>Διεύθυνση & όροφος</span><input id="ad" placeholder="π.χ. Τσιμισκή 50, 4ος"></label><p class="small" style="color:#d9c8b8">${delOpen?"🟢 Delivery ανοιχτό τώρα · Δευ–Παρ 08:00–18:00":"🕗 Delivery Δευ–Παρ 08:00–18:00 · η παραγγελία μπαίνει για την επόμενη εργάσιμη"}</p>`
+    : `<label class="field"><span>Ώρα παραλαβής από την Καρόλου Ντηλ 29</span><select id="tm">${(()=>{ let m = Math.ceil((now.getHours()*60+now.getMinutes()+10)/10)*10; const o = ["Σε 10 λεπτά"]; for(let i=0;i<8;i++){ const x = m+i*10; o.push(`${String(Math.floor(x/60)%24).padStart(2,"0")}:${String(x%60).padStart(2,"0")}`); } return o.map(t=>`<option>${t}</option>`).join(""); })()}</select></label>`;
+}
+$$("#mode button").forEach(b => b.onclick = () => { mode = b.dataset.m; drawMode(); });
+$("#send").onclick = () => { const t = $("#tel").value.replace(/\D/g,"");
+  if(!tray.length){ $("#err").textContent = "Ο δίσκος είναι άδειος."; return; }
+  if(mode==="del" && !$("#ad").value.trim()){ $("#err").textContent = "Γράψε τη διεύθυνση του γραφείου."; return; }
+  if(t.length < 10){ $("#err").textContent = "Γράψε ένα κινητό για επιβεβαίωση."; return; }
+  if($("#save").checked) try{ localStorage.setItem("mo-usual", JSON.stringify(tray)); }catch(e){}
+  const n = tray.length, when = mode==="del" ? (delOpen ? "σε ~25′" : "την επόμενη εργάσιμη από τις 08:00") : $("#tm").value;
+  document.querySelector(".tray").innerHTML = `<div class="done"><div class="cups" style="justify-content:center">${tray.slice(0,6).map(c=>`<div class="cupw">${MOcup(esc(c.nm),c.line,c.cold)}</div>`).join("")}</div><h3 style="font-size:30px">Το πήραμε! ☕</h3><p style="margin:10px 0;color:#d9c8b8">${n} ${n===1?"καφές":"καφέδες"} με τα ονόματά σας · ${mode==="del"?"delivery "+when:"παραλαβή "+when}</p><p class="small" style="color:#c9b8a6">Θα λάβετε SMS μόλις ξεκινήσει η παραγγελία. (demo: δεν στέλνεται τίποτα)</p><a class="btn btn-white" href="order.html" style="margin-top:18px">Νέο coffee run</a></div>`;
+  tray = []; saveT(); };
+draw(); drawTray(); drawMode();
+})();
+</script>
+</body>
+</html>
