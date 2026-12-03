@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3b2e">
+<title>Χριστουγεννιάτικο μενού & παραγγελία · Το Κεντρικόν</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kt-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kt.css">
+<style>
+.pl{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+@media(max-width:960px){.pl{grid-template-columns:1fr}}
+.menu{background:var(--slate);color:var(--cream);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.cat{margin-bottom:22px}
+.cat h3{font-size:26px;color:var(--copper2);margin-bottom:8px;border-bottom:1px solid #3a3733;padding-bottom:6px}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #3a3733}
+.it input{width:22px;height:22px;accent-color:var(--copper)}
+.it b{font:700 16.5px/1.25 var(--sans)}
+.it small{display:block;color:#a8a095;font-size:13.5px}
+.it .p{font:700 16px/1 var(--serif);color:var(--copper2);white-space:nowrap}
+.side{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:960px){.side{position:relative;top:0}}
+.box{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step{display:inline-flex;border:1.5px solid var(--line);border-radius:8px}
+.step button{width:38px;height:38px;font-size:20px}
+.step span{min-width:36px;text-align:center;font-weight:700;line-height:38px}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.ln .step button{width:30px;height:30px;font-size:16px}.ln .step span{line-height:30px;min-width:44px;font-size:13.5px}
+.tot{display:flex;justify-content:space-between;font:700 24px/1 var(--serif);margin-top:12px}
+.dl{background:var(--green);color:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.dl b{color:var(--copper2)}
+.seg{display:flex;background:var(--cream);border-radius:8px;padding:3px}
+.seg button{flex:1;padding:9px;border-radius:6px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--green);color:#fff}
+</style>
+</head>
+<body data-page="xmas">
+<section class="phero">
+  <div class="wrap"><span class="kick">Christmas menu</span><h1 style="margin-top:10px">Τα Χριστούγεννα έχουν γεύση… <span class="cp">Κεντρικόν!</span></h1><p class="lead" style="color:#d0c8bd;margin-top:12px">Διαλέξτε πιάτα από το γιορτινό μας μενού, πείτε μας πόσοι θα είστε και βλέπετε αμέσως πόσα κιλά χρειάζεστε και πόσο κοστίζει. Μετά, το στέλνετε.</p></div>
+</section>
+<section class="sec" style="padding-top:30px">
+  <div class="wrap pl">
+    <div class="menu" id="menu"></div>
+    <aside class="side">
+      <div class="box">
+        <div class="seg" id="occ"><button class="on" data-o="xmas">Χριστούγεννα</button><button data-o="ny">Πρωτοχρονιά</button></div>
+        <div class="dl" id="dl" style="margin-top:12px"></div>
+        <div class="cnt" style="margin-top:14px"><span><b>Ενήλικες</b></span><span class="step"><button data-g="a" data-d="-1">−</button><span id="ga">6</span><button data-g="a" data-d="1">+</button></span></div>
+        <div class="cnt" style="margin-top:8px"><span><b>Παιδιά</b></span><span class="step"><button data-g="k" data-d="-1">−</button><span id="gk">2</span><button data-g="k" data-d="1">+</button></span></div>
+      </div>
+      <div class="box">
+        <h3>Η παραγγελία σας</h3>
+        <div id="lines" style="margin-top:8px"></div>
+        <div class="tot"><span>Σύνολο</span><span id="tot">0€</span></div>
+        <p class="small ph" data-note="Ενδεικτικό: ~350γρ. ωμό κρέας ανά ενήλικα, μοιρασμένο στα πιάτα">Οι ποσότητες προτείνονται αυτόματα· αλλάξτε τες με τα − / +.</p>
+        <label class="field" style="margin-top:12px"><span>Παραλαβή / delivery</span><select id="zone"><option value="shop">Παραλαβή από το κατάστημα</option></select></label>
+        <p class="small" id="zmsg" style="margin-top:6px"></p>
+        <label class="field" style="margin-top:10px"><span>Ονοματεπώνυμο</span><input id="n" autocomplete="name"></label>
+        <label class="field" style="margin-top:10px"><span>Κινητό</span><input id="m" inputmode="tel"></label>
+        <p class="err" id="e"></p>
+        <button class="btn btn-cp" id="go" type="button" style="width:100%;margin-top:6px">Αποστολή παραγγελίας</button>
+        <p class="small" style="margin-top:8px">Οι τιμές μπορεί να αλλάξουν χωρίς προειδοποίηση.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="sec gr" style="padding:60px 0">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+    <div><span class="kick" style="color:var(--copper2)">Ωράριο γιορτών</span><p style="margin-top:10px;line-height:1.9">Κυρ 20/12 10:00–16:00 · Δευ–Τετ 21–23/12 09:00–21:00<br>Πέμ 24/12 09:00–18:00 · <b>Παρ 25 & Σάβ 26/12 κλειστά</b></p></div>
+    <div><span class="kick" style="color:var(--copper2)">Πρωτοχρονιά</span><p style="margin-top:10px;line-height:1.9">Κυρ 27/12 09:00–17:00 · Δευ–Τετ 28–30/12 09:00–21:00<br>Πέμ 31/12 09:00–18:00 · <b>1–3/1 κλειστά</b></p></div>
+  </div>
+</section>
+<script src="kt.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = [
+ ["Premium γεμιστά",[["kol","Καραμελωμένη κολοκύθα με χριστουγεννιάτικη γέμιση","με κιμά μόσχου",16.5],["gem","Παραδοσιακή χριστουγεννιάτικη γέμιση","με κιμά μόσχου",17.5],["gal","Βιολογική γαλοπούλα Βασιλικών","γεμιστή με γέμιση με συκωτάκια",17.5],["bk","Βιολογικό κοτόπουλο Βασιλικών","γεμιστό",14.8],["nk","Κοτόπουλο Ναυπάκτου","γεμιστό",9.8],["kr","Πετεινός / κοτόπουλο χωριάτικο Κρήτης","γεμιστό",12.8],["mn","Κοτόπουλο ελευθέρας βοσκής Ιωαννίνων Μάντζιος","γεμιστό",14.8]]],
+ ["Χοιρινό",[["kare","Χοιρινό καρέ 5 οστών, γαλλική κοπή","μαρινάδα βουτύρου & chimichurri ή μέλι-μουστάρδα",10.5],["xom","Χοιρομέρι Α/Ο","μέλι μουστάρδα σκόρδο ή BBQ",11],["laim","Χοιρινός λαιμός Α/Ο","λάδι τρούφας, καραμελωμένο κρεμμύδι, ανανάς, γραβιέρα",12.5],["rm","Ρολό χοιρινό","μήλο, κρέμα τυρί, γλυκό κυδώνι",11.5],["mx","Ρολό μαύρου χοίρου","έμενταλ, κρέμα κάστανο, βαλσάμικο ρόδι, κράνμπερι",19.5],["re","Ρολό χοιρινό ελασσονίτικο","σκόρδο & γραβιέρα",10.5]]],
+ ["Κοτόπουλο",[["kch","Ρολό κοτόπουλο","chutney μήλο, κάστανο, σταφίδες, κρέμα τυρί",11.5],["kkm","Ρολό κοτόπουλο","κασέρι, μπέικον, πιπεριές, μουστάρδα",10.5],["fm","Φιλέτο μπούτι κοτόπουλο","καραμελωμένο κρεμμύδι, μέλι, μπέικον, μουστάρδα",11.8]]],
+ ["Μοσχάρι",[["rm1","Ρολό μόσχου","μανιτάρια, φέτα, καπνιστό κασέρι, λιαστή τομάτα, λάδι τρούφας",20.5],["rm2","Ρολό μόσχου","κρέμα κάστανο, δαμάσκηνο, βερίκοκο, κράνμπερι",20.5],["stp","Στηθοπλευρά μόσχου","bbq sauce με άρωμα καπνού",16.5]]],
+ ["Γεύσεις παράδοσης",[["kl","Κλέφτικο με πρόβατο Α/Ο","πατάτες baby, καρότα, σκόρδο",17.5],["gb","Γκιούλμπασι","μοσχάρι, χοιρινό, βουβάλι, αρνί, λαχανικά, ημίσκληρο κασέρι",16.5],["por","Χοιρινή Porchetta","με μυρωδικά",13.5]]]
+];
+const ALL = M.flatMap(c => c[1]); const SEL = {gal:0, rm:0}; let A = 6, K = 2, occ = "xmas";
+$("#menu").innerHTML = M.map(c => `<div class="cat"><h3>${c[0]}</h3>${c[1].map(i=>`<label class="it"><input type="checkbox" data-k="${i[0]}"><span><b>${i[1]}</b><small>${i[2]}</small></span><span class="p">${i[3].toFixed(2).replace(".",",")}€/κ.</span></label>`).join("")}</div>`).join("");
+$("#zone").innerHTML += KT_Z.map(z => `<option value="${z.k}">${z.n}: ${z.a.slice(0,3).join(", ")}${z.a.length>3?"…":""} (ελάχ. ${z.min}€)</option>`).join("");
+const auto = () => { const keys = Object.keys(SEL); const eq = A + K*0.5; const per = keys.length ? Math.max(0.5, Math.round(eq*0.35/keys.length*2)/2) : 0; keys.forEach(k => SEL[k] = per); };
+function draw(){
+  $$("[data-k]").forEach(c => c.checked = c.dataset.k in SEL); $("#ga").textContent = A; $("#gk").textContent = K;
+  $$("#occ button").forEach(b => b.classList.toggle("on", b.dataset.o===occ));
+  const dd = occ==="xmas" ? new Date("2026-12-18T21:00") : new Date("2026-12-27T17:00"), left = Math.ceil((dd - new Date())/86400000);
+  $("#dl").innerHTML = left > 0 ? `⏳ Παραγγελίες ${occ==="xmas"?"Χριστουγέννων":"Πρωτοχρονιάς"} έως <b>${occ==="xmas"?"18/12":"27/12"}</b> · απομένουν <b>${left} μέρες</b>` : `Οι παραγγελίες για ${occ==="xmas"?"Χριστούγεννα":"Πρωτοχρονιά"} έκλεισαν.`;
+  let tot = 0;
+  $("#lines").innerHTML = Object.keys(SEL).length ? Object.entries(SEL).map(([k,kg]) => { const it = ALL.find(x=>x[0]===k); const c = kg*it[3]; tot += c;
+    return `<div class="ln"><span>${it[1]}<br><small class="small">${it[2].slice(0,40)}${it[2].length>40?"…":""}</small></span><span class="step"><button data-q="${k}" data-d="-0.5">−</button><span>${kg.toFixed(1).replace(".",",")} κ.</span><button data-q="${k}" data-d="0.5">+</button></span><b>${c.toFixed(2).replace(".",",")}€</b></div>`; }).join("") : `<p class="small">Τσεκάρετε πιάτα από το μενού ←</p>`;
+  $("#tot").textContent = tot.toFixed(2).replace(".",",") + "€";
+  const z = KT_Z.find(x=>x.k===$("#zone").value);
+  $("#zmsg").innerHTML = z ? (tot >= z.min ? `✓ Καλύπτεται η ελάχιστη χρέωση delivery (${z.min}€).` : `Για delivery (${z.n}) η ελάχιστη χρέωση είναι ${z.min}€.`) : "Βασιλέως Ηρακλείου 40 · parking «Πλατεία» δωρεάν 1 ώρα για αγορές άνω των 30€.";
+  $$("[data-q]").forEach(b => b.onclick = () => { const k = b.dataset.q; SEL[k] = Math.max(0.5, SEL[k] + +b.dataset.d); draw(); });
+  window._tot = tot;
+}
+$$("[data-k]").forEach(c => c.onchange = () => { if(c.checked) SEL[c.dataset.k] = 0; else delete SEL[c.dataset.k]; auto(); draw(); });
+$$("[data-g]").forEach(b => b.onclick = () => { if(b.dataset.g==="a") A = Math.max(1, A + +b.dataset.d); else K = Math.max(0, K + +b.dataset.d); auto(); draw(); });
+$$("#occ button").forEach(b => b.onclick = () => { occ = b.dataset.o; draw(); });
+$("#zone").onchange = draw;
+$("#go").onclick = () => { const n = $("#n").value.trim(), m = $("#m").value.replace(/\D/g,""), z = KT_Z.find(x=>x.k===$("#zone").value);
+  if(!Object.keys(SEL).length){ $("#e").textContent = "Διαλέξτε τουλάχιστον ένα πιάτο."; return; }
+  if(z && window._tot < z.min){ $("#e").textContent = `Η ελάχιστη χρέωση για τη ζώνη σας είναι ${z.min}€.`; return; }
+  if(!n || m.length < 10){ $("#e").textContent = "Ονοματεπώνυμο και κινητό."; return; }
+  document.querySelectorAll(".box")[1].innerHTML = `<div style="text-align:center;padding:16px 0"><div style="font-size:44px">🎄</div><h3 style="font-size:28px;margin:8px 0">Ευχαριστούμε, ${n.split(" ")[0].replace(/[<>&]/g,"")}!</h3><p>${Object.keys(SEL).length} πιάτα · ${window._tot.toFixed(2).replace(".",",")}€ · ${z ? "delivery" : "παραλαβή από το κατάστημα"}</p><p class="small" style="margin-top:8px">Θα σας καλέσουμε για επιβεβαίωση και ώρα. (demo: δεν στέλνεται τίποτα)</p></div>`; KTtoast("🎄 Η γιορτινή παραγγελία στάλθηκε"); };
+auto(); draw();
+})();
+</script>
+</body>
+</html>

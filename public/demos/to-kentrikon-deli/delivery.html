@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3b2e">
+<title>Delivery · Ζώνες & ελάχιστη χρέωση · Το Κεντρικόν</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kt-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kt.css">
+<style>
+.finder{background:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--line)}
+.finder input{font-size:19px}
+.res{margin-top:16px;border-radius:12px;padding:18px;display:none;color:#fff}
+.res.on{display:block}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+@media(max-width:900px){.zones{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.zones{grid-template-columns:1fr}}
+.z{background:#fff;border-radius:12px;padding:18px;border-top:6px solid;box-shadow:0 1px 0 var(--line)}
+.z b{font:700 22px/1.1 var(--serif);display:block}
+.z .min{font:700 34px/1 var(--serif);margin:8px 0}
+.z p{font-size:14px;color:var(--ink2)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 1px 0 var(--line)}
+.order .full{grid-column:1/-1}
+@media(max-width:600px){.order{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="del">
+<section class="phero"><div class="wrap"><span class="kick">Παράδοση κατ' οίκον</span><h1 style="margin-top:10px">Delivery <span class="cp">2310 286 686</span></h1><p class="lead" style="color:#d0c8bd;margin-top:12px">Γράψτε την περιοχή σας και δείτε αμέσως ζώνη και ελάχιστη παραγγελία.</p></div></section>
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="finder rv"><label class="field"><span>Η περιοχή σας</span><input id="q" placeholder="π.χ. Νεάπολη, Χαριλάου, Βαρδάρης…" list="areas" autocomplete="off"></label><datalist id="areas"></datalist><div class="res" id="res"></div></div>
+    <div class="zones" id="zones"></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Γρήγορη παραγγελία</span><h2 style="margin:10px 0 20px">Τι να σας <span class="cp">ετοιμάσουμε;</span></h2>
+    <form class="order" id="of" novalidate>
+      <label class="field full"><span>Η παραγγελία σας</span><textarea id="ot" rows="4" placeholder="π.χ. 2 κιλά σπαλομπριζόλα, 1 Γκιούλμπασι, 1 κοτόπουλο Κρήτης"></textarea></label>
+      <label class="field"><span>Ονοματεπώνυμο</span><input id="on" autocomplete="name"></label>
+      <label class="field"><span>Κινητό</span><input id="om" inputmode="tel"></label>
+      <label class="field full"><span>Διεύθυνση</span><input id="oa" autocomplete="street-address"></label>
+      <p class="err full" id="oe"></p>
+      <button class="btn btn-gr full" type="submit">Αποστολή</button>
+    </form>
+  </div>
+</section>
+<script src="kt.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s);
+$("#zones").innerHTML = KT_Z.map(z => `<div class="z rv" style="border-color:${z.c}"><b>${z.n}</b><div class="min" style="color:${z.c}">${z.min}€</div><p>ελάχιστη χρέωση<br>${z.a.join(", ")}</p></div>`).join(""); KTreveal();
+$("#areas").innerHTML = KT_Z.flatMap(z=>z.a).map(a=>`<option value="${a}">`).join("");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.]/g,"");
+$("#q").oninput = () => { const v = norm($("#q").value.trim()), r = $("#res"); if(v.length < 3){ r.classList.remove("on"); return; }
+  let z = KT_Z.find(z => z.a.some(a => norm(a).includes(v) || v.includes(norm(a)))); if(!z && /κεντρο|τσιμισκη|αριστοτελους|εγνατια|ερμου|βενιζελου/.test(v)) z = KT_Z[0];
+  if(!z) z = KT_Z[3];
+  r.style.background = z.c; r.innerHTML = `<b style="font:700 22px var(--serif)">${z.n}</b><br>Ελάχιστη παραγγελία για delivery: <b>${z.min}€</b>`; r.classList.add("on"); };
+$("#of").onsubmit = e => { e.preventDefault(); const n = $("#on").value.trim(), m = $("#om").value.replace(/\D/g,"");
+  if(!$("#ot").value.trim()){ $("#oe").textContent = "Γράψτε τι θέλετε να σας ετοιμάσουμε."; return; }
+  if(!n || m.length < 10){ $("#oe").textContent = "Ονοματεπώνυμο και κινητό."; return; }
+  e.target.innerHTML = `<div class="full" style="text-align:center;padding:16px 0"><h3 style="font-size:30px">Ευχαριστούμε, ${n.split(" ")[0].replace(/[<>&]/g,"")}! 🥩</h3><p style="margin-top:8px">Θα σας καλέσουμε για επιβεβαίωση, τιμή και ώρα παράδοσης. (demo)</p></div>`; };
+})();
+</script>
+</body>
+</html>
