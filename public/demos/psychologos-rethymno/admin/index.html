@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a2622">
+<title>Διαχείριση · Κατερίνα Παπαχρήστου</title>
+<!--
+  OpenSite demo: διαχειριστικό για το site της Κατερίνας Παπαχρήστου, 04/12/2026.
+  Άρθρα (νέο / επεξεργασία / πρόχειρο / διαγραφή, εικόνα, μορφοποίηση) και πελάτες (όνομα, επώνυμο, email, τηλέφωνο, σημειώσεις).
+  Στο demo όλα αποθηκεύονται στον browser (localStorage, kp-data.js) και φαίνονται αμέσως στο blog.html.
+  Στο κανονικό site: βάση δεδομένων στον server, πραγματικός λογαριασμός με κωδικό, κρυπτογράφηση, backup.
+  Πελάτες μπαίνουν και αυτόματα: από το newsletter του blog και από τα αιτήματα ραντεβού.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe7;--card:#fffdf9;--ink:#2a2622;--ink2:#6d645a;--line:rgba(42,38,34,.12);--sage:#5f7a62;--sage2:#a9bfa8;--clay:#b86f4f;--plum:#5a4660;--red:#b4462f;
+--serif:"Literata",Georgia,serif;--sans:"Commissioner",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.serif{font-family:var(--serif);font-weight:400}
+.wrap{width:min(1180px,100% - 28px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.b-ink{background:var(--ink);color:#fff}.b-sage{background:var(--sage);color:#fff}.b-line{border:1px solid var(--line);background:var(--card)}.b-red{color:var(--red);border:1px solid rgba(180,70,47,.35);background:#fff}
+.small{font-size:13px;color:var(--ink2)}
+.field{display:grid;gap:6px;font-size:13px;color:var(--ink2);font-weight:500}
+.field input,.field select,.field textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15.5px;color:var(--ink);width:100%;min-width:0}
+.field textarea{resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--sage2);border-color:transparent}
+.err{color:var(--red);font-weight:600;font-size:13.5px;min-height:1.2em}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 80% -10%,#e7dccb,transparent 60%),var(--paper)}
+.login form{background:var(--card);border-radius:24px;padding:34px 28px;width:min(400px,100%);display:grid;gap:16px;box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+.mk{width:46px;height:46px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font:500 20px/1 var(--serif)}
+.hint{background:#fff4d9;color:#6b4a1d;border-radius:10px;padding:9px 12px;font-size:13px}
+/* app */
+.app{display:none}.app.on{display:block}
+.top{background:var(--ink);color:#f3ede4;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.top .who{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;flex:1 1 auto}
+@media(max-width:520px){.top .lg{display:none}}
+.top .who .mk{width:36px;height:36px;font-size:16px;flex:none}
+.top .who b{display:block;font:500 16px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .who small{display:block;font-size:11.5px;color:#b9b0a5}
+.top a.btn,.top button.btn{padding:8px 14px;font-size:13px;border:1px solid rgba(255,255,255,.2)}
+.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:19}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:14px 14px;font-weight:600;font-size:14px;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--clay)}
+.tabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--paper);font-size:11.5px;margin-left:4px}
+main{padding:26px 0 60px}
+.view{display:none}.view.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font:400 clamp(26px,4vw,36px)/1.1 var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.stats{gap:8px}.stat{padding:14px 12px}.stat .small{font-size:12px;line-height:1.3;display:block;min-height:2.6em}.stat b{font-size:30px}}
+.stat{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.stat b{display:block;font:400 40px/1 var(--serif);margin-top:8px}
+.panel{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 1px 0 var(--line);margin-top:16px}
+.panel h2{font:400 21px/1.2 var(--serif);margin-bottom:10px}
+.mini li{list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mini li:first-child{border-top:0}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:#eef2ec;color:var(--sage);white-space:nowrap}
+.badge.b-Ραντεβού{background:#f6e7df;color:var(--clay)}.badge.b-Newsletter{background:#ece6ef;color:var(--plum)}
+.badge.draft{background:#f1ece4;color:var(--ink2)}
+/* posts list */
+.plist{display:grid;gap:12px}
+.pi{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 1px 0 var(--line)}
+.pi .th{width:96px;height:72px;border-radius:10px;overflow:hidden;background:var(--paper)}
+.pi .th img{width:100%;height:100%;object-fit:cover}
+.pi b{font:500 18px/1.25 var(--serif);display:block}
+.pi .acts{display:flex;gap:6px}
+@media(max-width:640px){.pi{grid-template-columns:72px minmax(0,1fr)}.pi .th{width:72px;height:60px}.pi .acts{grid-column:1/-1}.pi .acts .btn{flex:1}}
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:18px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
+.ed .col{display:grid;gap:14px}
+.tb{display:flex;gap:6px;flex-wrap:wrap}
+.tb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.covers button{aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--paper);padding:0}
+.covers button.on{border-color:var(--clay)}
+.covers img{width:100%;height:100%;object-fit:cover}
+.covers .up{display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink2);border:1.5px dashed var(--line);text-align:center;line-height:1.3;padding:4px}
+.sw{display:flex;gap:4px;background:var(--paper);border-radius:999px;padding:4px}
+.sw button{flex:1;padding:9px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--ink2)}
+.sw button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.prev{background:#fff;border-radius:16px;padding:22px;max-height:640px;overflow:auto;border:1px solid var(--line)}
+.prev h1{font:400 28px/1.15 var(--serif);margin:6px 0 12px}
+.prev p{font:400 16.5px/1.75 var(--serif);margin:0 0 14px;color:#3a342e}
+.prev h2{font:400 21px/1.2 var(--serif);margin:20px 0 8px}
+.prev blockquote{font:italic 400 19px/1.45 var(--serif);color:var(--plum);border-left:3px solid var(--clay);padding-left:14px;margin:18px 0}
+.prev .cv{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--paper);margin-bottom:14px}
+.prev .cv img{width:100%;height:100%;object-fit:cover}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:18px 0 6px;display:flex;gap:8px;flex-wrap:wrap}
+/* clients */
+.ctools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ctools input{flex:1 1 220px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-width:0}
+.ctools select{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+th,td{text-align:left;padding:13px 14px;border-top:1px solid var(--line);font-size:14.5px;vertical-align:top}
+th{border-top:0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);font-weight:600;background:#faf6ef}
+td .note{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px;max-width:34ch}
+td.act{text-align:right;white-space:nowrap}
+td.act button{padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+td.act button:hover{background:var(--paper);color:var(--ink)}
+.empty{text-align:center;padding:40px 20px;color:var(--ink2)}
+@media(max-width:760px){
+  table,tbody,tr,td{display:block;width:100%}thead{display:none}table{background:none;box-shadow:none}
+  tr{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+  td{border:0;padding:2px 0}td[data-l]::before{content:attr(data-l)": ";color:var(--ink2);font-size:12.5px}
+  td.nm{font:500 18px/1.3 var(--serif)}td.act{text-align:left;margin-top:8px}td.act button{border:1px solid var(--line);margin-right:4px}
+}
+.gdpr{display:flex;gap:10px;align-items:flex-start;background:#eef2ec;color:#3f5442;border-radius:14px;padding:12px 14px;font-size:13.5px;margin-top:16px}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:50;display:none}.scrim.on{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,100% - 24px);max-height:calc(100svh - 24px);overflow:auto;background:var(--card);border-radius:22px;padding:24px;z-index:51;display:none}
+.modal.on{display:block}
+.modal form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal .full{grid-column:1/-1}
+@media(max-width:480px){.modal form{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;transition:transform .3s;max-width:calc(100% - 24px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.foot{text-align:center;padding:10px 14px 30px;font-size:12.5px;color:var(--ink2)}
+.foot button{text-decoration:underline;font-size:12.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <form id="lf" novalidate>
+    <div style="display:flex;gap:12px;align-items:center"><span class="mk">Κ</span><div><b class="serif" style="font-size:19px">Κατερίνα Παπαχρήστου</b><p class="small">Διαχείριση ιστοσελίδας</p></div></div>
+    <label class="field"><span>Email</span><input id="lu" value="papachrk@gmail.com" autocomplete="username"></label>
+    <label class="field"><span>Κωδικός</span><input id="lp" type="password" autocomplete="current-password"></label>
+    <p class="hint">Demo: γράψτε τον κωδικό <b>demo</b></p>
+    <p class="err" id="le"></p>
+    <button class="btn b-ink" type="submit" style="padding:14px">Είσοδος</button>
+    <a class="small" href="../demo.html" style="text-align:center">← Πίσω στο site</a>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <header class="top"><div class="wrap">
+    <div class="who"><span class="mk">Κ</span><div style="min-width:0"><b>Κατερίνα Παπαχρήστου</b><small>Διαχείριση</small></div></div>
+    <a class="btn" href="../blog.html" target="_blank" rel="noopener"><span class="lg">Προβολή </span>site ↗</a>
+    <button class="btn" id="out">Έξοδος</button>
+  </div></header>
+  <nav class="tabs"><div class="wrap">
+    <button data-v="dash" class="on">Πίνακας</button>
+    <button data-v="posts">Άρθρα <span class="n" id="nP"></span></button>
+    <button data-v="clients">Πελάτες <span class="n" id="nC"></span></button>
+  </div></nav>
+  <main class="wrap">
+    <section class="view on" id="v-dash">
+      <div class="head"><div><p class="small" id="hello"></p><h1>Καλώς ήρθατε, Κατερίνα.</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-sage" data-go="new-post">+ Νέο άρθρο</button><button class="btn b-line" data-go="new-client">+ Νέος πελάτης</button></div></div>
+      <div class="stats">
+        <div class="stat"><span class="small">Δημοσιευμένα άρθρα</span><b id="sP"></b></div>
+        <div class="stat"><span class="small">Πελάτες</span><b id="sC"></b></div>
+        <div class="stat"><span class="small">Νέοι πελάτες (7 ημέρες)</span><b id="sN"></b></div>
+      </div>
+      <div class="panel"><h2>Τελευταίοι πελάτες</h2><ul class="mini" id="dC"></ul></div>
+      <div class="panel"><h2>Τελευταία άρθρα</h2><ul class="mini" id="dP"></ul></div>
+    </section>
+
+    <section class="view" id="v-posts">
+      <div class="head"><h1>Άρθρα</h1><button class="btn b-sage" data-go="new-post">+ Νέο άρθρο</button></div>
+      <div class="plist" id="pl"></div>
+    </section>
+
+    <section class="view" id="v-edit">
+      <div class="head"><div><a href="#" class="small" id="eBack">← Άρθρα</a><h1 id="eH">Νέο άρθρο</h1></div></div>
+      <div class="ed">
+        <div class="col">
+          <label class="field"><span>Τίτλος</span><input id="eT" maxlength="140" placeholder="π.χ. Πώς να ηρεμήσω πριν κοιμηθώ"></label>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+            <label class="field"><span>Κατηγορία</span><select id="eC"></select></label>
+            <label class="field"><span>Ημερομηνία</span><input id="eD" type="date"></label>
+          </div>
+          <label class="field"><span>Σύντομη περιγραφή (φαίνεται στη λίστα)</span><textarea id="eX" rows="2" maxlength="260"></textarea></label>
+          <div class="field"><span>Κείμενο</span>
+            <div class="tb"><button type="button" data-ins="## ">Υπότιτλος</button><button type="button" data-ins="> ">Παράθεμα</button><span class="small" style="align-self:center">Κενή γραμμή = νέα παράγραφος</span></div>
+            <textarea id="eB" rows="14" placeholder="Γράψτε εδώ το άρθρο…"></textarea></div>
+          <div class="field"><span>Εικόνα εξωφύλλου</span><div class="covers" id="eI"></div></div>
+          <div class="field"><span>Κατάσταση</span><div class="sw" id="eS"><button type="button" data-s="1">Δημοσιευμένο</button><button type="button" data-s="0">Πρόχειρο</button></div></div>
+          <p class="err" id="eE"></p>
+        </div>
+        <div class="col"><span class="small" style="font-weight:600">Προεπισκόπηση</span><div class="prev" id="eP"></div></div>
+      </div>
+      <div class="sticky"><button class="btn b-ink" id="eSave">Αποθήκευση</button><button class="btn b-line" id="eCancel">Ακύρωση</button><a class="btn b-line" id="eView" target="_blank" rel="noopener" style="display:none">Προβολή ↗</a><button class="btn b-red" id="eDel" style="margin-left:auto;display:none">Διαγραφή</button></div>
+    </section>
+
+    <section class="view" id="v-clients">
+      <div class="head"><h1>Πελάτες</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-line" id="csv">Εξαγωγή CSV</button><button class="btn b-sage" data-go="new-client">+ Νέος πελάτης</button></div></div>
+      <div class="ctools"><input id="q" type="search" placeholder="Αναζήτηση: όνομα, επώνυμο, email, τηλέφωνο"><select id="qs"><option value="">Όλες οι πηγές</option><option>Admin</option><option>Ραντεβού</option><option>Newsletter</option></select></div>
+      <table><thead><tr><th>Όνομα</th><th>Επώνυμο</th><th>Email</th><th>Τηλέφωνο</th><th>Πηγή</th><th>Ημ/νία</th><th></th></tr></thead><tbody id="ct"></tbody></table>
+      <p class="gdpr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Οι πελάτες είναι ευαίσθητα δεδομένα. Στο κανονικό site αποθηκεύονται κρυπτογραφημένα, τα βλέπει μόνο η Κατερίνα και διαγράφονται οριστικά όποτε το ζητήσει ο πελάτης (GDPR).</span></p>
+    </section>
+  </main>
+  <p class="foot">Demo από OpenSite · Τα δεδομένα μένουν μόνο σε αυτόν τον browser · <button id="reset">Επαναφορά demo</button></p>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmH">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 class="serif" id="cmH" style="font-size:24px">Νέος πελάτης</h2><button id="cmX" aria-label="Κλείσιμο" style="font-size:28px;width:40px;height:40px">×</button></div>
+  <form id="cf" novalidate>
+    <label class="field"><span>Όνομα *</span><input id="cF" autocomplete="off"></label>
+    <label class="field"><span>Επώνυμο *</span><input id="cL" autocomplete="off"></label>
+    <label class="field full"><span>Email *</span><input id="cE" type="email" autocomplete="off"></label>
+    <label class="field full"><span>Τηλέφωνο</span><input id="cT" inputmode="tel" autocomplete="off"></label>
+    <label class="field full"><span>Σημειώσεις</span><textarea id="cN" rows="3"></textarea></label>
+    <p class="err full" id="cErr"></p>
+    <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-ink" type="submit">Αποθήκευση</button><button class="btn b-line" type="button" id="cCancel">Ακύρωση</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../kp-data.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], E = KPDB.esc;
+const IMGS = ["img/office1.jpg","img/office2.jpg","img/office3.jpg","img/iatreio.jpg","img/p5.jpg","img/katerina.webp","img/afisa.jpg"];
+const src = i => !i ? "" : i.startsWith("data:") ? i : "../" + i;
+const today = () => new Date().toISOString().slice(0,10);
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); };
+const fmt = ms => new Date(ms).toLocaleDateString("el-GR", {day:"numeric", month:"short", year:"numeric"});
+
+/* ---- είσοδος (demo) ---- */
+const enter = () => { $("#login").style.display = "none"; $("#app").classList.add("on"); show(location.hash.slice(1) || "dash"); };
+try{ if(sessionStorage.getItem("kp-admin") === "1") enter(); }catch(e){}
+$("#lf").onsubmit = e => { e.preventDefault(); if($("#lp").value.trim().toLowerCase() !== "demo"){ $("#le").textContent = "Λάθος κωδικός. (Στο demo: demo)"; return; }
+  try{ sessionStorage.setItem("kp-admin","1"); }catch(e){} enter(); };
+$("#out").onclick = () => { try{ sessionStorage.removeItem("kp-admin"); }catch(e){} location.hash = ""; location.reload(); };
+
+/* ---- πλοήγηση ---- */
+function show(v){
+  if(v === "new-post") return edit(null);
+  if(v === "new-client"){ show("clients"); return openClient(null); }
+  if(!["dash","posts","clients"].includes(v)) v = "dash";
+  $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
+  $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  history.replaceState(null, "", "#" + v); draw(); scrollTo(0,0);
+}
+$$(".tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g) show(g.dataset.go); });
+
+function draw(){
+  const P = KPDB.posts(), C = KPDB.clients(), wk = Date.now() - 7*864e5;
+  $("#nP").textContent = P.length; $("#nC").textContent = C.length;
+  $("#hello").textContent = new Date().toLocaleDateString("el-GR", {weekday:"long", day:"numeric", month:"long"});
+  $("#sP").textContent = P.filter(p => p.pub).length; $("#sC").textContent = C.length; $("#sN").textContent = C.filter(c => c.created > wk).length;
+  $("#dC").innerHTML = C.slice(0,5).map(c => `<li><span>${E(c.first)} ${E(c.last)}<br><span class="small">${E(c.email || c.tel || "")}</span></span><span class="badge b-${E(c.src||"Admin")}">${E(c.src||"Admin")}</span></li>`).join("") || `<li class="small">Δεν υπάρχουν ακόμα πελάτες. Προσθέστε τον πρώτο ή κάντε μια εγγραφή στο newsletter του blog.</li>`;
+  $("#dP").innerHTML = [...P].sort((a,b) => b.date.localeCompare(a.date)).slice(0,4).map(p => `<li><a href="#" data-edit="${E(p.id)}" style="font-weight:600">${E(p.title)}</a><span class="badge ${p.pub?"":"draft"}">${p.pub?"Δημοσιευμένο":"Πρόχειρο"}</span></li>`).join("");
+  $("#pl").innerHTML = [...P].sort((a,b) => b.date.localeCompare(a.date)).map(p => `<div class="pi"><div class="th">${p.img?`<img src="${E(src(p.img))}" alt="">`:""}</div>
+    <div style="min-width:0"><b>${E(p.title)}</b><span class="small">${E(p.cat)} · ${KPDB.date(p.date)}</span> <span class="badge ${p.pub?"":"draft"}">${p.pub?"Δημοσιευμένο":"Πρόχειρο"}</span></div>
+    <div class="acts"><button class="btn b-line" data-edit="${E(p.id)}">Επεξεργασία</button><a class="btn b-line" href="../article.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" ${p.pub?"":"hidden"}>Προβολή</a></div></div>`).join("") || `<p class="empty">Δεν υπάρχουν άρθρα.</p>`;
+  drawClients();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if(b){ e.preventDefault(); edit(b.dataset.edit); } });
+
+/* ---- επεξεργασία άρθρου ---- */
+let cur = null, img = "", pub = true;
+$("#eC").innerHTML = KPDB.CATS.map(c => `<option>${E(c)}</option>`).join("");
+function edit(id){
+  const p = id ? KPDB.post(id) : null; cur = p ? p.id : null;
+  $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-edit")); $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === "posts"));
+  history.replaceState(null, "", "#posts");
+  $("#eH").textContent = p ? "Επεξεργασία άρθρου" : "Νέο άρθρο";
+  $("#eT").value = p ? p.title : ""; $("#eC").value = p ? p.cat : KPDB.CATS[0]; $("#eD").value = p ? p.date : today();
+  $("#eX").value = p ? p.excerpt : ""; $("#eB").value = p ? p.body : ""; img = p ? p.img : IMGS[0]; pub = p ? !!p.pub : true;
+  $("#eDel").style.display = p ? "" : "none"; $("#eView").style.display = p && p.pub ? "" : "none"; if(p) $("#eView").href = "../article.html?id=" + encodeURIComponent(p.id);
+  $("#eE").textContent = ""; covers(); status(); prev(); scrollTo(0,0);
+}
+function covers(){
+  const list = img && img.startsWith("data:") ? [img, ...IMGS] : IMGS;
+  $("#eI").innerHTML = list.map(i => `<button type="button" class="${i===img?"on":""}" data-i="${E(i)}"><img src="${E(src(i))}" alt=""></button>`).join("") + `<label class="up" tabindex="0">+ Ανέβασμα<br>φωτογραφίας<input type="file" accept="image/*" id="eU" hidden></label>`;
+  $$("#eI [data-i]").forEach(b => b.onclick = () => { img = b.dataset.i; covers(); prev(); });
+  $("#eU").onchange = e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 1200 / im.width), c = document.createElement("canvas");
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      img = c.toDataURL("image/jpeg", .78); covers(); prev(); toast("Η φωτογραφία προστέθηκε"); }; im.src = r.result; }; r.readAsDataURL(f); };
+}
+function status(){ $$("#eS button").forEach(b => b.classList.toggle("on", (b.dataset.s === "1") === pub)); }
+$$("#eS button").forEach(b => b.onclick = () => { pub = b.dataset.s === "1"; status(); });
+function prev(){
+  $("#eP").innerHTML = `${img?`<div class="cv"><img src="${E(src(img))}" alt=""></div>`:""}<span class="small">${E($("#eC").value)} · ${KPDB.date($("#eD").value)}</span><h1>${E($("#eT").value) || '<span style="color:#bbb">Τίτλος άρθρου</span>'}</h1>${KPDB.render($("#eB").value) || '<p style="color:#bbb">Το κείμενο εμφανίζεται εδώ όπως θα το δουν οι αναγνώστες.</p>'}`;
+}
+["#eT","#eC","#eD","#eB"].forEach(s => $(s).addEventListener("input", prev));
+$$("[data-ins]").forEach(b => b.onclick = () => { const t = $("#eB"), s = t.selectionStart, v = t.value, ls = v.lastIndexOf("\n", s - 1) + 1;
+  t.value = v.slice(0, ls) + b.dataset.ins + v.slice(ls); t.focus(); t.selectionStart = t.selectionEnd = s + b.dataset.ins.length; prev(); });
+const slug = t => (t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zα-ω0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50) || "arthro") + "-" + Date.now().toString(36).slice(-4);
+$("#eSave").onclick = () => {
+  const t = $("#eT").value.trim(), b = $("#eB").value.trim();
+  if(t.length < 4){ $("#eE").textContent = "Γράψτε έναν τίτλο."; return; } if(b.length < 20){ $("#eE").textContent = "Το κείμενο είναι πολύ σύντομο."; return; }
+  const P = KPDB.posts(), data = { title: t, cat: $("#eC").value, date: $("#eD").value || today(), excerpt: $("#eX").value.trim() || b.replace(/^[#>]+\s*/gm,"").slice(0,180), body: b, img, pub };
+  if(cur){ const p = P.find(x => x.id === cur); Object.assign(p, data); delete p.seed; } else P.unshift({ id: slug(t), ...data });
+  if(KPDB.savePosts(P)){ toast(pub ? "✓ Το άρθρο δημοσιεύτηκε" : "✓ Αποθηκεύτηκε ως πρόχειρο"); show("posts"); }
+};
+$("#eCancel").onclick = $("#eBack").onclick = e => { e.preventDefault(); show("posts"); };
+$("#eDel").onclick = () => { if(!cur || !confirm("Να διαγραφεί οριστικά αυτό το άρθρο;")) return; KPDB.savePosts(KPDB.posts().filter(p => p.id !== cur)); toast("Το άρθρο διαγράφηκε"); show("posts"); };
+
+/* ---- πελάτες ---- */
+function drawClients(){
+  const q = $("#q").value.trim().toLowerCase(), s = $("#qs").value;
+  const C = KPDB.clients().filter(c => (!s || (c.src||"Admin") === s) && (!q || [c.first,c.last,c.email,c.tel].join(" ").toLowerCase().includes(q)));
+  $("#ct").innerHTML = C.map(c => `<tr><td class="nm" data-l="Όνομα">${E(c.first)}</td><td class="nm" data-l="Επώνυμο">${E(c.last)}</td>
+    <td data-l="Email">${c.email?`<a href="mailto:${E(c.email)}" style="color:var(--sage);font-weight:600">${E(c.email)}</a>`:"—"}</td><td data-l="Τηλέφωνο">${c.tel?`<a href="tel:${E(c.tel.replace(/[^\d+]/g,""))}">${E(c.tel)}</a>`:"—"}${c.note?`<span class="note">${E(c.note)}</span>`:""}</td>
+    <td><span class="badge b-${E(c.src||"Admin")}">${E(c.src||"Admin")}</span></td><td data-l="Από">${fmt(c.created)}</td>
+    <td class="act"><button data-ce="${E(c.id)}">Επεξεργασία</button><button data-cd="${E(c.id)}">Διαγραφή</button></td></tr>`).join("")
+    || `<tr><td colspan="7" class="empty">${KPDB.clients().length ? "Κανένα αποτέλεσμα." : "Δεν υπάρχουν ακόμα πελάτες. Πατήστε «+ Νέος πελάτης»."}</td></tr>`;
+  $$("[data-ce]").forEach(b => b.onclick = () => openClient(b.dataset.ce));
+  $$("[data-cd]").forEach(b => b.onclick = () => { const c = KPDB.clients().find(x => x.id === b.dataset.cd);
+    if(c && confirm(`Να διαγραφεί οριστικά ο/η ${c.first} ${c.last};`)){ KPDB.saveClients(KPDB.clients().filter(x => x.id !== c.id)); toast("Ο πελάτης διαγράφηκε"); draw(); } });
+}
+$("#q").oninput = drawClients; $("#qs").onchange = drawClients;
+let cid = null;
+function openClient(id){
+  const c = id ? KPDB.clients().find(x => x.id === id) : null; cid = c ? c.id : null;
+  $("#cmH").textContent = c ? "Επεξεργασία πελάτη" : "Νέος πελάτης";
+  $("#cF").value = c?.first || ""; $("#cL").value = c?.last || ""; $("#cE").value = c?.email || ""; $("#cT").value = c?.tel || ""; $("#cN").value = c?.note || ""; $("#cErr").textContent = "";
+  $("#cm").classList.add("on"); $("#scrim").classList.add("on"); setTimeout(() => $("#cF").focus(), 50);
+}
+const closeClient = () => { $("#cm").classList.remove("on"); $("#scrim").classList.remove("on"); };
+$("#cmX").onclick = $("#cCancel").onclick = $("#scrim").onclick = closeClient;
+addEventListener("keydown", e => { if(e.key === "Escape") closeClient(); });
+$("#cf").onsubmit = e => { e.preventDefault();
+  const f = $("#cF").value.trim(), l = $("#cL").value.trim(), m = $("#cE").value.trim(), t = $("#cT").value.trim(), n = $("#cN").value.trim();
+  if(!f || !l) return $("#cErr").textContent = "Συμπληρώστε όνομα και επώνυμο.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return $("#cErr").textContent = "Γράψτε ένα σωστό email.";
+  const C = KPDB.clients(); if(C.some(x => x.id !== cid && (x.email||"").toLowerCase() === m.toLowerCase())) return $("#cErr").textContent = "Υπάρχει ήδη πελάτης με αυτό το email.";
+  if(cid){ Object.assign(C.find(x => x.id === cid), { first: f, last: l, email: m, tel: t, note: n, updated: Date.now() }); }
+  else C.unshift({ id: Date.now().toString(36), created: Date.now(), first: f, last: l, email: m, tel: t, note: n, src: "Admin" });
+  if(KPDB.saveClients(C)){ closeClient(); toast(cid ? "✓ Οι αλλαγές αποθηκεύτηκαν" : `✓ Προστέθηκε: ${f} ${l}`); draw(); }
+};
+$("#csv").onclick = () => { const C = KPDB.clients(); if(!C.length) return toast("Δεν υπάρχουν πελάτες για εξαγωγή");
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const rows = [["Όνομα","Επώνυμο","Email","Τηλέφωνο","Σημειώσεις","Πηγή","Ημερομηνία"], ...C.map(c => [c.first,c.last,c.email,c.tel,c.note,c.src||"Admin",new Date(c.created).toLocaleDateString("el-GR")])];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"}));
+  a.download = "pelates.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$("#reset").onclick = () => { if(confirm("Επαναφορά του demo; Θα σβηστούν τα άρθρα και οι πελάτες που προσθέσατε σε αυτόν τον browser.")){ KPDB.reset(); toast("Έγινε επαναφορά"); show("dash"); } };
+})();
+</script>
+</body>
+</html>

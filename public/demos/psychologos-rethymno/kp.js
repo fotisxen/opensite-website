@@ -5,7 +5,7 @@ const page = document.body.dataset.page || "home";
 const TEL = "+302831028331", TELV = "28310 28331", MOB = "+306978892143", MOBV = "6978 892 143";
 const MAIL = "papachrk@gmail.com", ADDR = "Βαλέστρα 5 & Τιμολέοντος Βάσσου, 741 00 Ρέθυμνο";
 
-const NAV = [["about.html","Η Κατερίνα","about"],["approach.html","Προσέγγιση","approach"],["group.html","Ομαδικό παιχνίδι","group"],["thoughts.html","Σκέψεις","thoughts"],["contact.html","Επικοινωνία","contact"]];
+const NAV = [["about.html","Η Κατερίνα","about"],["approach.html","Προσέγγιση","approach"],["group.html","Ομαδικό παιχνίδι","group"],["thoughts.html","Σκέψεις","thoughts"],["blog.html","Άρθρα","blog"],["contact.html","Επικοινωνία","contact"]];
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="hdr" id="hdr"><div class="wrap">
   <a class="brand" href="demo.html"><span class="mk">Κ</span><span><b>Κατερίνα Παπαχρήστου</b><small>Ψυχολόγος · Σωματική Ψυχοθεραπεύτρια</small></span></a>
@@ -51,6 +51,7 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="field"><span>Ώρα</span><div class="slots" id="bSlots"></div></div>
     <label class="field"><span>3 · Ονοματεπώνυμο</span><input id="cName" autocomplete="name"></label>
     <label class="field"><span>Κινητό</span><input id="cTel" inputmode="tel" autocomplete="tel"></label>
+    <label class="field"><span>Email (προαιρετικό)</span><input id="cMail" type="email" inputmode="email" autocomplete="email"></label>
     <label class="field"><span>Θέλετε να μου πείτε κάτι από πριν; (προαιρετικό)</span><textarea id="cNote" rows="3" placeholder="Μόνο όσα θέλετε. Τα υπόλοιπα τα λέμε από κοντά."></textarea></label>
     <p class="privacy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Τα στοιχεία σας τα βλέπει μόνο η Κατερίνα. Δεν μοιράζονται με κανέναν και δεν χρησιμοποιούνται για διαφήμιση.</span></p>
   </div>
@@ -106,6 +107,9 @@ $("#cGo").onclick = () => { const o = $("#cOk");
   if(!bSlot){ o.textContent = "Διαλέξτε μια ώρα που σας βολεύει."; o.classList.add("on"); return; }
   if(!$("#cName").value.trim() || $("#cTel").value.replace(/\D/g,"").length < 10){ o.textContent = "Συμπληρώστε όνομα και κινητό (10 ψηφία)."; o.classList.add("on"); return; }
   const lbl = $("#bType .on").childNodes[0].textContent.trim();
+  if(window.KPDB){ const nm = $("#cName").value.trim().split(/\s+/), lbl2 = lbl;
+    KPDB.addClient({ first: nm[0], last: nm.slice(1).join(" "), email: $("#cMail").value.trim(), tel: $("#cTel").value.trim(),
+      note: `Αίτημα: ${lbl2}, ${DN[bDay.getDay()]} ${bDay.getDate()} ${MN[bDay.getMonth()]} ${bSlot}` + ($("#cNote").value.trim() ? ` · «${$("#cNote").value.trim()}»` : ""), src: "Ραντεβού" }); }
   o.innerHTML = `✓ <b>Το αίτημα στάλθηκε.</b><br>${lbl}, ${DN[bDay.getDay()]} ${bDay.getDate()} ${MN[bDay.getMonth()]} στις ${bSlot}. Η Κατερίνα θα σας καλέσει για να το επιβεβαιώσει.<br><span class="small">(demo: δεν στέλνεται τίποτα)</span>`;
   o.classList.add("on"); };
 

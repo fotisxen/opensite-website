@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f2ea">
+<title>Άρθρο · Κατερίνα Παπαχρήστου, Ψυχολόγος</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||localStorage.getItem("kp-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+<link rel="stylesheet" href="kp.css">
+<style>
+.art{padding:130px 0 40px}
+.art .wrap{max-width:760px}
+.art .back{font-size:14px;color:var(--ink2)}
+.art h1{font-size:clamp(34px,5.4vw,58px);margin:16px 0 14px}
+.art .meta{font-size:13px;color:var(--sage);font-weight:600;letter-spacing:.04em}
+.art .cover{border-radius:var(--r);overflow:hidden;margin:30px 0 34px;aspect-ratio:16/9;background:var(--paper2)}
+.art .cover img{width:100%;height:100%;object-fit:cover}
+.body p{font:400 19px/1.8 var(--serif);margin:0 0 20px;color:#3a342e}
+.body h2{font-size:clamp(24px,3vw,32px);margin:36px 0 14px}
+.body blockquote{font:italic 400 clamp(22px,2.8vw,28px)/1.45 var(--serif);color:var(--plum);border-left:3px solid var(--clay);padding:6px 0 6px 22px;margin:30px 0}
+.by{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:var(--r);padding:20px;margin-top:40px}
+.by img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.share a,.share button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-size:13.5px}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:600px){.rel{grid-template-columns:minmax(0,1fr)}}
+.rel a{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.rel b{display:block;font:400 20px/1.25 var(--serif);margin-top:6px}
+</style>
+</head>
+<body data-page="blog">
+<article class="art"><div class="wrap" id="art"></div></article>
+<section style="padding-top:0"><div class="wrap" style="max-width:760px"><span class="eyebrow">Διαβάστε ακόμα</span><div class="rel" id="rel"></div></div></section>
+<script src="kp-data.js"></script>
+<script src="kp.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s), E = KPDB.esc, Q = location.search.includes("clean") ? "?clean" : "", Q2 = Q ? "&clean" : "";
+const id = new URLSearchParams(location.search).get("id");
+const posts = KPDB.posts().filter(p => p.pub).sort((a,b) => b.date.localeCompare(a.date));
+const p = posts.find(x => x.id === id) || posts[0];
+if(!p){ $("#art").innerHTML = `<a class="back" href="blog.html${Q}">← Όλα τα άρθρα</a><h1>Δεν βρέθηκε το άρθρο.</h1>`; return; }
+document.title = `${p.title} · Κατερίνα Παπαχρήστου, Ψυχολόγος`;
+$("#art").innerHTML = `<a class="back" href="blog.html${Q}">← Όλα τα άρθρα</a>
+  <h1>${E(p.title)}</h1><span class="meta">${E(p.cat)} · ${KPDB.date(p.date)} · ${KPDB.readMin(p.body)}′ ανάγνωση</span>
+  ${p.img ? `<div class="cover"><img src="${E(p.img)}" alt=""></div>` : `<div style="height:30px"></div>`}
+  <div class="body ${p.seed?"ph":""}" ${p.seed?'data-note="Ενδεικτικό κείμενο: το γράφει η ίδια"':""}>${KPDB.render(p.body)}</div>
+  <div class="by"><img src="img/katerina.webp" alt="Κατερίνα Παπαχρήστου"><div><b style="font:500 18px/1.2 var(--serif)">Κατερίνα Παπαχρήστου</b><p class="small">Ψυχολόγος · Σωματική Ψυχοθεραπεύτρια, Ρέθυμνο</p></div></div>
+  <div class="share"><button id="cp">Αντιγραφή συνδέσμου</button><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title+" "+location.href)}">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}">Facebook</a><button data-cta>Κλείστε ραντεβού</button></div>`;
+KPbind($("#art"));
+$("#cp").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href); $("#cp").textContent = "✓ Αντιγράφηκε"; };
+$("#rel").innerHTML = posts.filter(x => x !== p).slice(0,2).map(x => `<a href="article.html?id=${encodeURIComponent(x.id)}${Q2}"><span class="small">${E(x.cat)}</span><b>${E(x.title)}</b></a>`).join("");
+})();
+</script>
+</body>
+</html>
