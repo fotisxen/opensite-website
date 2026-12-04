@@ -141,14 +141,14 @@ td.act button:hover{background:var(--paper);color:var(--ink)}
     <p class="hint">Demo: γράψτε τον κωδικό <b>demo</b></p>
     <p class="err" id="le"></p>
     <button class="btn b-ink" type="submit" style="padding:14px">Είσοδος</button>
-    <a class="small" href="../demo.html" style="text-align:center">← Πίσω στο site</a>
+    <a class="small" href="demo.html" style="text-align:center">← Πίσω στο site</a>
   </form>
 </div>
 
 <div class="app" id="app">
   <header class="top"><div class="wrap">
     <div class="who"><span class="mk">Κ</span><div style="min-width:0"><b>Κατερίνα Παπαχρήστου</b><small>Διαχείριση</small></div></div>
-    <a class="btn" href="../blog.html" target="_blank" rel="noopener"><span class="lg">Προβολή </span>site ↗</a>
+    <a class="btn" href="blog.html" target="_blank" rel="noopener"><span class="lg">Προβολή </span>site ↗</a>
     <button class="btn" id="out">Έξοδος</button>
   </div></header>
   <nav class="tabs"><div class="wrap">
@@ -220,12 +220,12 @@ td.act button:hover{background:var(--paper);color:var(--ink)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../kp-data.js"></script>
+<script src="kp-data.js"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], E = KPDB.esc;
 const IMGS = ["img/office1.jpg","img/office2.jpg","img/office3.jpg","img/iatreio.jpg","img/p5.jpg","img/katerina.webp","img/afisa.jpg"];
-const src = i => !i ? "" : i.startsWith("data:") ? i : "../" + i;
+const src = i => !i ? "" : i.startsWith("data:") ? i : i;
 const today = () => new Date().toISOString().slice(0,10);
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); };
 const fmt = ms => new Date(ms).toLocaleDateString("el-GR", {day:"numeric", month:"short", year:"numeric"});
@@ -258,7 +258,7 @@ function draw(){
   $("#dP").innerHTML = [...P].sort((a,b) => b.date.localeCompare(a.date)).slice(0,4).map(p => `<li><a href="#" data-edit="${E(p.id)}" style="font-weight:600">${E(p.title)}</a><span class="badge ${p.pub?"":"draft"}">${p.pub?"Δημοσιευμένο":"Πρόχειρο"}</span></li>`).join("");
   $("#pl").innerHTML = [...P].sort((a,b) => b.date.localeCompare(a.date)).map(p => `<div class="pi"><div class="th">${p.img?`<img src="${E(src(p.img))}" alt="">`:""}</div>
     <div style="min-width:0"><b>${E(p.title)}</b><span class="small">${E(p.cat)} · ${KPDB.date(p.date)}</span> <span class="badge ${p.pub?"":"draft"}">${p.pub?"Δημοσιευμένο":"Πρόχειρο"}</span></div>
-    <div class="acts"><button class="btn b-line" data-edit="${E(p.id)}">Επεξεργασία</button><a class="btn b-line" href="../article.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" ${p.pub?"":"hidden"}>Προβολή</a></div></div>`).join("") || `<p class="empty">Δεν υπάρχουν άρθρα.</p>`;
+    <div class="acts"><button class="btn b-line" data-edit="${E(p.id)}">Επεξεργασία</button><a class="btn b-line" href="article.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" ${p.pub?"":"hidden"}>Προβολή</a></div></div>`).join("") || `<p class="empty">Δεν υπάρχουν άρθρα.</p>`;
   drawClients();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if(b){ e.preventDefault(); edit(b.dataset.edit); } });
@@ -273,7 +273,7 @@ function edit(id){
   $("#eH").textContent = p ? "Επεξεργασία άρθρου" : "Νέο άρθρο";
   $("#eT").value = p ? p.title : ""; $("#eC").value = p ? p.cat : KPDB.CATS[0]; $("#eD").value = p ? p.date : today();
   $("#eX").value = p ? p.excerpt : ""; $("#eB").value = p ? p.body : ""; img = p ? p.img : IMGS[0]; pub = p ? !!p.pub : true;
-  $("#eDel").style.display = p ? "" : "none"; $("#eView").style.display = p && p.pub ? "" : "none"; if(p) $("#eView").href = "../article.html?id=" + encodeURIComponent(p.id);
+  $("#eDel").style.display = p ? "" : "none"; $("#eView").style.display = p && p.pub ? "" : "none"; if(p) $("#eView").href = "article.html?id=" + encodeURIComponent(p.id);
   $("#eE").textContent = ""; covers(); status(); prev(); scrollTo(0,0);
 }
 function covers(){
