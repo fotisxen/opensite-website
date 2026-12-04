@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "dikigoros-patra", name: "Χρήστος Αθ. Πλακούδας · Δικηγόρος", kind: "Δικηγορικό γραφείο 6 σελίδων · «Τι σας απασχολεί;» με προθεσμίες & έγγραφα, 9 τομείς με FAQ, υπολογιστής δόσεων Εξωδικαστικού, ΑΣΕΠ με ειδοποιήσεις, ραντεβού με ώρες γραφείου (Πάτρα)", created: "2026-12-04" },
   { slug: "viacrete", name: "ViaCrete.gr Travel Services", kind: "Online ταξιδιωτικό γραφείο 3 σελίδων EL/EN · έμφαση στη νομική κάλυψη: στοιχεία επιχείρησης & ΜΗ.Τ.Ε., όροι, ακυρώσεις, GDPR, cookies με ισότιμη απόρριψη, παράπονα· + WordPress plugin (Κρήτη)", created: "2026-12-03" },
   { slug: "captain-skg", name: "ΚΑΠΤΑΙΝ · Meat Greek", kind: "Σουβλατζίδικο 3 σελίδων · «Φτιάξε την πίτα σου» με ζωντανή πίτα, online παραγγελία παραλαβή/delivery, «Πόσα να πάρουμε;» για παρέα, γκαλερί & χάρτης (Προξένου Κορομηλά 9)", created: "2026-12-03", instagram: "https://www.instagram.com/captain.skg/" },
   { slug: "epavli-marokkou", name: "Έπαυλη Μαρόκκου", kind: "All-day restaurant & cocktail bar 4 σελίδων · slider «Η μέρα σας στην Έπαυλη» (καφές→brunch→Backroom), κράτηση με επιλογή χώρου (Backyard/έπαυλη/Backroom), πρόγραμμα DJs Σαββάτου, ψηφοφορία 80s/90s, ιδιωτικές εκδηλώσεις (Βασ. Όλγας 133)", created: "2026-12-03", instagram: "https://www.instagram.com/epavlimarokkou/" },

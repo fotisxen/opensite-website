@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13203a">
+<title>Τομείς δραστηριότητας · Δικηγόρος Πλακούδας, Πάτρα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dp.css">
+<style>
+.lay{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:130px;display:grid;gap:4px}
+.side a{padding:10px 14px;border-radius:12px;font-weight:500;font-size:15px;color:var(--ink2);border-left:2px solid transparent}
+.side a.on{background:var(--card);color:var(--navy);border-left-color:var(--brass)}
+@media(max-width:900px){.side{position:sticky;top:110px;z-index:5;display:flex;overflow-x:auto;background:var(--paper);padding:8px 0;scrollbar-width:none}.side::-webkit-scrollbar{display:none}.side a{white-space:nowrap;border-left:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}.side a.on{border-color:var(--brass)}}
+.blk{scroll-margin-top:130px;padding:clamp(24px,3.5vw,40px);margin-bottom:20px}
+.blk .hd{display:flex;gap:16px;align-items:center}
+.blk h2{font-size:clamp(28px,3.4vw,40px)}
+.blk .in{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;margin-top:20px}
+@media(max-width:700px){.blk .in{grid-template-columns:1fr}}
+.bring{background:var(--paper);border-radius:14px;padding:18px}
+.bring ul{margin:8px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+</style>
+</head>
+<body>
+<header class="phero"><div class="wrap">
+  <span class="eyebrow rv">Τομείς δραστηριότητας</span>
+  <h1 class="rv">Εννέα τομείς, <em>ένας</em> δικηγόρος που σας ξέρει.</h1>
+  <p class="lead rv">Για κάθε τομέα θα βρείτε τι αναλαμβάνουμε, τι να φέρετε στο πρώτο ραντεβού και απαντήσεις στις πιο συχνές ερωτήσεις.</p>
+</div></header>
+<section style="padding-top:20px"><div class="wrap lay">
+  <nav class="side" id="side"></nav>
+  <div id="list"></div>
+</div></section>
+<script src="dp.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s), Q = DP.Q, sep = Q ? "&" : "?";
+$("#side").innerHTML = DP.AREAS.map(a => `<a href="#${a.id}" data-id="${a.id}">${a.t}</a>`).join("");
+$("#list").innerHTML = DP.AREAS.map(a => `<article class="card blk" id="${a.id}">
+  <div class="hd"><span class="area"><span class="ic">${DP.svg(a.i)}</span></span><h2>${a.t}</h2></div>
+  <div class="in"><div><p>${a.d}</p>${a.f.length ? `<div style="margin-top:14px">${a.f.map(([q,r]) => `<details class="q"><summary>${q}</summary><p>${r}</p></details>`).join("")}</div>` : ""}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-gold" href="epikoinonia.html${Q}${sep}thema=${a.id}#rantevou">Ραντεβού για ${a.t.toLowerCase()}</a>${a.link ? `<a class="btn btn-line" href="${a.link}${Q}">${a.id==="xrei"?"Υπολογιστής δόσεων":"Προκηρύξεις"}</a>` : ""}</div></div>
+    <div class="bring"><b>Τι να φέρετε</b><ul>${a.b.map(x => `<li>${x}</li>`).join("")}</ul></div></div>
+</article>`).join("");
+const links = [...document.querySelectorAll("#side a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ links.forEach(l => l.classList.toggle("on", l.dataset.id === e.target.id)); const on = links.find(l => l.dataset.id === e.target.id); if(innerWidth < 900 && on) $("#side").scrollTo({ left: on.offsetLeft - 20, behavior:"smooth" }); } }), { rootMargin:"-40% 0px -55% 0px" });
+document.querySelectorAll(".blk").forEach(b => io.observe(b));
+if(location.hash){ const t = document.querySelector(location.hash); t && setTimeout(() => t.scrollIntoView(), 60); }
+})();
+</script>
+</body>
+</html>

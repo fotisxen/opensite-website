@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13203a">
+<title>ΑΣΕΠ & Νέα · Δικηγόρος Πλακούδας, Πάτρα</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dp.css">
+<style>
+.asep{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+@media(max-width:860px){.asep{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px}
+.ticks li::before{content:"✓";color:var(--brass2);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:14px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.post{display:flex;flex-direction:column;gap:10px}
+.post .meta{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--brass);text-transform:uppercase}
+.post h3{font-size:24px}
+.post .tg{align-self:flex-start;font-size:12px;border-radius:999px;padding:4px 10px;background:var(--paper2)}
+.post .tg.open{background:#e1efe6;color:var(--ok);font-weight:600}
+.post details summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14.5px}
+.post details p{margin-top:8px;color:var(--ink2);font-size:15px}
+</style>
+</head>
+<body>
+<header class="phero"><div class="wrap">
+  <span class="eyebrow rv">Προκηρύξεις · Νέα</span>
+  <h1 class="rv">Αιτήσεις ΑΣΕΠ <em>χωρίς</em> λάθη.</h1>
+  <p class="lead rv">Ενημερωνόμαστε για κάθε νέα προκήρυξη και σας βοηθάμε να καταθέσετε σωστή αίτηση, με τη μέγιστη μοριοδότηση που δικαιούστε.</p>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="card dark asep rv" style="padding:clamp(24px,4vw,48px);border-radius:26px">
+    <div>
+      <span class="eyebrow">Υπηρεσία ΑΣΕΠ</span>
+      <p class="h2" style="color:#fff">Εσείς φέρνετε τα χαρτιά, εμείς κάνουμε την αίτηση.</p>
+      <ul class="ticks"><li>Έλεγχος δικαιολογητικών πριν την υποβολή</li><li>Υπολογισμός μορίων και σειρά προτίμησης φορέων</li><li>Ηλεκτρονική κατάθεση της αίτησης</li><li>Ένσταση κατά των πινάκων, αν χρειαστεί</li></ul>
+    </div>
+    <form class="f" id="al" novalidate style="background:var(--card);color:var(--ink);border-radius:20px;padding:24px">
+      <p class="serif" style="font-size:24px">Ειδοποίηση για νέες προκηρύξεις</p>
+      <label>Ονοματεπώνυμο<input id="aN" autocomplete="name"></label>
+      <label>Email ή κινητό<input id="aE" autocomplete="email"></label>
+      <label>Τι σας ενδιαφέρει<select id="aT"><option>Όλες οι προκηρύξεις</option><option>Υγεία (νοσοκομεία)</option><option>Δήμοι & ΟΤΑ</option><option>Εκπαίδευση</option><option>Ένοπλες δυνάμεις & σώματα ασφαλείας</option></select></label>
+      <button class="btn btn-gold" type="submit">Θέλω να ενημερώνομαι</button>
+      <p class="msg" id="aM" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div class="grid3" id="posts"></div>
+  <p class="note">Ενδεικτικές αναρτήσεις για το demo. Στο τελικό site τις ανεβάζει το γραφείο από τη διαχείριση, σε λίγα λεπτά.</p>
+</div></section>
+<script src="dp.js"></script>
+<script>
+(() => { const $ = s => document.querySelector(s);
+const P = [
+  { c:"ΑΣΕΠ", d:"2026-11-28", t:"Προκήρυξη μόνιμων θέσεων σε νοσοκομεία", s:"open", x:"Ποιοι μπορούν να κάνουν αίτηση, ποια δικαιολογητικά χρειάζονται και πώς μετράει η εμπειρία στη μοριοδότηση." },
+  { c:"ΑΣΕΠ", d:"2026-11-12", t:"Θέσεις σε Δήμους της Δυτικής Ελλάδας", s:"open", x:"Οι Δήμοι της Αχαΐας ζητούν προσωπικό. Δείτε τις ειδικότητες και τις προθεσμίες." },
+  { c:"Ρυθμίσεις χρεών", d:"2026-10-30", t:"Εξωδικαστικός: τι άλλαξε φέτος", x:"Το ελάχιστο ποσό οφειλών, οι δόσεις προς Δημόσιο και τράπεζες, και τι γίνεται με την κύρια κατοικία." },
+  { c:"Κληρονομικά", d:"2026-10-14", t:"Αποποίηση κληρονομιάς σε 5 βήματα", x:"Πότε συμφέρει, ποια είναι η προθεσμία και τι γίνεται με τα ανήλικα τέκνα." },
+  { c:"ΑΣΕΠ", d:"2026-09-22", t:"Οι 5 πιο συχνές αιτίες απόρριψης αίτησης", s:"closed", x:"Ληγμένα πιστοποιητικά, λάθος κωδικοί θέσεων, μη επικυρωμένα αντίγραφα και άλλα, όλα αποφεύξιμα." },
+  { c:"GDPR", d:"2026-09-05", t:"GDPR για μικρές επιχειρήσεις στην Πάτρα", x:"Τι πρέπει να έχει κάθε μαγαζί που κρατάει στοιχεία πελατών, χωρίς υπερβολές." }
+];
+const cats = ["Όλα", ...new Set(P.map(p => p.c))]; let cur = "Όλα";
+$("#chips").innerHTML = cats.map(c => `<button class="${c===cur?"on":""}">${c}</button>`).join("");
+const fmt = d => new Date(d).toLocaleDateString("el-GR", { day:"numeric", month:"long", year:"numeric" });
+function draw(){ $("#posts").innerHTML = P.filter(p => cur==="Όλα" || p.c===cur).map(p => `<article class="card post"><span class="meta">${p.c} · ${fmt(p.d)}</span>${p.s ? `<span class="tg ${p.s}">${p.s==="open"?"● Ανοιχτή":"Έκλεισε"}</span>`:""}<h3>${p.t}</h3><details><summary>Διαβάστε περίληψη</summary><p>${p.x}</p></details></article>`).join(""); }
+document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { cur = b.textContent; document.querySelectorAll("#chips button").forEach(x => x.classList.toggle("on", x===b)); draw(); });
+draw();
+$("#al").onsubmit = e => { e.preventDefault(); const n = $("#aN").value.trim(), m = $("#aE").value.trim(), M = $("#aM");
+  if(n.length < 3){ M.className="msg err"; return M.textContent = "Συμπληρώστε το ονοματεπώνυμό σας."; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) && !/^(\+30)?69\d{8}$/.test(m.replace(/\s/g,""))){ M.className="msg err"; return M.textContent = "Γράψτε ένα έγκυρο email ή κινητό."; }
+  M.className = "msg ok"; M.textContent = `✓ Ευχαριστούμε! Θα σας ενημερώνουμε για: ${$("#aT").value.toLowerCase()}.`; e.target.reset(); };
+})();
+</script>
+</body>
+</html>
