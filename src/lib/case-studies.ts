@@ -28,6 +28,65 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "archontiko",
+    industry: "Restaurant Website",
+    duration: "Custom Build",
+    title: "Archontiko Meat Restaurant",
+    subtitle:
+      "A site for a steakhouse with two locations, Thermi in winter and Agia Paraskevi in Chalkidiki in summer: the visitor opens the meat cabinet, picks a cut and books a table at the right restaurant.",
+    liveUrl: "https://archontikomeat.com/",
+    platform: "HTML / JS",
+    image: "/work/archontiko.webp",
+    heroMetrics: [
+      { value: "2", label: "Restaurants" },
+      { value: "12", label: "Premium Cuts" },
+      { value: "EL / EN", label: "Languages" },
+      { value: "100%", label: "Custom Build" },
+    ],
+    problem: {
+      description:
+        "Archontiko is a meat restaurant that moves with the seasons: Thermi, Thessaloniki, from October to May and Agia Paraskevi, Chalkidiki, in the summer. It had no website, so guests had to find hours, the menu and the open location on Instagram.",
+      bullets: [
+        "Show which restaurant is open and when, without confusion",
+        "Present premium cuts like Wagyu and Kobe the way they look in the cabinet",
+        "Send each booking to the right restaurant",
+      ],
+    },
+    solution: {
+      description:
+        "We built a fast site with the restaurant's own look: dark wood, stone and gold. The visitor opens the meat cabinet, sees each cut with its weight and grade, browses the full menu and books a table. The booking goes straight to the inbox of the chosen restaurant.",
+      highlights: [
+        { title: "The Meat Cabinet", desc: "12 premium cuts from Uruguay to Miyazaki, each with its photo, grade and weight." },
+        { title: "Pre-order for the Table", desc: "Pick cuts and quantities on a scale and send them with the booking." },
+        { title: "Two Restaurants, One Site", desc: "Season, hours and photos switch between Thermi and Chalkidiki." },
+        { title: "Full Menu, Two Languages", desc: "Every dish with description and price, in Greek and English." },
+      ],
+    },
+    impact: [
+      {
+        icon: "store",
+        iconWrap: "bg-primary/10",
+        iconColor: "text-primary",
+        value: "2 restaurants",
+        text: "Thermi in winter and Agia Paraskevi in summer, each with its own hours and inbox.",
+      },
+      {
+        icon: "mail",
+        iconWrap: "bg-secondary/10",
+        iconColor: "text-secondary",
+        value: "Direct",
+        text: "Booking requests reach the restaurant by email, no platform or commission in between.",
+      },
+      {
+        icon: "smartphone",
+        iconWrap: "bg-tertiary/10",
+        iconColor: "text-tertiary",
+        value: "Mobile first",
+        text: "Cabinet, menu and booking work smoothly on the phone.",
+      },
+    ],
+  },
+  {
     slug: "chalkidis-katharismoi",
     industry: "Local Services",
     duration: "Custom Build",

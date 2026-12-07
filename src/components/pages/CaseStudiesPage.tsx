@@ -10,6 +10,7 @@ import Icon from "@/components/Icon";
 
 const filters = [
   "All Industries",
+  "Restaurant Website",
   "Storytelling Website",
   "Local Services",
   "Real Estate",
@@ -21,6 +22,22 @@ const filters = [
 ];
 
 const cases = [
+  {
+    slug: "archontiko",
+    image: "/work/archontiko.webp",
+    industry: "Restaurant Website",
+    tag: "Restaurant Website",
+    tagClass: "bg-primary-container text-white",
+    title: "Archontiko: a Steakhouse in Wood and Stone",
+    problem:
+      "A meat restaurant with two locations, Thermi in winter and Agia Paraskevi in Chalkidiki in summer, needed one site that shows the cuts and takes bookings for the right shop.",
+    solution:
+      "A bilingual site with a meat cabinet of 12 premium cuts, the full menu, a doneness slider and a booking form that goes straight to the chosen restaurant.",
+    result: "Restaurant website",
+    stat1: { value: "2", label: "Restaurants" },
+    stat2: { value: "12", label: "Premium Cuts" },
+    statColor: "text-primary",
+  },
   {
     slug: "chalkidis-katharismoi",
     image: "/work/chalkidis-katharismoi.webp",

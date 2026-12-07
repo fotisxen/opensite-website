@@ -250,6 +250,11 @@ export const steps = [
 // with no public screenshot), `hideLink` drops the link (private admin).
 export const workCards: readonly WorkCard[] = [
   {
+    slug: "archontiko",
+    name: "Αρχοντικό Meat Restaurant",
+    blurb: "Κρεατοφαγία με δύο μαγαζιά, Θέρμη και Χαλκιδική. Ο επισκέπτης ανοίγει τη βιτρίνα, διαλέγει κοπή και κλείνει τραπέζι στο σωστό μαγαζί.",
+  },
+  {
     slug: "platterie-box",
     name: "The Platterie Box",
     blurb: "Storytelling site για deli και κρασί στη Θεσσαλονίκη: η ιστορία κάθε πιατέλας, από τους μικρούς παραγωγούς μέχρι το τραπέζι.",
