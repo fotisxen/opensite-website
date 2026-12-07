@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Demo: site ΙΚΕ με τα στοιχεία του άρθρου 47 ν. 4072/2012, συγχρονισμένα με το ΓΕΜΗ · OpenSite -->
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a43">
+<title>ΛΕΥΚΟ ΦΩΣ Ι.Κ.Ε. · Τεχνολογικές λύσεις</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ike.css">
+</head>
+<body>
+
+<aside class="note" id="note">
+  <div class="wrap">
+    <strong>Demo OpenSite · Site ΙΚΕ για ΓΕΜΗ.</strong>
+    Όλα τα στοιχεία με την ένδειξη <span class="src gemi">ΓΕΜΗ</span> έρχονται αυτόματα κάθε πρωί από το Open Data API του ΓΕΜΗ.
+    Όσα το ΓΕΜΗ δεν δίνει (διευθύνσεις εταίρων, κατηγορίες εισφορών, εγγυητικές) τα συμπληρώνει μία φορά ο λογιστής: <span class="src manual">Δήλωση</span>.
+    Φανταστική εταιρεία.
+    <button type="button" id="noteX" aria-label="Κλείσιμο">×</button>
+  </div>
+</aside>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#" class="brand"><span class="logo" aria-hidden="true">◐</span><span data-f="title">…</span></a>
+    <nav class="nav" aria-label="Κύριο μενού">
+      <a href="#etaireia">Η εταιρεία</a>
+      <a href="#stoixeia">Εταιρικά στοιχεία</a>
+      <a href="#etairoi">Εταίροι</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="etaireia">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Λογισμικό · Cloud · Υποστήριξη</p>
+        <h1>Τεχνολογία που δουλεύει για τη μικρή επιχείρηση.</h1>
+        <p class="lead">Αναπτύσσουμε εφαρμογές, στήνουμε υποδομές cloud και υποστηρίζουμε ομάδες σε όλη την Ελλάδα από το 2021.</p>
+        <div class="cta"><a class="btn" href="#epikoinonia">Επικοινωνία</a><a class="btn ghost" href="#stoixeia">Στοιχεία ΓΕΜΗ</a></div>
+      </div>
+      <div class="card idcard" aria-label="Σύνοψη">
+        <div class="row"><span>Αρ. ΓΕΜΗ</span><b data-f="gemi">…</b></div>
+        <div class="row"><span>ΑΦΜ</span><b data-f="afm">…</b></div>
+        <div class="row"><span>Κεφάλαιο</span><b data-f="capital">…</b></div>
+        <div class="row"><span>Κατάσταση</span><b><i class="dot"></i><span data-f="status">…</span></b></div>
+        <p class="sync" id="sync">Συγχρονισμός με ΓΕΜΗ…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="stoixeia">
+    <div class="wrap">
+      <h2>Εταιρικά στοιχεία</h2>
+      <p class="sub">Σύμφωνα με το άρθρο 47 του ν. 4072/2012 (εταιρική διαφάνεια) και το Π.Δ. 131/2003.</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <section class="sec alt" id="etairoi">
+    <div class="wrap">
+      <h2>Εταίροι &amp; διαχείριση</h2>
+      <h3>Διαχείριση</h3>
+      <div class="tbl"><table id="managers"><thead><tr><th>Ονοματεπώνυμο</th><th>Ιδιότητα</th><th>Από</th><th></th></tr></thead><tbody></tbody></table></div>
+      <h3>Εταίροι</h3>
+      <div class="tbl"><table id="partners"><thead><tr><th>Ονοματεπώνυμο</th><th>Διεύθυνση</th><th>Κατηγορία εισφορών</th><th>Μερίδια</th><th></th></tr></thead><tbody></tbody></table></div>
+      <p class="fine" id="totals"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="istoriko">
+    <div class="wrap">
+      <h2>Ιστορικό μεταβολών</h2>
+      <p class="sub">Κάθε αλλαγή που καταχωρίζεται στο ΓΕΜΗ ενημερώνει αυτόματα τη σελίδα.</p>
+      <ol class="hist" id="hist"></ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="epikoinonia">
+    <div class="wrap contact">
+      <div>
+        <h2>Επικοινωνία</h2>
+        <p><span class="k">Διεύθυνση</span><span data-f="address">…</span></p>
+        <p><span class="k">Τηλέφωνο</span><a data-f="phone" data-href="tel">…</a></p>
+        <p><span class="k">Email</span><a data-f="email" data-href="mailto">…</a></p>
+      </div>
+      <iframe title="Χάρτης" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=23.7400%2C37.9730%2C23.7560%2C37.9810&amp;layer=mapnik&amp;marker=37.9770%2C23.7480"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b data-f="name">…</b></p>
+    <p>Αρ. ΓΕΜΗ <span data-f="gemi">…</span> · ΑΦΜ <span data-f="afm">…</span> · ΔΟΥ <span data-f="doy">…</span> · Κεφάλαιο <span data-f="capital">…</span></p>
+    <p><a href="#">Πολιτική απορρήτου</a> · <a href="#">Όροι χρήσης</a> · <span id="updated"></span></p>
+  </div>
+</footer>
+
+<script src="ike.js"></script>
+</body>
+</html>

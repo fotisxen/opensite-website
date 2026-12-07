@@ -1,0 +1,11 @@
+{
+  "_comment": "Ό,τι ΔΕΝ δίνει το ΓΕΜΗ: το συμπληρώνει μία φορά ο λογιστής. Για διευθύνσεις εταίρων: γραπτή συναίνεση του εταίρου.",
+  "guarantee": 5000,
+  "phone": "210 000 0000",
+  "email": "info@leukofos.example",
+  "website": "www.leukofos.example",
+  "partners": [
+    { "name": "Μαρία Παπαδοπούλου", "address": "…", "contributions": ["Κεφαλαιακή", "Εγγυητική"], "shares": 60, "capital": 6000, "guarantee": 5000 },
+    { "name": "Νίκος Γεωργίου", "address": "…", "contributions": ["Κεφαλαιακή", "Εξωκεφαλαιακή"], "shares": 40, "capital": 4000, "guarantee": 0, "nonCapital": "Ανάπτυξη λογισμικού, 3 έτη" }
+  ]
+}
