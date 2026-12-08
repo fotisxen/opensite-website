@@ -121,6 +121,11 @@ export default function LeadForm({
           `Σελίδα: ${pageLabel}`,
           showWebsite ? `Site: ${website || "-"}` : `Χρειάζεται: ${need}`,
           attribution.utm_campaign ? `Καμπάνια: ${attribution.utm_campaign}` : "",
+          attribution.utm_term ? `Λέξη-κλειδί: ${attribution.utm_term}` : "",
+          // Click ids are only present when the visitor accepted cookies (see getAttribution).
+          attribution.gclid ? `gclid: ${attribution.gclid}` : "",
+          attribution.gbraid ? `gbraid: ${attribution.gbraid}` : "",
+          attribution.wbraid ? `wbraid: ${attribution.wbraid}` : "",
         ].filter(Boolean).join("\n"),
       });
       await sendLead(
