@@ -6,7 +6,7 @@ import { greekCases } from "@/lib/greek";
 export const metadata = greekMetadata({
   title: "Δουλειές | OpenSite, Θεσσαλονίκη",
   description:
-    "Ιστοσελίδες, διαχειριστικά, intranet και εφαρμογές που έχουμε φτιάξει: Ακίνητα Φωτιάδης, DF Real Estate, Adonis Sail Yachts, OneMenoo, Star Bulk, HoopStruct.",
+    "Ιστοσελίδες, e-shop, διαχειριστικά, intranet και εφαρμογές που έχουμε φτιάξει: Γκώνιας Τροφοδοσίες, Ακίνητα Φωτιάδης, DF Real Estate, Adonis Sail Yachts, OneMenoo, Star Bulk, HoopStruct.",
   path: "/el/ergasies/",
   enPath: "/case-studies/",
 });

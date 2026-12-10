@@ -250,6 +250,11 @@ export const steps = [
 // with no public screenshot), `hideLink` drops the link (private admin).
 export const workCards: readonly WorkCard[] = [
   {
+    slug: "gkonias",
+    name: "Γκώνιας Τροφοδοσίες",
+    blurb: "E-shop για επαγγελματίες της εστίασης στη Λαμία: τιμές χωρίς και με ΦΠΑ, ελάχιστες ποσότητες και σύνδεση με το ERP SoftOne της εταιρείας.",
+  },
+  {
     slug: "archontiko",
     name: "Αρχοντικό Meat Restaurant",
     blurb: "Κρεατοφαγία με δύο μαγαζιά, Θέρμη και Χαλκιδική. Ο επισκέπτης ανοίγει τη βιτρίνα, διαλέγει κοπή και κλείνει τραπέζι στο σωστό μαγαζί.",
@@ -320,6 +325,7 @@ type WorkCard = {
 // inside the first screen, and until 23 November 2026 the only proof there was
 // a star rating in small type.
 export const proofClients = [
+  "Γκώνιας Τροφοδοσίες",
   "The Platterie Box",
   "Adonis Sail Yachts",
   "DF Real Estate",

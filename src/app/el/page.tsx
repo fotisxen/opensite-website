@@ -19,7 +19,7 @@ export const metadata = greekMetadata({
   enPath: "/",
 });
 
-const featured = ["archontiko", "platterie-box", "akinita-fotiadis"].map((slug) =>
+const featured = ["gkonias", "archontiko", "platterie-box"].map((slug) =>
   greekCases.find((c) => c.slug === slug),
 );
 

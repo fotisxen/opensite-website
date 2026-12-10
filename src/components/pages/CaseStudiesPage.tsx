@@ -10,6 +10,7 @@ import Icon from "@/components/Icon";
 
 const filters = [
   "All Industries",
+  "E-shop",
   "Restaurant Website",
   "Storytelling Website",
   "Local Services",
@@ -22,6 +23,22 @@ const filters = [
 ];
 
 const cases = [
+  {
+    slug: "gkonias",
+    image: "/work/gkonias.webp",
+    industry: "E-shop",
+    tag: "E-shop · ERP",
+    tagClass: "bg-primary-container text-white",
+    title: "Gkonias: an E-shop for Professional Kitchens",
+    problem:
+      "A food service supplier in Lamia, in business since 1993, had a shop it had built on its own. It needed a professional store, linked to its SoftOne ERP, without losing the pages customers already find on Google.",
+    solution:
+      "A custom PrestaShop theme with prices before and after VAT, minimum order quantities and product picks that come straight from SoftOne.",
+    result: "E-shop with ERP sync",
+    stat1: { value: "ERP", label: "SoftOne Sync" },
+    stat2: { value: "EL / EN", label: "Languages" },
+    statColor: "text-primary",
+  },
   {
     slug: "archontiko",
     image: "/work/archontiko.webp",

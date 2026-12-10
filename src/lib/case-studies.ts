@@ -28,6 +28,65 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "gkonias",
+    industry: "E-shop",
+    duration: "Custom Theme",
+    title: "Gkonias Food Service Supplies",
+    subtitle:
+      "An e-shop for restaurants, cafés and hotels around Lamia: the full catalogue with prices before and after VAT, kept in step with the company's SoftOne ERP.",
+    liveUrl: "https://gkonias.gr/",
+    platform: "PrestaShop 8",
+    image: "/work/gkonias.webp",
+    heroMetrics: [
+      { value: "1993", label: "In Business Since" },
+      { value: "ERP", label: "SoftOne Sync" },
+      { value: "EL / EN", label: "Languages" },
+      { value: "100%", label: "Custom Theme" },
+    ],
+    problem: {
+      description:
+        "Gkonias supplies food, consumables and cleaning products to professional kitchens and hotels in central Greece, with its own delivery vans. The owner had built the old shop himself and wanted a professional store that works with the company's ERP.",
+      bullets: [
+        "Show professional buyers clear prices, before and after VAT",
+        "Keep products, quantities and picks in step with SoftOne",
+        "Keep the same page addresses, so Google traffic is not lost",
+      ],
+    },
+    solution: {
+      description:
+        "We designed and built a custom PrestaShop theme in the company's navy and orange, and a small module that reads extra product data from the ERP. Every product card shows its code, the price per kilo or piece, with and without VAT, and a quantity picker.",
+      highlights: [
+        { title: "Prices Before and After VAT", desc: "Each product shows both prices and its unit: per kilo, piece or pack." },
+        { title: "Linked to SoftOne", desc: "Minimum quantities, units and the staff picks are set in the ERP and appear on the shop." },
+        { title: "Built for Repeat Orders", desc: "Search, category tiles, brands and a quantity picker for fast ordering." },
+        { title: "Same Addresses as Before", desc: "The new design kept the existing product and category URLs." },
+      ],
+    },
+    impact: [
+      {
+        icon: "sync",
+        iconWrap: "bg-primary/10",
+        iconColor: "text-primary",
+        value: "ERP sync",
+        text: "Products, quantities and picks are managed once, in SoftOne.",
+      },
+      {
+        icon: "location_on",
+        iconWrap: "bg-secondary/10",
+        iconColor: "text-secondary",
+        value: "5 prefectures",
+        text: "Orders by noon go out on the next route of the company's own vans.",
+      },
+      {
+        icon: "smartphone",
+        iconWrap: "bg-tertiary/10",
+        iconColor: "text-tertiary",
+        value: "Mobile first",
+        text: "Catalogue, cart and checkout work smoothly on the phone.",
+      },
+    ],
+  },
+  {
     slug: "archontiko",
     industry: "Restaurant Website",
     duration: "Custom Build",
