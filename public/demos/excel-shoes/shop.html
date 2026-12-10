@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Όλα τα παπούτσια · ExcelShoes</title>
+<meta name="description" content="Γόβες, loafers, sneakers και πλατφόρμες με αποστολή σε Ελλάδα και Κύπρο.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ex.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("ex-clean")==="1"||localStorage.getItem("ex-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<main><div class="wrap">
+  <section class="sec" style="padding-top:44px">
+    <div class="sh"><h2>Όλα τα παπούτσια</h2><span class="small" id="count"></span></div>
+    <div class="filters" role="group" aria-label="Κατηγορία">
+      <button class="chip" data-fc="all" type="button">Όλα</button>
+      <button class="chip" data-fc="heels" type="button">Γόβες</button>
+      <button class="chip" data-fc="loafers" type="button">Loafers</button>
+      <button class="chip" data-fc="sneakers" type="button">Sneakers</button>
+      <button class="chip" data-fc="platforms" type="button">Πλατφόρμες</button>
+    </div>
+    <p class="flabel">Μόνο ό,τι υπάρχει στο νούμερό μου</p>
+    <div class="filters" role="group" aria-label="Νούμερο" style="margin-top:6px">
+      <button class="chip on" data-fz="0" type="button">Όλα</button>
+      <button class="chip" data-fz="35" type="button">35</button><button class="chip" data-fz="36" type="button">36</button><button class="chip" data-fz="37" type="button">37</button><button class="chip" data-fz="38" type="button">38</button><button class="chip" data-fz="39" type="button">39</button><button class="chip" data-fz="40" type="button">40</button><button class="chip" data-fz="41" type="button">41</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div></main>
+<script src="ex.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lookbook F/W · ZioG</title>
+<meta name="description" content="Τα looks της σεζόν από τη ZioG, με διαθεσιμότητα ανά κατάστημα και κράτηση για δοκιμή.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="zg.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("zg-clean")==="1"||localStorage.getItem("zg-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="look">
+<main>
+  <section class="sec" style="padding-top:50px"><div class="wrap">
+    <p class="kick">Fall / Winter</p>
+    <div class="sh" style="margin-top:8px"><h2>Lookbook</h2><p>Φιλτράρισε ανά κομμάτι ή ανά κατάστημα. Ό,τι σου αρέσει το κρατάμε για δοκιμή εκεί που θα περάσεις.</p></div>
+    <div class="filters" role="group" aria-label="Τύπος">
+      <button class="chip on" data-fc="all" type="button">Όλα</button>
+      <button class="chip" data-fc="dress" type="button">Φορέματα</button>
+      <button class="chip" data-fc="suit" type="button">Κοστούμια</button>
+      <button class="chip" data-fc="set" type="button">Σύνολα</button>
+      <button class="chip" data-fc="coat" type="button">Παλτό</button>
+    </div>
+    <div class="filters" role="group" aria-label="Κατάστημα" style="margin-top:-10px">
+      <button class="chip on" data-fs="all" type="button">Όλα τα καταστήματα</button>
+      <button class="chip" data-fs="mit" type="button">Μητροπόλεως 97</button>
+      <button class="chip" data-fs="ven" type="button">Βενιζέλου 54</button>
+      <button class="chip" data-fs="evo" type="button">Εύοσμος</button>
+    </div>
+    <div class="looks" id="looks"></div>
+  </div></section>
+</main>
+<script src="zg.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Φτιάξε ένα δώρο · Aselia</title>
+<meta name="description" content="Διάλεξε τσάντα και κόσμημα, γράψε την κάρτα και εμείς το τυλίγουμε.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="as.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("as-clean")==="1"||localStorage.getItem("as-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="gift">
+<main><div class="wrap">
+  <section class="sec" style="padding-top:44px">
+    <div class="sh"><h2>Φτιάξε ένα δώρο</h2><p>Τρία βήματα. Βλέπεις το κουτί να γεμίζει δεξιά και ξέρεις από πριν πόσο θα κοστίσει.</p></div>
+    <div class="gb" id="gb">
+      <div>
+        <div class="step">
+          <h3><i>01</i> Για ποιον και πόσα;</h3>
+          <div class="pills" style="margin:10px 0 16px"><button class="pill on" type="button" data-who="Για εκείνη">Για εκείνη</button><button class="pill" type="button" data-who="Για τη μαμά">Για τη μαμά</button><button class="pill" type="button" data-who="Για φίλη">Για φίλη</button><button class="pill" type="button" data-who="Για την κουμπάρα">Για την κουμπάρα</button></div>
+          <label style="display:flex;justify-content:space-between;font-weight:600;font-size:14.5px">Προϋπολογισμός <span id="budV">60 €</span></label>
+          <input id="bud" type="range" min="25" max="100" step="5" value="60" style="width:100%;accent-color:#a4512b" aria-label="Προϋπολογισμός">
+        </div>
+        <div class="step"><h3><i>02</i> Η τσάντα</h3><p class="hint">Όσες ξεπερνούν τον προϋπολογισμό σβήνουν.</p><div class="opts" id="bagOpts"></div></div>
+        <div class="step"><h3><i>03</i> Κάτι μικρό μαζί</h3><p class="hint">Προαιρετικό. Ένα κόσμημα κάνει τη διαφορά.</p><div class="opts" id="smOpts"></div></div>
+        <div class="step"><h3><i>04</i> Τύλιγμα & κάρτα</h3>
+          <div class="pills" style="margin:10px 0 14px"><button class="pill on" type="button" data-w="box">Κουτί δώρου · δωρεάν</button><button class="pill" type="button" data-w="ribbon">Κουτί με κορδέλα · +2 €</button></div>
+          <textarea class="msg" id="msg" maxlength="160" placeholder="Γράψε την ευχή σου…"></textarea>
+        </div>
+      </div>
+      <aside class="box" id="box">
+        <p class="kick" style="margin-bottom:10px" id="who">Για εκείνη</p>
+        <div class="lid"></div><div class="in" id="boxIn"></div>
+        <div class="card-msg" id="cardMsg"></div>
+        <div class="sum"><div><span>Τσάντα</span><span id="sumBag">—</span></div><div><span>Μικρά</span><span id="sumSm">—</span></div><div><span>Τύλιγμα</span><span id="sumW">δωρεάν</span></div><div class="t"><span>Σύνολο</span><span id="sumT">0 €</span></div></div>
+        <p class="small" id="over" style="min-height:1.3em;margin:6px 0 12px"></p>
+        <button class="btn btn-d" style="width:100%" id="gGo" type="button">Το θέλω</button>
+        <p class="small" style="text-align:center;margin-top:10px">Παραλαβή από Βασ. Όλγας 45 ή αποστολή</p>
+      </aside>
+    </div>
+  </section>
+</div></main>
+<script src="as.js"></script>
+</body>
+</html>

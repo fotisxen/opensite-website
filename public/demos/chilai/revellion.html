@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Year's Eve 2026 · Dinner Reveillon · Chilai</title>
+<meta name="description" content="Ρεβεγιόν 31 Δεκεμβρίου 2026, 22:00, στο Chilai. Μενού και κράτηση με επιλογή κυρίως πιάτου.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,500;1,7..72,300&family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ch.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("ch-clean")==="1"||localStorage.getItem("ch-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="rev">
+<main><div class="wrap">
+  <section class="sec" style="padding-top:50px">
+    <div class="sh"><h2>Dinner Reveillon</h2><p>31 Δεκεμβρίου, 22:00. Διαλέξτε από τώρα το κυρίως για κάθε άτομο, για να είναι όλα έτοιμα το βράδυ.</p></div>
+    <div class="rv-g">
+      <div class="menu-card">
+        <p class="ttl">CHILAI</p><p class="sub">NEW YEAR'S EVE</p><p class="dt">31 DECEMBER 2026 · 22:00</p>
+        <h4>WELCOME</h4><p>Croque Madame with Graviera cream and truffle</p><p style="margin-top:8px">Aromatic butter with warm French baguette and a selection of fine Greek cheeses, including blue cheese</p>
+        <h4>COLD STARTER</h4><p>Beef tartare with Aligot potatoes, aubergine and Graviera cheese foam</p>
+        <h4>SALAD</h4><p>Baby gem lettuce hearts with poached pear, blue cheese, walnuts and petimezi dressing</p>
+        <h4>WARM STARTER</h4><p>Greek pumpkin ravioli filled with pumpkin and Anthotyro cheese, with sage butter, walnuts and Graviera</p>
+        <h4>MAIN COURSE</h4><p>Beef cheek with chestnut purée and red wine sauce</p><p class="or">— OR —</p><p>Black Greek pork with quince, celeriac purée and red wine jus</p>
+      </div>
+      <div class="panel" id="rform">
+        <p class="k">Κράτηση</p>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><button class="btn" style="width:48px;padding:0" id="minus" type="button" aria-label="Λιγότερα άτομα">−</button><span style="font:300 40px/1 var(--disp)" id="gn">2</span><span class="small">άτομα</span><button class="btn" style="width:48px;padding:0" id="plus" type="button" aria-label="Περισσότερα άτομα">+</button></div>
+        <p class="small" style="margin-bottom:8px">Κυρίως πιάτο ανά άτομο</p>
+        <div class="guests" id="guests"></div>
+        <div class="tally" id="tally"></div>
+        <p class="ph small" data-note="Τιμή ανά άτομο: τη συμπληρώνουμε μαζί σας" style="margin:8px 0 18px;display:inline-block">Τιμή ανά άτομο · κατόπιν επικοινωνίας</p>
+        <label class="field"><span>Ονοματεπώνυμο</span><input id="rn"></label>
+        <label class="field"><span>Κινητό</span><input id="rm" inputmode="tel"></label>
+        <label class="field"><span>Αλλεργίες ή κάτι που πρέπει να ξέρουμε</span><input></label>
+        <p class="err" id="re"></p><button class="btn btn-g" style="width:100%" id="rgo" type="button">Κράτηση για 31/12</button>
+      </div>
+    </div>
+  </section>
+</div></main>
+<script src="ch.js"></script>
+</body>
+</html>

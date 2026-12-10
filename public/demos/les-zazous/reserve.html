@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κράτηση · Les Zazous</title>
+<meta name="description" content="Κράτηση τραπεζιού με επιλογή θέσης, ρεβεγιόν 31/12 και αιτήματα για εκδηλώσεις.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300;400&family=Ysabeau+Office:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lz.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("lz-clean")==="1"||localStorage.getItem("lz-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="reserve">
+<main><div class="wrap" style="padding-top:120px" id="resv">
+  <p class="k2">Les Zazous · Καλαμαριά</p>
+  <h1 style="font:300 clamp(40px,5.4vw,70px)/1 var(--disp);margin-bottom:28px">Κράτηση</h1>
+  <div class="tabs" role="tablist"><button type="button" data-tab="table">Τραπέζι</button><button type="button" data-tab="nye">Ρεβεγιόν 31/12</button><button type="button" data-tab="events">Εκδήλωση</button></div>
+
+  <div class="res" data-pane="table">
+    <div class="panel" id="tblForm">
+      <div class="g2">
+        <label class="field"><span>Ημέρα</span><input type="date" id="rd"></label>
+        <label class="field"><span>Άτομα</span><select id="rp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+      </div>
+      <p class="lbl">Ώρα</p><div class="times" id="times"></div>
+      <p class="lbl">Πού θέλετε να κάτσετε;</p><div class="zones" id="zones"></div>
+      <div class="g2"><label class="field"><span>Ονοματεπώνυμο</span><input id="rn" autocomplete="name"></label><label class="field"><span>Κινητό</span><input id="rm" inputmode="tel" autocomplete="tel"></label></div>
+      <label class="field"><span>Κάτι που πρέπει να ξέρουμε; (γενέθλια, αλλεργίες, καρεκλάκι μωρού)</span><input id="rx"></label>
+      <p class="err" id="re"></p><button class="btn btn-s" style="width:100%" id="rgo" type="button">Επιβεβαίωση κράτησης</button>
+      <p class="small" style="margin-top:12px">Οι διαγραμμένες ώρες είναι ήδη γεμάτες. Για πάνω από 12 άτομα, δείτε «Εκδήλωση».</p>
+    </div>
+    <aside class="side"><img id="sideImg" src="img/04.jpg" alt=""><div class="s" id="sum"></div></aside>
+  </div>
+
+  <div class="res" data-pane="nye" hidden>
+    <div class="panel" style="background:#2a1714;color:#f1e3cf;border-color:#2a1714">
+      <p class="k2" style="color:#d9b47a">New Year's Eve · 31/12</p>
+      <div class="nye" style="margin:0;padding:0;background:none"><ol>
+        <li><div><b>Βελουτέ κολοκύθας με τρούφα</b><span>Ψητή κολοκύθα με μέλι και κανέλα, τραγανό προσούτο, λάδι τρούφας, φρέσκο θυμάρι</span></div></li>
+        <li><div><b>Ανάμεικτη σαλάτα με καπνιστό μαγρέ πάπιας</b><span>Ψητό καμαμπέρ με μέλι, ρόδι, καραμελωμένα καρύδια, αχλάδι, βινεγκρέτ Dijon</span></div></li>
+        <li><div><b>Ριζότο γαρίδας</b><span>Σαφράν Κοζάνης, μπισκ γαρίδας, παρμεζάνα, ξύσμα λάιμ</span></div></li>
+        <li><div><b>Ταρτάρ μοσχαριού</b><span>Cured yolk, αυγοτάραχο, κάπαρη, εσαλότ, λάδι τρούφας, τραγανό ψωμί</span></div></li>
+        <li><div><b>Φιλέτο μόσχου Rossini</b><span>Φουά γκρα, σάλτσα παλαιωμένου κόκκινου κρασιού, πουρές καρότο με τζίντζερ</span></div></li>
+        <li><div><b>Pavlova με λεμόνι & κόκκινα φρούτα</b><span>Τραγανή μαρέγκα, κρέμα λεμονιού με μασκαρπόνε</span></div></li>
+      </ol></div>
+    </div>
+    <aside class="side"><div class="panel" id="nyeForm">
+      <p style="font:300 44px/1 var(--disp)">140 € <span class="small">/ άτομο</span></p>
+      <label class="field" style="margin-top:18px"><span>Άτομα</span><input type="number" id="np" min="1" max="20" value="2"></label>
+      <div class="list" style="margin:8px 0 16px"><div><span>Σύνολο</span><b id="nTot"></b></div><div><span class="ph" data-note="Πολιτική προκαταβολής ενδεικτική">Προκαταβολή 50%</span><b id="nDep"></b></div></div>
+      <label class="field"><span>Ονοματεπώνυμο</span><input id="nn"></label><label class="field"><span>Κινητό</span><input id="nm" inputmode="tel"></label>
+      <p class="err" id="ne"></p><button class="btn btn-s" style="width:100%" id="ngo" type="button">Κλείστε θέσεις</button>
+      <p class="small" style="margin-top:10px">Η προκαταβολή γίνεται με κάρτα ή IRIS και επιστρέφεται για ακύρωση έως 27/12.</p>
+    </div></aside>
+  </div>
+
+  <div class="res" data-pane="events" hidden>
+    <div class="panel" id="evForm">
+      <div class="g2">
+        <label class="field"><span>Τι γιορτάζετε;</span><select id="et"><option>Εταιρικό δείπνο</option><option>Γενέθλια</option><option>Βάπτιση</option><option>Αρραβώνα</option><option>Παρουσίαση / event</option><option>Κάτι άλλο</option></select></label>
+        <label class="field"><span>Περίπου άτομα</span><input type="number" id="ep" min="10" value="30"></label>
+        <label class="field"><span>Ημερομηνία</span><input type="date" id="edate"></label>
+        <label class="field"><span>Μορφή</span><select><option>Καθιστό δείπνο</option><option>Cocktail / όρθιο</option><option>Brunch</option></select></label>
+      </div>
+      <div class="g2"><label class="field"><span>Όνομα / εταιρεία</span><input id="en"></label><label class="field"><span>Τηλέφωνο</span><input id="em" inputmode="tel"></label></div>
+      <label class="field"><span>Λίγα λόγια</span><textarea placeholder="π.χ. θέλουμε DJ μετά τις 23:00"></textarea></label>
+      <p class="err" id="ee"></p><button class="btn btn-s" style="width:100%" id="ego" type="button">Στείλτε αίτημα</button>
+    </div>
+    <aside class="side"><img src="img/07.jpg" alt=""><div class="s"><b>Private & corporate events</b><p class="small" style="margin-top:6px">Μενού για την περίσταση, κράτηση τμήματος ή όλου του χώρου, θέα στη θάλασσα.</p></div></aside>
+  </div>
+</div></main>
+<script src="lz.js"></script>
+</body>
+</html>
