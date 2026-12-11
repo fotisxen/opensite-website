@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Επίπλωση καταλυμάτων στη Νάξο · Μαγγιώρος Έπιπλα</title>
+<meta name="description" content="Ενοικιαζόμενα, βίλες και ξενοδοχεία: φτιάξτε τη λίστα επίπλων για όλα τα δωμάτια και ζητήστε προσφορά. Παράδοση και συναρμολόγηση στη Νάξο και στις Μικρές Κυκλάδες.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14466d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mg.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mg-clean")==="1"||localStorage.getItem("mg-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="katalymata">
+<section class="kth">
+  <div class="t">
+    <p class="ey" style="color:#f6c7a5">Για ενοικιαζόμενα, βίλες & ξενοδοχεία</p>
+    <h1>Επιπλώστε το κατάλυμα <em>πριν τη σεζόν</em></h1>
+    <p>Βάλτε πόσα δωμάτια έχετε και τι είδους. Η λίστα με όσα χρειάζεστε φτιάχνεται μόνη της, από τα κρεβάτια μέχρι τις ξαπλώστρες της πισίνας, και μας τη στέλνετε για προσφορά με ένα κουμπί.</p>
+    <div class="cnt"><div><b id="season">0</b><small>μέρες ως την 1η Μαΐου</small></div><div><b>1</b><small>προμηθευτής για όλα</small></div></div>
+  </div>
+  <img src="img/04.jpg" alt="Η έκθεση επίπλων στη Χώρα Νάξου">
+</section>
+
+<section class="sec"><div class="wrap bld">
+  <div>
+    <div class="step rv"><h3><i>1</i>Τα δωμάτιά σας</h3><div id="rooms"></div></div>
+    <div class="step rv"><h3><i>2</i>Έξω χώροι</h3>
+      <label class="ck" style="margin:0 0 16px"><input type="checkbox" id="ver" checked> <span>Κάθε δωμάτιο έχει βεράντα ή μπαλκόνι</span></label>
+      <p class="lbl" style="margin-top:0">Πισίνα</p><input type="range" id="pool" min="0" max="30" value="0" style="width:100%" aria-label="Ξαπλώστρες"><p style="font-size:14px;color:var(--mute)" id="poolv"></p>
+    </div>
+    <div class="step rv"><h3><i>3</i>Το ύφος που θέλετε</h3><div id="styles"></div></div>
+  </div>
+  <aside class="out2 rv ph" data-note="Οι ποσότητες ανά δωμάτιο είναι ενδεικτικές, τις ορίζετε εσείς">
+    <p class="ey" style="color:#f6c7a5">Η λίστα σας</p>
+    <div id="ksum"></div>
+    <ul id="klist"></ul>
+    <button class="btn btn-c" id="kgo" style="background:var(--terra)">Ζητήστε προσφορά για όλα</button>
+    <p style="font-size:12.5px;color:#b9c7d2;margin-top:10px;text-align:center">Χωρίς δέσμευση. Η λίστα σώζεται και αν κλείσετε τη σελίδα.</p>
+  </aside>
+</div></section>
+
+<section class="sec" style="background:var(--soft2)"><div class="wrap">
+  <div class="sh rv"><div><p class="ey">Γιατί από εμάς</p><h2 class="h2">Είμαστε <em>στο νησί</em></h2></div></div>
+  <div class="why rv">
+    <div><b>Ένα τηλέφωνο για όλα</b><p>Κρεβατοκάμαρες, κουζίνες, μπάνια, βεράντα και πισίνα από τον ίδιο προμηθευτή, με ένα τιμολόγιο.</p></div>
+    <div><b>Το στήνουμε εμείς</b><p>Το συνεργείο μας παραδίδει και συναρμολογεί στο κατάλυμα, σε όλη τη Νάξο και στις Μικρές Κυκλάδες.</p></div>
+    <div><b>Ερχόμαστε για μέτρα</b><p>Στείλτε κάτοψη ή φωτογραφίες, ή κλείστε ραντεβού να έρθουμε να δούμε τον χώρο.</p></div>
+    <div><b>Και μέσα στη σεζόν</b><p>Χάλασε μια ξαπλώστρα τον Αύγουστο; Είμαστε εδώ όλο τον χρόνο, όχι σε μια αποθήκη στην Αθήνα.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><div><p class="ey">Συχνές επιλογές για καταλύματα</p><h2 class="h2">Αντέχουν <em>στη χρήση</em></h2></div><a class="ul" href="shop.html">Όλα τα έπιπλα →</a></div>
+  <div class="pgrid" id="ktGrid"></div>
+</div></section>
+
+<script src="mg.js"></script>
+</body>
+</html>

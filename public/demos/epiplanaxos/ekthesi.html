@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Η έκθεση · Μαγγιώρος Έπιπλα Νάξος</title>
+<meta name="description" content="Επισκεφθείτε την έκθεση επίπλων στη Χώρα Νάξου, οδός Νικ. Ατταλιώτη. Ωράριο, χάρτης, ραντεβού και παράδοση σε όλο το νησί.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14466d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mg.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mg-clean")==="1"||localStorage.getItem("mg-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="ekthesi">
+<section class="ekh">
+  <img src="img/00.jpg" alt="Η πρόσοψη της έκθεσης Μαγγιώρος Έπιπλα">
+  <div class="wrap"><span class="chip" data-open></span><h1>Η έκθεση <em>στη Χώρα</em></h1><p style="max-width:540px;opacity:.9">Ένας μεγάλος χώρος σε ιδιόκτητες εγκαταστάσεις, με έπιπλα για μέσα και για έξω. Ελάτε να καθίσετε στον καναπέ πριν τον αγοράσετε.</p></div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="vis rv">
+    <div class="t">
+      <p class="ey">Πού θα μας βρείτε</p>
+      <h2 class="h2" style="font-size:clamp(30px,3.2vw,44px)">Νικ. Ατταλιώτη, <em>Χώρα Νάξου</em></h2>
+      <div class="howto"><div><b>Ορόσημο</b><p>Στο στενό απέναντι από το βενζινάδικο Revoil.</p></div><div><b>Δίπλα</b><p>Κοντά στην Τράπεζα Πειραιώς.</p></div></div>
+      <p class="lbl" style="margin-top:26px">Ωράριο</p>
+      <table class="hrs" id="hrs"></table>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-c" href="tel:2285022652">22850 22652</a><a class="btn btn-o" href="mailto:sales@epiplanaxos.gr">sales@epiplanaxos.gr</a></div>
+    </div>
+    <iframe title="Χάρτης" loading="lazy" src="https://maps.google.com/maps?q=%CE%9C%CE%B1%CE%B3%CE%B3%CE%B9%CF%8E%CF%81%CE%BF%CF%82%20%CE%88%CF%80%CE%B9%CF%80%CE%BB%CE%B1%20%CE%9D%CE%AC%CE%BE%CE%BF%CF%82&z=15&output=embed"></iframe>
+  </div>
+</div></section>
+
+<section class="sec" id="rantevou" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap rz">
+  <div class="rv">
+    <p class="ey">Ραντεβού στην έκθεση</p>
+    <h2 class="h2">Σας περιμένουμε, <em>με τον καφέ έτοιμο</em></h2>
+    <p class="lead" style="margin-top:14px">Αν έρχεστε για κάτι συγκεκριμένο, για ολόκληρο σπίτι ή για κατάλυμα, κλείστε ώρα. Θα έχουμε ετοιμάσει δείγματα υφασμάτων και χρωμάτων, και κάποιος θα είναι μόνο για εσάς.</p>
+    <ul class="ticks"><li>Φέρτε φωτογραφίες ή διαστάσεις του χώρου</li><li>Βλέπετε χρώματα και υφάσματα από κοντά</li><li>Φεύγετε με γραπτή προσφορά</li></ul>
+  </div>
+  <div class="rbox rv" id="rbox">
+    <p class="lbl" style="margin-top:0">Ημέρα</p><div id="rdays"></div>
+    <p class="lbl">Ώρα</p><div id="rslots"></div>
+    <label class="field"><span>Όνομα</span><input id="rn" autocomplete="name"></label>
+    <label class="field"><span>Κινητό</span><input id="rp" inputmode="tel" autocomplete="tel"></label>
+    <label class="field"><span>Τι σας ενδιαφέρει;</span><select><option>Σαλόνι</option><option>Κρεβατοκάμαρα</option><option>Παιδικό δωμάτιο</option><option>Βεράντα & κήπος</option><option>Ολόκληρο σπίτι</option><option>Κατάλυμα ή ξενοδοχείο</option></select></label>
+    <p class="err" id="rerr"></p><button class="btn btn-c" style="width:100%" id="rgo">Κλείστε το ραντεβού</button>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><div><p class="ey">Μια βόλτα μέσα</p><h2 class="h2">Η έκθεση <em>σε φωτογραφίες</em></h2></div></div>
+  <div class="gal2 rv"><img class="zoom" src="img/04.jpg" alt="" loading="lazy"><img class="zoom" src="img/06.jpg" alt="" loading="lazy"><img class="zoom" src="img/09.jpg" alt="" loading="lazy"><img class="zoom" src="img/02.jpg" alt="" loading="lazy"><img class="zoom" src="img/07.jpg" alt="" loading="lazy"><img class="zoom" src="img/05.jpg" alt="" loading="lazy"><img class="zoom" src="img/03.jpg" alt="" loading="lazy"><img class="zoom" src="img/01.jpg" alt="" loading="lazy"><img class="zoom" src="img/08.jpg" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="sec zn"><div class="wrap">
+  <div class="rv">
+    <p class="ey">Παράδοση & συναρμολόγηση</p>
+    <h2 class="h2">Μένετε <em>πιο μακριά;</em></h2>
+    <p class="lead" style="margin-top:14px">Το φέρνουμε εμείς σε όλο το νησί, και με το πλοίο στις Μικρές Κυκλάδες.</p>
+  </div>
+  <div class="zbox rv ph" data-note="Ζώνες, χρεώσεις και χρόνοι είναι ενδεικτικοί, τους ορίζετε εσείς" id="zones"><label class="lbl" for="zsel" style="display:block;margin-top:0">Η περιοχή σας</label><select id="zsel"></select><div id="zres"></div></div>
+</div></section>
+
+<script src="mg.js"></script>
+</body>
+</html>

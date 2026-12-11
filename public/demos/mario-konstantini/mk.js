@@ -127,25 +127,26 @@ function hsh(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math
 const out = (p,s) => p.sz!=="One" && hsh(p.id+s)<.15;
 const heart = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const priceOf = p => (CFG.priceFor ? CFG.priceFor(p) : p.p);
+const pfmt = p => (CFG.pfmt ? CFG.pfmt(p) : eur(priceOf(p)));
 function header(){
   const cur=(location.pathname.split("/").pop()||"demo.html")+location.search;
   document.body.insertAdjacentHTML("afterbegin",`<div class="ann">${CFG.ann}</div>
   <header class="hdr"><div class="wrap"><nav class="nav">${CFG.nav.map(([u,t])=>`<a href="${u}" class="${cur===u?"on":""}">${t}</a>`).join("")}</nav><button class="burger" id="burger" aria-label="Μενού">☰</button>
   <a class="logo" href="demo.html">${CFG.logo}</a>
   <div class="icons">${CFG.iconsPre||""}<a href="shop.html" aria-label="Αναζήτηση"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a><button id="wlBtn" aria-label="Αγαπημένα">${heart}</button><button id="cartBtn" aria-label="Καλάθι"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button></div></div></header>
-  <div class="mmenu" id="mmenu"><button class="x" id="mx" aria-label="Κλείσιμο">×</button><div class="wrap">${CFG.nav.map(([u,t])=>`<a class="l" href="${u}">${t}</a>`).join("")}<a class="l" href="admin.html">Διαχείριση (demo)</a></div></div>`);
+  <div class="mmenu" id="mmenu"><button class="x" id="mx" aria-label="Κλείσιμο">×</button><div class="wrap">${CFG.nav.map(([u,t])=>`<a class="l" href="${u}">${t}</a>`).join("")}${CFG.admin?`<a class="l" href="admin.html">Διαχείριση (demo)</a>`:""}</div></div>`);
   badges();
 }
 function footer(){
   document.body.insertAdjacentHTML("beforeend",`<footer class="foot"><div class="wrap"><div class="g"><div><a class="logo" href="demo.html">${CFG.logo}</a><p class="q">${CFG.tag}</p></div>
   <div><h4>Κατάστημα</h4><p>${CFG.addr}</p>${CFG.phones.map(t=>`<a href="tel:${t.replace(/\s/g,"")}">${t}</a>`).join("")}</div>
-  <div><h4>Αγορές</h4>${CFG.nav.map(([u,t])=>`<a href="${u}">${t}</a>`).join("")}<a href="admin.html">Διαχείριση</a></div>
+  <div><h4>Αγορές</h4>${CFG.nav.map(([u,t])=>`<a href="${u}">${t}</a>`).join("")}${CFG.admin?`<a href="admin.html">Διαχείριση</a>`:""}</div>
   <div><h4>Βοήθεια</h4><a href="track.html">Πού είναι η παραγγελία μου;</a><a href="#">Αποστολές & επιστροφές</a>${CFG.social.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div></div>
   <div class="bt"><span>© ${new Date().getFullYear()} ${CFG.name}</span><span>Demo από την OpenSite · opensite.gr</span></div></div></footer>
   <div class="mbar"><a href="tel:${CFG.phones[0].replace(/\s/g,"")}">Κλήση</a><a class="c" href="shop.html">${CFG.mbar||"Αγορές"}</a></div>`);
 }
 function badges(){ const c=store.get("cart",[]).reduce((s,i)=>s+i.q,0), w=store.get("wl",[]).length; [["#cartBtn",c],["#wlBtn",w]].forEach(([s,n])=>{ const b=$(s); if(!b) return; b.querySelector("b")?.remove(); if(n) b.insertAdjacentHTML("beforeend",`<b>${n}</b>`); }); }
-function card(p){ const wl=store.get("wl",[]).includes(p.id); return `<article class="pc rv"><div class="imw"><a class="im" href="product.html?id=${p.id}"><img class="a" src="${img(p.im[0])}" alt="${p.n}" loading="lazy" style="object-position:${p.pos||"center"}">${p.im[1]?`<img class="b" src="${img(p.im[1])}" alt="" loading="lazy">`:""}</a>${p.tg?`<span class="tg ${p.old?"c":""}">${p.tg}</span>`:""}<button class="wl ${wl?"on":""}" data-wl="${p.id}" aria-label="Αγαπημένα">${heart}</button>${p.sz!=="One"?`<div class="qa"><span>${CFG.qaLabel||"Γρήγορη προσθήκη"}</span>${p.sz.split(" ").map(s=>`<button data-qa="${p.id}|${s}" ${out(p,s)?"disabled":""}>${s}</button>`).join("")}</div>`:""}</div><span class="ds">${p.ds}</span><h3><a href="product.html?id=${p.id}">${p.n}</a></h3><span class="pr">${eur(priceOf(p))}${p.old?`<s>${eur(p.old)}</s>`:""}</span>${p.note?`<span class="pn">${p.note}</span>`:""}</article>`; }
+function card(p){ const wl=store.get("wl",[]).includes(p.id); return `<article class="pc rv"><div class="imw"><a class="im" href="product.html?id=${p.id}"><img class="a" src="${img(p.im[0])}" alt="${p.n}" loading="lazy" style="object-position:${p.pos||"center"}">${p.im[1]?`<img class="b" src="${img(p.im[1])}" alt="" loading="lazy">`:""}</a>${p.tg?`<span class="tg ${p.old?"c":""}">${p.tg}</span>`:""}<button class="wl ${wl?"on":""}" data-wl="${p.id}" aria-label="Αγαπημένα">${heart}</button>${p.sz!=="One"?`<div class="qa"><span>${CFG.qaLabel||"Γρήγορη προσθήκη"}</span>${p.sz.split(" ").map(s=>`<button data-qa="${p.id}|${s}" ${out(p,s)?"disabled":""}>${s}</button>`).join("")}</div>`:""}</div><span class="ds">${p.ds}</span><h3><a href="product.html?id=${p.id}">${p.n}</a></h3><span class="pr">${pfmt(p)}${p.old?`<s>${eur(p.old)}</s>`:""}</span>${p.note?`<span class="pn">${p.note}</span>`:""}</article>`; }
 function bindCards(root=document){
   $$("[data-wl]",root).forEach(b=>b.onclick=e=>{ e.preventDefault(); let w=store.get("wl",[]); const id=b.dataset.wl; w=w.includes(id)?w.filter(x=>x!==id):[...w,id]; store.set("wl",w); b.classList.toggle("on"); badges(); toast(w.includes(id)?"Στα αγαπημένα σου":"Αφαιρέθηκε"); });
   $$("[data-qa]",root).forEach(b=>b.onclick=()=>{ const [id,s]=b.dataset.qa.split("|"); add(id,s); });
@@ -193,7 +194,7 @@ function pay(){
      $("#drBody").innerHTML=`<div style="text-align:center;padding:24px 0"><p class="ey">Ευχαριστούμε${CK.name?", "+CK.name.split(" ")[0]:""}</p><h3 class="dh">Η παραγγελία σου <em>πέρασε</em></h3><p style="opacity:.75">Κωδικός <b>${code}</b>. ${CK.ship==="store"?"Θα σου στείλουμε μήνυμα μόλις είναι έτοιμη.":"Θα λάβεις SMS με το tracking του courier."}</p><a class="btn" style="margin-top:22px" href="track.html?c=${code}">Παρακολούθηση παραγγελίας</a></div>`; };
   }; r();
 }
-function wishlist(){ const w=store.get("wl",[]).map(byId).filter(Boolean); openDr("Αγαπημένα",w.length?w.map(p=>`<div class="ci"><img src="${img(p.im[0])}" alt=""><div><h5>${p.n}</h5><small>${eur(priceOf(p))}</small><a class="ul" style="font-size:13px" href="product.html?id=${p.id}">Δες το</a></div></div>`).join(""):`<p style="opacity:.7">Πάτα την καρδιά σε ό,τι σου αρέσει και θα το βρίσκεις εδώ.</p>`); }
+function wishlist(){ const w=store.get("wl",[]).map(byId).filter(Boolean); openDr("Αγαπημένα",w.length?w.map(p=>`<div class="ci"><img src="${img(p.im[0])}" alt=""><div><h5>${p.n}</h5><small>${pfmt(p)}</small><a class="ul" style="font-size:13px" href="product.html?id=${p.id}">Δες το</a></div></div>`).join(""):`<p style="opacity:.7">Πάτα την καρδιά σε ό,τι σου αρέσει και θα το βρίσκεις εδώ.</p>`); }
 function shop(){
   const q=new URLSearchParams(location.search); let F={c:q.get("c")||"all", ds:[], sz:null, max:CFG.maxPrice, sort:"new"};
   $("#cats").innerHTML=Object.entries(CFG.cats).map(([k,v])=>`<button data-c="${k}" class="${F.c===k?"on":""}">${v}</button>`).join("");
@@ -217,7 +218,7 @@ function product(){
   const ims=[...p.im, ...(CFG.extraImgs?CFG.extraImgs(p):[])].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
   $("#gal").innerHTML=ims.map(n=>`<img class="zoom" src="${img(n)}" alt="${p.n}">`).join("");
   $("#crumb").innerHTML=`<a href="demo.html">Αρχική</a> / <a href="shop.html?c=${p.c}">${CFG.cats[p.c]||"Προϊόντα"}</a> / ${p.n}`;
-  $("#ds").textContent=p.ds; $("#nm").textContent=p.n; $("#pr").innerHTML=eur(priceOf(p))+(p.old?` <s>${eur(p.old)}</s>`:"");
+  $("#ds").textContent=p.ds; $("#nm").textContent=p.n; $("#pr").innerHTML=pfmt(p)+(p.old?` <s>${eur(p.old)}</s>`:"");
   $("#desc").innerHTML=p.d||CFG.defDesc;
   const one=p.sz==="One";
   $("#szbox").hidden=one;

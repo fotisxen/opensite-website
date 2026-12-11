@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Έπιπλα · Μαγγιώρος Έπιπλα Νάξος</title>
+<meta name="description" content="Καναπέδες, καρέκλες, παιδικές κουκέτες, έπιπλα βεράντας και πισίνας, διακόσμηση. Δείτε τα online και ζητήστε τιμή, ή περάστε από την έκθεση στη Χώρα Νάξου.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14466d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mg.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mg-clean")==="1"||localStorage.getItem("mg-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<section class="phd"><div class="wrap"><p class="crumbs"><a href="demo.html">Αρχική</a> / Έπιπλα</p><h1>Τα έπιπλα <em>της έκθεσης</em></h1></div></section>
+<main class="wrap shopw">
+  <aside class="filt" id="filt">
+    <button class="btn btn-s ftoggle" id="fclose" style="position:absolute;right:20px;top:18px">Εφαρμογή</button>
+    <div><h4>Τιμή</h4><input type="range" id="fmax" min="20" max="1200" value="1200" aria-label="Μέγιστη τιμή"><p style="font-size:13px;color:var(--mute)" id="fmaxv"></p></div>
+    <div style="background:var(--soft2);padding:18px;font-size:13.5px"><b style="font:500 19px var(--serif)">Δεν βλέπετε την τιμή;</b><p style="color:var(--mute);margin-top:6px">Για πολλά έπιπλα η τιμή αλλάζει ανάλογα με χρώμα και διάσταση. Πατήστε «Ζητήστε τιμή» και σας απαντάμε την ίδια μέρα.</p></div>
+    <div style="border:1px solid var(--line2);padding:18px;font-size:13.5px"><b style="font:500 19px var(--serif)">Έχετε κατάλυμα;</b><p style="color:var(--mute);margin:6px 0 10px">Φτιάξτε τη λίστα για όλα τα δωμάτια σε ένα λεπτό.</p><a class="ul" href="katalymata.html">Για καταλύματα →</a></div>
+  </aside>
+  <div>
+    <div class="tbar"><div class="cats" id="cats"></div><div style="display:flex;gap:14px;align-items:center"><button class="btn btn-s btn-o ftoggle" id="fopen">Φίλτρα</button><span id="cnt" style="font-size:13px;color:var(--mute)"></span><select id="sort" aria-label="Ταξινόμηση"><option value="new">Προτεινόμενα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select></div></div>
+    <div class="pgrid" id="pgrid" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+</main>
+
+<script src="mg.js"></script>
+</body>
+</html>
