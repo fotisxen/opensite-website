@@ -10,6 +10,9 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "mario-konstantini", name: "Mario Konstantini Boutique", kind: "Boutique eshop 5 σελίδων · «Βρες τι σου κάνει» με μεζούρα σε εκατοστά (one size έως 150), παλτό σε 4 χρώματα, live με κράτηση μέσω κωδικού & ψηφοφορία ώρας, παρακολούθηση δέματος (Αριστοτέλους)", created: "2026-12-11", instagram: "https://www.instagram.com/mario_konstantini/" },
+  { slug: "vasix", name: "Vasi.X by Bampolina", kind: "Παιδικά ρούχα 1–14 · e-shop 5 σελίδων με νούμερο από ηλικία/ύψος, διακόπτης λιανική/χονδρική, τιμοκατάλογος χονδρικής σε σειρές μεγεθών με έκπτωση όγκου, tracking (Ολύμπου 34)", created: "2026-12-11", instagram: "https://www.facebook.com/VSXcollection" },
+  { slug: "metallon", name: "ΜΕΤΑΛΛΟΝ Καλαμαριά", kind: "Δώρα & μεταλλικές κατασκευές · 5 σελίδες: χριστουγεννιάτικα με δώρο βραχιολάκι, σημαίες με αντίστροφη μέτρηση εθνικής γιορτής, configurator ντουλάπας μπαλκονιού με live σχέδιο & τιμή, tracking (Αργυρουπόλεως 28)", created: "2026-12-11", instagram: "https://www.facebook.com/p/Metallon-Deco-100057509466600/" },
   { slug: "crux", name: "CRUX Climbing Gym", kind: "Climbing gym 6 σελίδων · κράτηση με υπεύθυνη δήλωση, μπλοκ & logbook, ακαδημία, shop", created: "2026-12-11", instagram: "https://www.instagram.com/crux_thessaloniki/" },
   { slug: "flou", name: "FLOU Athens", kind: "Boutique eshop 4 σελίδων · Έλληνες σχεδιαστές, κράτηση για δοκιμή στο κατάστημα, checkout", created: "2026-12-11", instagram: "https://www.instagram.com/flouathens.fashionstore/" },
   { slug: "westpadel", name: "West Padel Club SKG", kind: "Padel club 6 σελίδων · online κράτηση γηπέδου με live διαθεσιμότητα (indoor/outdoor, πληρωμή ανά παίκτη), «Βρες παίκτες» με τεστ επιπέδου, ακαδημία, τουρνουά, δωροκάρτες, πίνακας πληρότητας (Εύοσμος)", created: "2026-12-11", instagram: "https://www.instagram.com/westpadelclub.skg/" },

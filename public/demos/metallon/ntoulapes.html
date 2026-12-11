@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μεταλλική ντουλάπα στα μέτρα σου · ΜΕΤΑΛΛΟΝ</title>
+<meta name="description" content="Σχεδίασε ντουλάπα μπαλκονιού, κάλυμμα λέβητα ή συρταριέρα στα εκατοστά σου, δες πώς θα είναι και πάρε ενδεικτική τιμή.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4a46">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mt.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mt-clean")==="1"||localStorage.getItem("mt-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="ntoulapes">
+<section class="phd"><div class="wrap"><p class="crumbs"><a href="demo.html">Αρχική</a> / Μεταλλικές ντουλάπες</p><h1>Στα εκατοστά <em>του χώρου σου</em></h1><p class="lead" style="margin-top:12px">Σχεδίασέ τη εδώ και δες αμέσως πώς θα είναι. Εμείς την κατασκευάζουμε, τη βάφουμε ηλεκτροστατικά και την τοποθετούμε.</p></div></section>
+<main class="wrap cfg">
+  <div class="stage2"><div id="svg" style="width:100%"></div><p class="note2">Η εικόνα αλλάζει με κάθε επιλογή σου · αναλογίες σε κλίμακα</p></div>
+  <div>
+    <div class="opt" style="border-top:0;padding-top:0"><h4>Τι χρειάζεσαι</h4><div class="types" id="types"></div></div>
+    <div class="opt"><h4>Πλάτος <b id="vw"></b></h4><input type="range" id="rw" aria-label="Πλάτος"></div>
+    <div class="opt"><h4>Ύψος <b id="vh"></b></h4><input type="range" id="rh" aria-label="Ύψος"></div>
+    <div class="opt"><h4>Βάθος <b id="vd"></b></h4><input type="range" id="rd" aria-label="Βάθος"></div>
+    <div class="opt"><h4><span id="shLbl">Ράφια</span> <b id="vs"></b></h4><input type="range" id="rs" min="2" max="6" value="3" aria-label="Ράφια ή συρτάρια"><span id="shRow"></span></div>
+    <div class="opt"><h4>Χρώμα <b id="vc"></b></h4><div class="cols" id="cols"></div></div>
+    <div class="opt"><h4>Επιπλέον</h4><div class="tog"><label><input type="checkbox" id="olock" checked> Κλειδαριά</label><label><input type="checkbox" id="ovent" checked> Γρίλιες αερισμού</label><label><input type="checkbox" id="olegs"> Ποδαράκια</label></div></div>
+    <div class="qbox"><div><small>Ενδεικτική τιμή με τοποθέτηση</small><b id="price" class="ph" data-note="Τύπος τιμολόγησης: από εσάς"></b></div><button class="btn btn-c" id="qgo">Ζήτα ακριβή προσφορά</button></div>
+  </div>
+</main>
+
+<script src="mt.js"></script>
+</body>
+</html>

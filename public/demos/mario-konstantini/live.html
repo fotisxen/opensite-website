@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live · Mario Konstantini Boutique</title>
+<meta name="description" content="Πότε είναι το επόμενο live, ψήφισε την ώρα που σε βολεύει και κράτησε με τον κωδικό ό,τι σου άρεσε.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171214">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mk.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mk-clean")==="1"||localStorage.getItem("mk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="live">
+<section class="lhero"><div class="wrap g">
+  <div>
+    <p class="livebar"><span class="dot"></span> Επόμενο live</p>
+    <h1 style="margin-top:16px">Σας πεθύμησα!<br><i>Τα λέμε στο live.</i></h1>
+    <p class="lead" id="ldate"></p>
+    <div class="cd" id="cd"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-c" id="remind">Βάλ' το στο ημερολόγιο</button><a class="btn btn-o" style="color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)" href="https://www.instagram.com/mario_konstantini/" target="_blank" rel="noopener">Ακολούθησε στο Instagram</a></div>
+  </div>
+  <div class="phone"><img src="img/14.jpg" alt="Live από το κατάστημα"><span class="lvtag">LIVE</span><div class="ov"><span class="cm"><b>eleni_k</b> ❤️❤️❤️</span><span class="cm"><b>maria.p</b> Τιμή παρακαλώ;</span><span class="cm" style="background:var(--acc)"><b>Κωδικός #14</b> · κολιέ 18 €</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><p class="ey">Πείτε μου τι ώρα σας βολεύει</p><h2 class="h2">Ψήφισε την ώρα <em>του live</em></h2></div></div>
+  <div class="vote" id="vote"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap codeb rv">
+  <div>
+    <p class="ey">Το είδες στο live;</p>
+    <h2 class="h2" style="font-size:clamp(32px,3.4vw,48px)">Κράτησέ το <em>με τον κωδικό</em></h2>
+    <p class="lead" style="margin-top:10px">Αντί για «τιμή παρακαλώ» στα σχόλια: γράψε εδώ τον αριθμό που λέμε στο live και το κομμάτι κρατιέται για σένα 24 ώρες.</p>
+    <p style="font-size:12.5px;color:var(--mute);margin-top:14px" id="codeList"></p>
+  </div>
+  <div>
+    <div class="row"><input id="code" inputmode="numeric" placeholder="#" aria-label="Κωδικός από το live"><button class="btn btn-c" id="cgo">Κράτηση</button></div>
+    <p class="err" id="cerr" style="margin-top:8px"></p>
+    <div id="myres"></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2 class="h2" style="font-size:clamp(30px,3.4vw,46px)">Πώς δουλεύουν <em>οι κρατήσεις</em></h2></div>
+  <div class="rules">
+    <div><b style="font:400 22px var(--serif)">Κρατάς με έναν αριθμό</b><p>Ο κωδικός φαίνεται στην οθόνη την ώρα που δείχνουμε το κομμάτι. Δεν χρειάζεται να στείλεις μήνυμα.</p></div>
+    <div><b style="font:400 22px var(--serif)">Έχεις 24 ώρες</b><p>Ολοκληρώνεις την αγορά με κάρτα ή αντικαταβολή. Μετά το κομμάτι περνάει στην επόμενη που περιμένει.</p></div>
+    <div><b style="font:400 22px var(--serif)">Κράτηση = δέσμευση</b><p>Αν κρατήσεις κάτι, σε παρακαλούμε μην το ακυρώσεις. Κάποια άλλη μπορεί να το περίμενε.</p></div>
+  </div>
+</div></section>
+
+<script src="mk.js"></script>
+</body>
+</html>

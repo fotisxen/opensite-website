@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Παιδικά ρούχα · Vasi.X by Bampolina</title>
+<meta name="description" content="Όλα τα παιδικά ρούχα ανά ηλικία, κατηγορία και τιμή. Φορέματα, φόρμες, σετ και ρούχα για βάπτιση.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e0456e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vx.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("vx-clean")==="1"||localStorage.getItem("vx-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<section class="phd"><div class="wrap"><p class="crumbs"><a href="demo.html">Αρχική</a> / Κατάστημα</p><h1>Όλα <em>τα ρούχα</em></h1></div></section>
+<main class="wrap shopw">
+  <aside class="filt" id="filt">
+    <button class="btn btn-s ftoggle" id="fclose" style="position:absolute;right:20px;top:18px">Εφαρμογή</button>
+    <div><h4>Ηλικία (ετών)</h4><div class="sz" id="fsz"></div></div>
+    <div><h4>Τιμή</h4><input type="range" id="fmax" min="10" max="70" value="70" aria-label="Μέγιστη τιμή"><p style="font-size:13px;color:var(--mute)" id="fmaxv"></p></div>
+    <div class="stitch" style="padding:16px;font-size:13.5px"><b style="font:700 16px var(--serif)">Δεν ξέρεις το νούμερο;</b><p style="color:var(--mute);margin-top:6px">Πες μας το ύψος του παιδιού σε κάθε ρούχο και σου προτείνουμε νούμερο.</p></div>
+  </aside>
+  <div>
+    <div class="tbar"><div class="cats" id="cats"></div><div style="display:flex;gap:14px;align-items:center"><button class="btn btn-s btn-o ftoggle" id="fopen">Φίλτρα</button><span id="cnt" style="font-size:13px;color:var(--mute)"></span><select id="sort" aria-label="Ταξινόμηση"><option value="new">Νεότερα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select></div></div>
+    <div class="pgrid ph" data-note="Τιμές ενδεικτικές για το demo" id="pgrid" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+</main>
+
+<script src="vx.js"></script>
+</body>
+</html>

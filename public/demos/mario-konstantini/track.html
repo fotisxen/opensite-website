@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Η παραγγελία μου · Mario Konstantini Boutique</title>
+<meta name="description" content="Δες σε ποιο σημείο βρίσκεται η παραγγελία σου, με τον κωδικό από το SMS ή το email.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171214">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mk.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("mk-clean")==="1"||localStorage.getItem("mk-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="track">
+<section class="phd"><div class="wrap"><p class="crumbs"><a href="demo.html">Αρχική</a> / Η παραγγελία μου</p><h1>Πού είναι <em>το δέμα μου;</em></h1></div></section>
+<main class="wrap trk">
+  <p class="lead">Γράψε τον κωδικό της παραγγελίας σου. Θα δεις κάθε βήμα, από τη συσκευασία μέχρι την πόρτα σου.</p>
+  <div class="row"><input id="tc" placeholder="π.χ. MK-48213" aria-label="Κωδικός παραγγελίας"><button class="btn btn-c" id="tgo">Αναζήτηση</button></div>
+  <p class="err" id="terr"></p>
+  <div id="tres"></div>
+  <p class="ph" data-note="Σύνδεση με το σύστημα του courier σας (ACS, ΕΛΤΑ, Geniki κ.ά.)" style="margin-top:30px;font-size:13.5px;color:var(--mute)">Τα στοιχεία έρχονται αυτόματα από την εταιρεία courier.</p>
+</main>
+
+<script src="mk.js"></script>
+</body>
+</html>
