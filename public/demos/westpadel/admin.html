@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · West Padel Club SKG</title>
+<meta name="description" content="Πίνακας διαχείρισης club.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1530">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;0,800;1,800&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wp.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("wp-clean")==="1"||localStorage.getItem("wp-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="admin">
+<main><section class="sec" style="padding-top:40px"><div class="wrap">
+  <div class="sh" style="margin-bottom:24px"><div><p class="ey">Διαχείριση club</p><h1 class="h2">Η εβδομάδα <i>με μια ματιά</i></h1></div><p class="lead ph" data-note="Νούμερα παράδειγμα. Οι κρατήσεις που κάνετε στο demo εμφανίζονται εδώ">Ό,τι κλείνεις στο demo εμφανίζεται εδώ αμέσως.</p></div>
+  <div class="kpis">
+    <div class="kpi"><span>Κρατήσεις εβδομάδας</span><b id="k1"></b><small>+18% από την προηγούμενη</small></div>
+    <div class="kpi"><span>Πληρότητα σήμερα</span><b id="k2"></b><small>τα κενά πρωινά γεμίζουν με πακέτα</small></div>
+    <div class="kpi"><span>Τζίρος μήνα</span><b id="k3"></b><small>γήπεδα + μαθήματα + events</small></div>
+    <div class="kpi"><span>Ακυρώσεις τελευταίας στιγμής</span><b id="k4"></b><small>από 11 πριν τις online πληρωμές</small></div>
+  </div>
+  <div class="adm">
+    <div class="card"><h3>Πληρότητα ανά ώρα</h3><div class="heat" id="heat"></div><p class="small" style="margin-top:12px">Τα πρωινά των καθημερινών μένουν άδεια: εκεί πάνε τα πακέτα και η ακαδημία.</p></div>
+    <div class="card"><h3>Από πού κλείνουν</h3><div id="src"></div><p class="small" style="margin-top:8px">Κάθε online κράτηση είναι ένα τηλεφώνημα λιγότερο.</p></div>
+    <div class="card"><h3>Σήμερα</h3><table class="tbl" id="today"></table></div>
+    <div class="card"><h3>Κρατήσεις ανά ημέρα</h3><div class="bars2" id="bars"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Τελευταίες εγγραφές</h3><table class="tbl"><tr><th>Όνομα</th><th>Τι</th><th>Κατάσταση</th></tr><tbody id="act"></tbody></table></div>
+  </div>
+</div></section></main>
+<script src="wp.js"></script>
+</body>
+</html>
