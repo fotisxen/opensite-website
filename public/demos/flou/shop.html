@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Συλλογή · FLOU Athens eshop</title>
+<meta name="description" content="Ρούχα, σετ, κοσμήματα και αξεσουάρ από Έλληνες σχεδιαστές. Φίλτρα ανά μέγεθος και σχεδιαστή, αποστολή σε 1–2 μέρες ή δοκιμή στο κατάστημα.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fl.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("fl-clean")==="1"||localStorage.getItem("fl-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<section class="phd"><div class="wrap"><p class="crumbs"><a href="demo.html">Αρχική</a> / Συλλογή</p><h1>Η <em>συλλογή</em></h1></div></section>
+<main class="wrap shopw">
+  <aside class="filt" id="filt">
+    <button class="btn btn-s ftoggle" id="fclose" style="position:absolute;right:20px;top:18px">Εφαρμογή</button>
+    <div><h4>Σχεδιαστής</h4><div id="fds"></div></div>
+    <div><h4>Μέγεθος</h4><div class="sz" id="fsz"><button>S</button><button>M</button><button>L</button><button>XL</button></div></div>
+    <div><h4>Τιμή</h4><input type="range" id="fmax" min="30" max="200" value="200" aria-label="Μέγιστη τιμή"><p style="font-size:13px;color:var(--mute)" id="fmaxv">έως 200 €</p></div>
+    <div style="background:var(--blush2);padding:16px;font-size:13.5px"><b style="font:400 18px var(--serif)">Δεν είσαι σίγουρη για το μέγεθος;</b><p style="color:var(--mute);margin-top:6px">Κράτησέ το στο κατάστημα και δοκίμασέ το πριν το πάρεις.</p></div>
+  </aside>
+  <div>
+    <div class="tbar"><div class="cats" id="cats"></div><div style="display:flex;gap:14px;align-items:center"><button class="btn btn-s btn-o ftoggle" id="fopen">Φίλτρα</button><span id="cnt" style="font-size:13px;color:var(--mute)"></span><select id="sort" aria-label="Ταξινόμηση"><option value="new">Νεότερα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select></div></div>
+    <div class="pgrid" id="pgrid" style="grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+</main>
+
+<script src="fl.js"></script>
+</body>
+</html>

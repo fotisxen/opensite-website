@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · FLOU Athens (demo)</title>
+<meta name="description" content="Πίνακας διαχείρισης eshop FLOU Athens.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fl.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("fl-clean")==="1"||localStorage.getItem("fl-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="admin">
+<section class="adm"><div class="wrap">
+  <div style="margin-bottom:24px"><p class="ey">Πίνακας διαχείρισης · demo</p><h1 class="h2">Η εβδομάδα στο <em>FLOU</em></h1><p style="color:var(--mute);font-size:14px;margin-top:8px">Ό,τι αγοράσεις ή κρατήσεις στο demo εμφανίζεται εδώ.</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="agrid">
+    <div class="card"><h3>Πωλήσεις ανά μέρα <small>eshop + κατάστημα</small></h3><div class="chart" id="chart"></div><div class="lgd"><span><i style="background:var(--coral)"></i>eshop</span><span><i style="background:var(--blush)"></i>κατάστημα</span></div></div>
+    <div class="card"><h3>Κρατήσεις για δοκιμή <small>48 ώρες</small></h3><ul class="lows" id="res"></ul></div>
+    <div class="card"><h3>Τελευταίες παραγγελίες</h3><table class="tbl"><thead><tr><th>Κωδικός</th><th>Πελάτισσα</th><th>Τεμ.</th><th>Σύνολο</th><th>Κατάσταση</th></tr></thead><tbody id="tord"></tbody></table></div>
+    <div class="card"><h3>Χαμηλό απόθεμα <small>αυτόματη ειδοποίηση</small></h3><ul class="lows" id="lows"></ul></div>
+  </div>
+</div></section>
+
+<script src="fl.js"></script>
+</body>
+</html>

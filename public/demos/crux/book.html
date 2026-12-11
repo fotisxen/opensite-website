@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κράτηση · CRUX Climbing Gym Θεσσαλονίκη</title>
+<meta name="description" content="Κλείσε είσοδο, πρώτο μάθημα ή Open Rope online. Δες πόσος κόσμος θα έχει, διάλεξε νούμερο παπουτσιού και υπέγραψε την υπεύθυνη δήλωση από το κινητό.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cx.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("cx-clean")==="1"||localStorage.getItem("cx-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="book">
+<section class="phd"><div class="wrap"><p class="ey">Κράτηση</p><h1>Κλείσε <em>τοίχο</em></h1><p class="lead">Βλέπεις πόσος κόσμος θα έχει, διαλέγεις νούμερο παπουτσιού και υπογράφεις την υπεύθυνη δήλωση από το κινητό. Στη ρεσεψιόν δείχνεις μόνο ένα QR.</p></div></section>
+<main class="wrap bk">
+  <div id="bkMain">
+    <h2 class="stepT"><i>1</i>Τι θα κάνεις</h2>
+    <div class="exps" id="exps"></div>
+    <h2 class="stepT"><i>2</i>Πότε</h2>
+    <div class="days" id="days"></div>
+    <p class="mono" style="color:var(--mute);margin:16px 0 10px;font-size:11px">Η μπάρα δείχνει πόσο γεμάτο είναι συνήθως · πράσινο = ήσυχα</p>
+    <div class="slots" id="slots"></div>
+    <h2 class="stepT"><i>3</i>Ποιοι έρχονται</h2>
+    <div class="party" id="party"></div>
+    <h2 class="stepT"><i>4</i>Υπεύθυνη δήλωση</h2>
+    <div class="waiver" id="waiver">
+      <div class="txt ph" data-note="Το κείμενο της δήλωσης: το δικό σας, από τον νομικό σας"><b>Δήλωση συμμετοχής σε αναρρίχηση</b><br>Δηλώνω ότι γνωρίζω πως η αναρρίχηση και το bouldering ενέχουν κίνδυνο τραυματισμού. Θα ακολουθώ τις οδηγίες του προσωπικού και τους κανόνες ασφαλείας του χώρου: δεν στέκομαι κάτω από άλλον αναρριχητή, πέφτω ελεγχόμενα στα στρώματα και δεν χρησιμοποιώ σχοινί χωρίς έλεγχο από εκπαιδευτή. Δηλώνω ότι η κατάσταση της υγείας μου επιτρέπει τη συμμετοχή και ότι θα ενημερώσω το προσωπικό για οποιονδήποτε τραυματισμό. Για ανήλικους υπογράφει ο γονέας ή κηδεμόνας.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><label class="field"><span>Ονοματεπώνυμο</span><input id="wn" autocomplete="name"></label><label class="field"><span>Κινητό</span><input id="wp" inputmode="tel" autocomplete="tel"></label></div>
+      <label class="ck"><input type="checkbox" id="wck"> <span>Διάβασα και αποδέχομαι τη δήλωση. Ισχύει για όλες τις επόμενες επισκέψεις μου.</span></label>
+      <div class="sig"><canvas id="sigc" aria-label="Πεδίο υπογραφής"></canvas><span id="sigHint">Υπέγραψε εδώ με το δάχτυλο ή το ποντίκι</span><button type="button" id="sigClr">Καθαρισμός</button></div>
+    </div>
+    <p class="err" id="werr" style="margin-top:10px"></p>
+  </div>
+  <aside class="sum" id="sum"></aside>
+</main>
+
+<script src="cx.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · CRUX (demo)</title>
+<meta name="description" content="Πίνακας διαχείρισης CRUX: check-ins, κρατήσεις, συνδρομές, υπεύθυνες δηλώσεις και shop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cx.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("cx-clean")==="1"||localStorage.getItem("cx-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="admin">
+<section class="adm"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px"><div><p class="ey">Πίνακας διαχείρισης · demo</p><h1 class="h2" style="font-size:clamp(36px,5vw,60px)"><span id="greet">Καλησπέρα</span>, <em>CRUX</em></h1></div><p style="color:var(--mute);font-size:14px;max-width:420px">Ό,τι κλείσεις ή αγοράσεις στο demo εμφανίζεται εδώ. Αυτή είναι η οθόνη που βλέπει η ρεσεψιόν.</p></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="agrid">
+    <div class="card"><h3>Κόσμος ανά ώρα σήμερα <small>χωρητικότητα 40</small></h3><div class="hbars" id="hbars"></div></div>
+    <div class="card"><h3>Από πού κλείνουν</h3><div class="srcs" id="srcs"></div><p style="font-size:12.5px;color:var(--mute);margin-top:14px">Πριν από το site, όλα αυτά ήταν τηλέφωνα και μηνύματα στο Instagram.</p></div>
+    <div class="card"><h3>Κρατήσεις σήμερα <small>με QR check-in</small></h3><table class="tbl"><thead><tr><th>Κωδικός</th><th>Τι</th><th>Ώρα</th><th>Άτομα</th><th>Πληρωμή</th><th>Δήλωση</th></tr></thead><tbody id="tbk"></tbody></table></div>
+    <div class="card"><h3>Τελευταία δραστηριότητα</h3><ul class="feed" id="feed"></ul></div>
+    <div class="card"><h3>Συνδρομές που λήγουν <small>αυτόματη υπενθύμιση</small></h3><table class="tbl"><thead><tr><th>Μέλος</th><th>Πακέτο</th><th>Λήξη</th><th></th></tr></thead><tbody id="exp"></tbody></table></div>
+    <div class="card"><h3>Μπλοκ · γρήγορη καταχώριση</h3><p style="font-size:13.5px;color:var(--mute);margin-bottom:12px">Από το κινητό, την ώρα του setting. Βγαίνει αμέσως στο site.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="field"><span>Όνομα</span><input value="Νέο μπλοκ"></label><label class="field"><span>Βαθμός</span><select><option>6a</option><option>6b</option><option>6c</option></select></label><label class="field"><span>Τοίχος</span><select><option>Cave 40°</option><option>Slab</option></select></label><label class="field"><span>Χρώμα</span><select><option>Μωβ</option><option>Κίτρινο</option></select></label></div><button class="btn btn-s" onclick="this.textContent='✓ Δημοσιεύτηκε';this.disabled=true">Δημοσίευση</button></div>
+  </div>
+</div></section>
+
+<script src="cx.js"></script>
+</body>
+</html>

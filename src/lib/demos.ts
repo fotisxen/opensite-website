@@ -10,6 +10,8 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "crux", name: "CRUX Climbing Gym", kind: "Climbing gym 6 σελίδων · κράτηση με υπεύθυνη δήλωση, μπλοκ & logbook, ακαδημία, shop", created: "2026-12-11", instagram: "https://www.instagram.com/crux_thessaloniki/" },
+  { slug: "flou", name: "FLOU Athens", kind: "Boutique eshop 4 σελίδων · Έλληνες σχεδιαστές, κράτηση για δοκιμή στο κατάστημα, checkout", created: "2026-12-11", instagram: "https://www.instagram.com/flouathens.fashionstore/" },
   { slug: "westpadel", name: "West Padel Club SKG", kind: "Padel club 6 σελίδων · online κράτηση γηπέδου με live διαθεσιμότητα (indoor/outdoor, πληρωμή ανά παίκτη), «Βρες παίκτες» με τεστ επιπέδου, ακαδημία, τουρνουά, δωροκάρτες, πίνακας πληρότητας (Εύοσμος)", created: "2026-12-11", instagram: "https://www.instagram.com/westpadelclub.skg/" },
   { slug: "nayra", name: "NAYRA Boutique", kind: "E-shop 6 σελίδων · 25 προϊόντα από τα posts τους με χρώματα/νούμερα, «Φτιάξε το look σου» με αυτόματο -20%, καλάθι με IRIS/κατάθεση (δωρεάν μεταφορικά)/αντικαταβολή & Box Now/ACS/Γενική, «Ζήτα βίντεο», επιστροφές 14 ημερών, πίνακας διαχείρισης (Κρήτη)", created: "2026-12-11", instagram: "https://www.instagram.com/nayraboutique__/" },
   { slug: "ziog", name: "ZioG Boutique", kind: "Γυναικεία ρούχα 2 σελίδων · lookbook με φίλτρα, «Κράτησέ το» με μέγεθος & κατάστημα (διαθεσιμότητα ανά μαγαζί), κράτηση 48 ωρών για δοκιμή, 3 καταστήματα (Θεσσαλονίκη)", created: "2026-12-10", instagram: "https://www.instagram.com/ziogboutique/" },

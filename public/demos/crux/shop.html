@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop · Παπούτσια Evolv, merch, πακέτα εισόδων · CRUX</title>
+<meta name="description" content="Αναρριχητικά παπούτσια Evolv, κιμωλία, #wearingcrux merch, πακέτα εισόδων, συνδρομές και δωροκάρτες. Παραλαβή από το gym ή courier.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cx.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("cx-clean")==="1"||localStorage.getItem("cx-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<section class="phd"><div class="wrap"><p class="ey">Shop</p><h1>Ό,τι χρειάζεσαι <em>για τον τοίχο</em></h1><p class="lead">Παπούτσια που δοκιμάζεις πάνω στον τοίχο πριν τα πάρεις, κιμωλία, #wearingcrux merch, πακέτα εισόδων και δωροκάρτες. Παραλαβή από τη ρεσεψιόν ή με courier.</p></div></section>
+<main>
+  <section class="sec" style="padding-top:44px"><div class="wrap">
+    <div class="rhead"><button class="chip on" data-c="all">Όλα</button><button class="chip" data-c="shoes">Παπούτσια</button><button class="chip" data-c="gear">Εξοπλισμός</button><button class="chip" data-c="merch">#wearingcrux</button><button class="chip" data-c="fuel">Ενέργεια & bar</button></div>
+    <div class="sgrid ph" id="sgrid" data-note="Προϊόντα & τιμές ενδεικτικά: μπαίνουν από εσάς από το admin"></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap shoebox">
+    <img class="zoom" src="img/20.jpg" alt="Αναρριχητικά παπούτσια Evolv στη σειρά" loading="lazy">
+    <div><p class="ey">Try before you buy</p><h2 class="h2">Δοκίμασέ τα<br><em>στον τοίχο</em></h2><p class="lead" style="margin:18px 0 26px">Ένα αναρριχητικό παπούτσι δεν το καταλαβαίνεις στον καθρέφτη. Κλείσε δοκιμή online και σε περιμένουν 3 νούμερα γύρω από το δικό σου. Φοράς, ανεβαίνεις, αποφασίζεις.</p><a class="btn arrow" href="#" onclick="document.querySelector('.chip[data-c=shoes]').click();scrollTo({top:document.getElementById('sgrid').offsetTop-140,behavior:'smooth'});return false">Δες τα παπούτσια</a></div>
+  </div></section>
+
+  <section class="sec" id="passes"><div class="wrap">
+    <div class="sh"><div><p class="ey">Πακέτα & συνδρομές</p><h2 class="h2">Έλα πιο <em>συχνά</em></h2></div><p class="lead">Αγοράζεις online και μπαίνεις με QR από το κινητό. Βλέπεις πόσες είσοδοι σού έμειναν και ανανεώνεις με ένα κλικ.</p></div>
+    <div class="passes" id="passGrid"></div>
+  </div></section>
+
+  <section class="sec" style="background:var(--paper)"><div class="wrap shoebox">
+    <div><div class="gift"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:900 26px var(--disp);letter-spacing:.14em">CRUX</span><span class="mono">Δωροκάρτα</span></div><div><b id="gAmt">30 €</b><p id="gName" style="margin-top:6px;font-weight:600">Για κάποιον που θέλει να ανέβει</p></div></div></div>
+    <div><p class="ey">Δωροκάρτα</p><h2 class="h2">Χάρισε <em>ύψος</em></h2><p class="lead" style="margin:14px 0 20px">Φτάνει με email σε 1 λεπτό. Ισχύει για εισόδους, μαθήματα, shop και μπύρες.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="chip" data-amt="20">20 €</button><button class="chip on" data-amt="30">30 €</button><button class="chip" data-amt="50">50 €</button><button class="chip" data-amt="85">10 είσοδοι</button></div>
+      <label class="field"><span>Για ποιον είναι;</span><input id="gTo" placeholder="π.χ. Για τη Δήμητρα, χρόνια πολλά!"></label>
+      <button class="btn" id="gBuy">Στο καλάθι</button></div>
+  </div></section>
+</main>
+
+<script src="cx.js"></script>
+</body>
+</html>
