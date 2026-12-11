@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Νέα συλλογή · NAYRA Boutique</title>
+<meta name="description" content="Όλη η συλλογή της NAYRA Boutique με φίλτρα κατηγορίας, χρώματος και μεγέθους.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ny.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("ny-clean")==="1"||localStorage.getItem("ny-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<main><section class="sec" style="padding-top:44px"><div class="wrap">
+  <div class="sh"><div><p class="ey">NAYRA Boutique</p><h1 class="h2" id="title">Νέα συλλογή</h1></div><p>Κάθε κομμάτι σε περιορισμένα κομμάτια. Αν τελειώσει το νούμερό σου, γράψου για να σε ειδοποιήσουμε.</p></div>
+  <div class="shopg">
+    <aside class="filt" id="filt">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px" ><button class="fbtn lnk" id="fx" type="button">Κλείσιμο ×</button></div>
+      <h4>Κατηγορία</h4><div class="cl" id="fc"></div>
+      <h4>Χρώμα</h4><div class="sw" id="fcol"></div>
+      <h4>Μέγεθος</h4><div class="szs" id="fsz"></div>
+      <p class="small" style="margin-top:22px">Τα S/M και M/L είναι ελαστικά κομμάτια που καλύπτουν δύο νούμερα. <a class="lnk" style="font-size:11px" href="info.html#size">Οδηγός</a></p>
+    </aside>
+    <div>
+      <div class="bar"><span id="cnt"></span><div class="row" style="align-items:center"><button class="fbtn btn btn-o" style="height:40px;padding:0 16px" id="fopen" type="button">Φίλτρα</button><input id="q" placeholder="Αναζήτηση…" style="border:1px solid var(--line2);background:var(--field);padding:9px 12px;min-width:0;width:170px"><select id="sort" aria-label="Ταξινόμηση"><option value="new">Νεότερα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select></div></div>
+      <div class="grid" id="grid" style="grid-template-columns:repeat(3,1fr)"></div>
+    </div>
+  </div>
+</div></section></main>
+<script src="ny.js"></script>
+</body>
+</html>

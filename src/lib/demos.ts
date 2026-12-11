@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "nayra", name: "NAYRA Boutique", kind: "E-shop 6 σελίδων · 25 προϊόντα από τα posts τους με χρώματα/νούμερα, «Φτιάξε το look σου» με αυτόματο -20%, καλάθι με IRIS/κατάθεση (δωρεάν μεταφορικά)/αντικαταβολή & Box Now/ACS/Γενική, «Ζήτα βίντεο», επιστροφές 14 ημερών, πίνακας διαχείρισης (Κρήτη)", created: "2026-12-11", instagram: "https://www.instagram.com/nayraboutique__/" },
   { slug: "ziog", name: "ZioG Boutique", kind: "Γυναικεία ρούχα 2 σελίδων · lookbook με φίλτρα, «Κράτησέ το» με μέγεθος & κατάστημα (διαθεσιμότητα ανά μαγαζί), κράτηση 48 ωρών για δοκιμή, 3 καταστήματα (Θεσσαλονίκη)", created: "2026-12-10", instagram: "https://www.instagram.com/ziogboutique/" },
   { slug: "excel-shoes", name: "Excel Shoes", kind: "E-shop παπουτσιών 2 σελίδων · μεγέθη 35–41, «βρες το νούμερό σου» από εκατοστά, καλάθι με αποστολή Ελλάδα/Κύπρο/παραλαβή, κάρτα/IRIS/αντικαταβολή (Εγνατίας 30Α)", created: "2026-12-10", instagram: "https://www.instagram.com/excelshoes_gr/" },
   { slug: "aselia", name: "Aselia Store", kind: "Τσάντες & αξεσουάρ 2 σελίδων · παραγγελία με αποστολή/παραλαβή, «Ανοιχτά τώρα», «Φτιάξε ένα δώρο» με budget, τσάντα, μικρά, περιτύλιγμα & κάρτα (Βασ. Όλγας 45)", created: "2026-12-10", instagram: "https://www.instagram.com/aselia_store/" },

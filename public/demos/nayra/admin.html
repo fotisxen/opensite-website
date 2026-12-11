@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · NAYRA Boutique</title>
+<meta name="description" content="Πίνακας διαχείρισης παραγγελιών.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ny.css">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("ny-clean")==="1"||localStorage.getItem("ny-notes")==="off")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="admin">
+<main><section class="sec" style="padding-top:40px"><div class="wrap">
+  <div class="sh"><div><p class="ey">Για τη Nayra · διαχείριση</p><h1 class="h2">Καλημέρα! <em>Δεκέμβριος</em></h1></div><p class="ph" data-note="Τα νούμερα είναι παράδειγμα. Οι παραγγελίες που κάνετε στο demo εμφανίζονται εδώ">Μια ματιά στο κατάστημα. Ό,τι παραγγείλεις στο demo εμφανίζεται εδώ αμέσως.</p></div>
+  <div class="kpis">
+    <div class="kpi"><span>Παραγγελίες μήνα</span><b id="k1"></b><small>από το site, χωρίς DM</small></div>
+    <div class="kpi"><span>Τζίρος μήνα</span><b id="k2"></b><small>με ΦΠΑ</small></div>
+    <div class="kpi"><span>Μέση παραγγελία</span><b id="k3"></b><small>τα σύνολα ανεβάζουν το καλάθι</small></div>
+    <div class="kpi"><span>Αιτήματα βίντεο</span><b id="k4"></b><small>περιμένουν απάντηση</small></div>
+  </div>
+  <div class="adm">
+    <div class="card"><h3>Τελευταίες παραγγελίες</h3><table class="tbl" id="orders"></table></div>
+    <div class="card"><h3>Τα πιο αγαπημένα</h3><div class="top5" id="top"></div></div>
+    <div class="card"><h3>Παραγγελίες ανά ημέρα</h3><div class="bars" id="bars"></div><p class="small" style="margin-top:30px">Οι περισσότερες έρχονται Παρασκευή βράδυ, όταν το DM δεν απαντιέται αμέσως.</p></div>
+    <div class="card"><h3>Από πού ήρθαν</h3><div id="src"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Αιτήματα για βίντεο</h3><table class="tbl"><tr><th>Προϊόν</th><th>Κανάλι</th><th>Πελάτισσα</th><th>Κατάσταση</th></tr><tbody id="vreqs"></tbody></table></div>
+  </div>
+</div></section></main>
+<script src="ny.js"></script>
+</body>
+</html>
