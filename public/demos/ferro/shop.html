@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κατάστημα · Ferro Clothing</title>
+<meta name="description" content="Όλα τα προϊόντα της Ferro Clothing: σετ, hoodies, ζακέτες, t-shirts, jean και σορτς.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fe.css?v=5">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("fe-clean")==="1")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="shop">
+<main class="wrap" style="padding-bottom:90px">
+  <div class="shead"><p class="kick" style="color:var(--red);margin-bottom:10px">Κατάστημα · <span id="cnt"></span></p><h1 class="disp" id="shT">Όλα</h1></div>
+  <div class="tools"><div class="chips" id="catChips"></div>
+    <div style="display:flex;gap:10px;align-items:center"><button class="chip" type="button" data-sizes>Οδηγός μεγεθών</button><select id="sort" aria-label="Ταξινόμηση"><option value="new">Νεότερα</option><option value="lo">Τιμή ↑</option><option value="hi">Τιμή ↓</option></select></div></div>
+  <div class="grid" id="gridBox"></div>
+</main>
+<script src="fe.js?v=2"></script>
+</body>
+</html>

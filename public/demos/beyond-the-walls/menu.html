@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μενού · Beyond the Walls · Θεσσαλονίκη</title>
+<meta name="description" content="Ο κατάλογος του Beyond the Walls: πρωινό, brunch, κουζίνα, κοκτέιλ, κρασιά και καφές.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bw.css?v=5">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("bw-clean")==="1")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="menu">
+<main>
+  <section class="mhero"><div class="wrap">
+    <p class="kick" style="margin-bottom:14px">Κατάλογος</p>
+    <h1>Το μενού μας</h1>
+    <p style="max-width:540px;margin-top:16px;opacity:.8"><span class="ph" data-note="Τα πιάτα και οι τιμές είναι ενδεικτικά. Μπαίνει ο πραγματικός κατάλογος και τον αλλάζετε μόνοι σας από το admin.">Από το πρώτο espresso ως το τελευταίο κοκτέιλ.</span> Για αλλεργίες ρωτήστε μας, θα σας προτείνουμε με χαρά.</p>
+  </div></section>
+  <nav class="tabs" aria-label="Κατηγορίες"><div class="wrap" id="tabs"></div></nav>
+  <section style="padding-bottom:110px"><div class="wrap mgrid" id="menuBox"></div>
+    <div class="wrap" style="margin-top:70px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:34px;background:var(--cream);border-radius:4px">
+      <div><h3 style="font-size:32px">Έρχεστε με παρέα;</h3><p style="color:var(--mute)">Κλείστε τραπέζι στον κήπο ή μέσα, σε 30 δευτερόλεπτα.</p></div>
+      <button class="btn btn-n" data-book>Κράτηση τραπεζιού</button>
+    </div>
+  </section>
+</main>
+<script>
+window.BW_MENU = [
+ {id:"brunch",t:"Πρωινό & Brunch",s:"Σερβίρεται όλη μέρα",i:[
+  ["Pancakes Beyond","Φρέσκα φρούτα, σιρόπι σφενδάμου, mascarpone","9,50","Αγαπημένο"],
+  ["Ομελέτα του κήπου","Τρία αυγά, μανιτάρια, φέτα, μυρωδικά, ψωμί προζυμιού","8,50"],
+  ["Yogurt bowl","Στραγγιστό γιαούρτι, granola, μέλι, εποχικά φρούτα","7,50"],
+  ["Eggs Benedict","Αυγά ποσέ, μπέικον, σάλτσα hollandaise, brioche","10,50"],
+  ["Avocado toast","Προζυμένιο ψωμί, αβοκάντο, αυγό ποσέ, chili flakes","9,00"]]},
+ {id:"kitchen",t:"Κουζίνα",s:"13:00 – 23:30",i:[
+  ["Σαλάτα Beyond","Πράσινα φύλλα, κατσικίσιο τυρί, σύκο, καρύδια, βινεγκρέτ μελιού","10,50"],
+  ["Πιατέλα αλλαντικών & τυριών","Για να μοιραστείτε, με ψωμί και μαρμελάδα","18,00"],
+  ["Σολομός με κινόα","Λαχανικά σχάρας, σάλτσα λεμονιού, ψητή ντομάτα","17,00","Signature"],
+  ["Smashed burger","Διπλό μπιφτέκι, cheddar, καραμελωμένα κρεμμύδια, πατάτες","13,50"],
+  ["Pizza prosciutto","Σάλτσα ντομάτας, mozzarella, προσούτο, ρόκα","13,00"],
+  ["Ριζότο μανιταριών","Άγρια μανιτάρια, παρμεζάνα, τρούφα","14,50"]]},
+ {id:"cocktails",t:"Cocktails",s:"Aperitivo κάθε απόγευμα",i:[
+  ["Aperol Spritz","Aperol, prosecco, σόδα, πορτοκάλι","9,00","Aperitivo"],
+  ["Beyond the Walls","Τζιν, λικέρ κουφέτο, λεμόνι, αφρός ασπραδιού","11,00","Signature"],
+  ["Negroni","Τζιν, Campari, κόκκινο βερμούτ","10,00"],
+  ["Paloma","Τεκίλα, γκρέιπφρουτ, lime, αλάτι","10,50"],
+  ["Mocktail του κήπου","Φράουλα, βασιλικός, lime, σόδα","7,00"]]},
+ {id:"wine",t:"Κρασιά",s:"Ελληνικοί αμπελώνες, ποτήρι ή φιάλη",i:[
+  ["Μαλαγουζιά","Λευκό, Μακεδονία · ποτήρι","7,00"],
+  ["Ασύρτικο","Λευκό, Σαντορίνη · ποτήρι","9,00"],
+  ["Ξινόμαυρο","Ερυθρό, Νάουσα · ποτήρι","8,00"],
+  ["Prosecco","Αφρώδες · ποτήρι","8,00"]]},
+ {id:"coffee",t:"Καφές & ροφήματα",s:"Specialty blend",i:[
+  ["Espresso / Double","","2,50"],
+  ["Freddo espresso / cappuccino","","3,80"],
+  ["Flat white","","4,00"],
+  ["Σοκολάτα","Με σαντιγί","4,50"],
+  ["Χυμός πορτοκάλι","Φρεσκοστυμμένος","4,50"]]}
+];
+</script>
+<script src="bw.js?v=2"></script>
+</body>
+</html>

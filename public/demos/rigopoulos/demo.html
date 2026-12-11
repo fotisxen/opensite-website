@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigopoulos fine jewellery · Κοσμηματοπωλείο & εργαστήριο · Αίγιο</title>
+<meta name="description" content="Rigopoulos fine jewellery: μονόπετρα με πιστοποιημένα διαμάντια, βέρες, βαπτιστικά και κοσμήματα κατά παραγγελία. Βασιλέως Κωνσταντίνου 107–109, Αίγιο.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rg.css?v=6">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("rg-clean")==="1")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <div class="t">
+      <p class="kick">Αίγιο · Εργαστήριο κοσμημάτων</p>
+      <h1>Το κόσμημα<br>της ζωής σας,<br><i>φτιαγμένο μαζί.</i></h1>
+      <p>Μονόπετρα με πιστοποιημένα διαμάντια, βέρες, βαπτιστικά και κοσμήματα κατά παραγγελία, από το δικό μας εργαστήριο στη Βασιλέως Κωνσταντίνου.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-g" href="monopetra.html">Τα μονόπετρα</a><button class="btn btn-o" data-appt>Κλείστε ραντεβού</button></div>
+    </div>
+    <div class="im"><img class="zoom" src="img/solitaire.webp" alt="Μονόπετρο με διαμάντι"><span class="cap">Μονόπετρο 18Κ · φυσικό διαμάντι</span></div>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sh"><p class="kick">Συλλογές</p><h2>Για κάθε σημαντική στιγμή</h2><div class="line"></div></div>
+    <div class="cols">
+      <a class="col rv" href="monopetra.html"><img src="img/igi.webp" alt="Μονόπετρα" loading="lazy"><div><span>Πρόταση γάμου</span><h3>Μονόπετρα</h3></div></a>
+      <a class="col rv" href="monopetra.html#all"><img src="img/hand.webp" alt="Δαχτυλίδια" loading="lazy"><div><span>Fine jewellery</span><h3>Δαχτυλίδια</h3></div></a>
+      <a class="col rv" href="#bapt"><img src="img/bapt2.webp" alt="Βαπτιστικά" loading="lazy"><div><span>Baby baptism room</span><h3>Βάπτιση</h3></div></a>
+      <a class="col rv" href="#atelier"><img src="img/bracelet.webp" alt="Κατά παραγγελία" loading="lazy"><div><span>Εργαστήριο</span><h3>Κατά παραγγελία</h3></div></a>
+    </div>
+  </div></section>
+
+  <section class="sec iv" id="builder"><div class="wrap cfg">
+    <div class="pic rv"><img class="zoom" src="img/velvet.webp" alt="Μονόπετρο σε θήκη"><p style="font-size:13px;color:#7a7266;margin-top:10px">Κάθε μονόπετρο συνοδεύεται από πιστοποιητικό διαμαντιού και θήκη Rigopoulos.</p></div>
+    <div class="rv">
+      <p class="kick">Φτιάξτε το μονόπετρό σας</p>
+      <h2 style="font-size:clamp(36px,4.4vw,58px);margin:14px 0 12px">Η επιλογή είναι δική σας.</h2>
+      <p style="color:#5d574e;margin-bottom:30px">Διαλέξτε χρυσό, πέτρα και κοπή. Σας ετοιμάζουμε προτάσεις και τις βλέπετε από κοντά στο κατάστημα.</p>
+      <div id="cfg">
+        <div class="opt"><div class="lbl">Χρυσός</div><div class="ch" id="cMetal"></div></div>
+        <div class="opt"><div class="lbl">Πέτρα</div><div class="ch" id="cStone"></div></div>
+        <div class="opt"><div class="lbl">Χρώμα χρυσού</div><div class="ch" id="cColor"></div></div>
+        <div class="opt"><div class="lbl">Κοπή</div><div class="ch" id="cCut"></div></div>
+        <div class="opt"><div class="lbl">Καράτια πέτρας <em id="ctV"></em></div><input type="range" id="ctR" min="0.3" max="3" step="0.05" value="0.5"></div>
+        <div class="opt"><div class="lbl">Μέγεθος δαχτύλου <em id="szV"></em></div><input type="range" id="szR" min="46" max="62" step="1" value="52"><p style="font-size:12.5px;color:#7a7266;margin-top:6px">Δεν το ξέρετε; Δεν πειράζει, το μετράμε στο κατάστημα.</p></div>
+        <div class="sum" id="sumBox"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="golden"><div class="wrap gday rv">
+    <img class="zoom" src="img/vitrina.webp" alt="Η βιτρίνα του καταστήματος στις γιορτές" loading="lazy">
+    <div class="t">
+      <p class="kick">3η συνεχόμενη χρονιά</p>
+      <h2>The Golden Day</h2>
+      <div class="big">−30%</div>
+      <p style="color:#cfc7ba">Παραμονή Χριστουγέννων, 24 Δεκεμβρίου: −30% σε όλα τα κοσμήματα που είναι διαθέσιμα στο κατάστημα, με εκπλήξεις και δώρα.</p>
+      <div class="cd" id="cd"></div>
+      <p style="font-size:12.5px;color:var(--mute);margin-bottom:22px">Η προσφορά δεν ισχύει για νέα κοσμήματα κατά παραγγελία.</p>
+      <button class="btn btn-g" data-appt="Άλλο" data-extra="Θέλω να με ειδοποιήσετε για το Golden Day (24/12).">Υπενθύμιση για τις 24/12</button>
+    </div>
+  </div></section>
+
+  <section class="sec iv" id="bapt"><div class="wrap bap">
+    <div class="ims rv"><img class="zoom" src="img/bapt1.webp" alt="Baby baptism room" loading="lazy"><img class="zoom" src="img/bapt2.webp" alt="Βαπτιστικά" loading="lazy"><img class="zoom" src="img/bapt3.webp" alt="Σετ βάπτισης" loading="lazy"></div>
+    <div class="rv">
+      <p class="kick">Baby baptism room</p>
+      <h2 style="font-size:clamp(36px,4.4vw,58px);margin:14px 0">Όλη η βάπτιση σε ένα ραντεβού.</h2>
+      <p style="color:#5d574e">Στον χώρο βάπτισης του καταστήματος διαλέγετε τα πάντα μαζί, για αγοράκι ή κοριτσάκι. Το πλήρες σετ περιλαμβάνει:</p>
+      <ul><li>Χρυσό σταυρό</li><li>Χρυσή αλυσίδα</li><li>Ρουχαλάκια</li><li>Παπουτσάκια</li><li>Λαδόπανα</li><li>Λαδοσέτ</li><li>Λαμπάδα</li><li>Βαλίτσα</li></ul>
+      <p class="from"><small>Πλήρες σετ από</small>650 €</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><button class="btn btn-k" data-appt="Βάπτιση">Ραντεβού βάπτισης</button></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="atelier"><div class="wrap at">
+    <img class="zoom rv" src="img/owner.webp" alt="Στο κατάστημα Rigopoulos" loading="lazy">
+    <div class="rv">
+      <p class="kick">Το εργαστήριο</p>
+      <h2 style="font-size:clamp(36px,4.4vw,58px);margin:14px 0 20px">Ελάτε να το φτιάξουμε μαζί.</h2>
+      <p>Είμαστε εργαστήριο κατασκευής κοσμημάτων. Το μονόπετρο, η βέρα ή ένα κόσμημα με ιστορία σχεδιάζεται και κατασκευάζεται εδώ, στο Αίγιο, με εσάς δίπλα μας σε κάθε βήμα.</p>
+      <div class="steps"><div><b>1. Ραντεβού</b>Μας λέτε τι ονειρεύεστε και βλέπετε πέτρες από κοντά.</div><div><b>2. Σχέδιο</b>Διαλέγουμε μαζί χρυσό, δέσιμο και διαμάντι με πιστοποιητικό.</div><div><b>3. Παράδοση</b>Το κόσμημα έρχεται στη θήκη του, έτοιμο για τη μεγάλη στιγμή.</div></div>
+      <button class="btn btn-o" style="margin-top:34px" data-appt="Κόσμημα κατά παραγγελία">Ξεκινήστε με ένα ραντεβού</button>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh"><p class="kick">Στη βιτρίνα</p><h2>Πρόσφατα κομμάτια</h2><div class="line"></div></div>
+    <div class="pcs" id="pcsBox" data-limit="4" data-start="mono"></div>
+    <p style="text-align:center;margin-top:40px"><a class="btn btn-o" href="monopetra.html">Όλα τα μονόπετρα</a></p>
+  </div></section>
+
+  <section class="sec iv" id="visit"><div class="wrap visit">
+    <div class="rv">
+      <p class="kick">Το κατάστημα</p>
+      <h2 style="font-size:clamp(36px,4.4vw,56px);margin:14px 0 8px">Βασιλέως Κωνσταντίνου 107–109</h2>
+      <p style="color:#5d574e">Αίγιο, Αχαΐα · <a href="tel:+302691061808">26910 61808</a></p>
+      <ul><li><span>Δευτέρα – Παρασκευή</span><b class="ph" data-note="Ωράριο: να το επιβεβαιώσουμε">09:00–14:00 · 18:00–21:00</b></li><li><span>Σάββατο</span><b class="ph" data-note="Ωράριο: να το επιβεβαιώσουμε">09:00–14:30</b></li></ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-k" data-appt>Κλείστε ραντεβού</button><a class="btn btn-o" style="color:#9a7633;border-color:#9a7633" href="https://maps.google.com/?q=%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%AD%CF%89%CF%82%20%CE%9A%CF%89%CE%BD%CF%83%CF%84%CE%B1%CE%BD%CF%84%CE%AF%CE%BD%CE%BF%CF%85%20107%2C%20%CE%91%CE%AF%CE%B3%CE%B9%CE%BF" target="_blank" rel="noopener">Οδηγίες</a></div>
+    </div>
+    <iframe class="rv" loading="lazy" title="Χάρτης" src="https://maps.google.com/maps?q=%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%AD%CF%89%CF%82%20%CE%9A%CF%89%CE%BD%CF%83%CF%84%CE%B1%CE%BD%CF%84%CE%AF%CE%BD%CE%BF%CF%85%20107%2C%20%CE%91%CE%AF%CE%B3%CE%B9%CE%BF&z=16&output=embed"></iframe>
+  </div></section>
+</main>
+<script src="rg.js?v=2"></script>
+</body>
+</html>
