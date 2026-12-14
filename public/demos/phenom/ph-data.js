@@ -72,8 +72,38 @@ function seed() {
     }
   };
 }
+// Game briefs and Brevo emails. Sample players only: fictional games, teams and recipients.
+// s = [minutes, 2P made, 2P att, 3P made, 3P att, FT made, FT att, rebounds, assists, steals, blocks, turnovers]
+function auto() {
+  const g = (id, pid, n, opp, home, us, them, s, sent, o = {}) => ({ id, pid, d: day(n), time: "20:00", opp, home, us, them, s, sent: sent ? day(n) + " " + sent : "", done: true, ...o });
+  return {
+    games: [
+      g("g1", "s1", -2, "Ομάδα Ζ", true, 84, 77, [32, 5, 9, 3, 6, 2, 2, 4, 9, 2, 0, 2], "21:58"),
+      g("g2", "s2", -2, "Club K", false, 71, 79, [27, 6, 10, 0, 0, 3, 5, 11, 1, 0, 3, 1], "22:06"),
+      g("g3", "s4", -3, "Ομάδα Θ", true, 68, 61, [24, 4, 7, 1, 4, 2, 4, 8, 1, 1, 1, 2], ""),
+      g("g4", "s1", -9, "Ομάδα Η", false, 73, 80, [30, 4, 10, 1, 5, 4, 4, 3, 6, 1, 0, 4], "22:01"),
+      g("g5", "s2", -9, "Club L", true, 88, 70, [25, 7, 9, 0, 1, 2, 2, 9, 2, 1, 2, 2], "21:49"),
+      g("g6", "s1", -23, "Ομάδα Ι", true, 91, 85, [34, 4, 8, 4, 7, 4, 5, 5, 10, 2, 0, 3], "22:10"),
+      g("g7", "s2", -23, "Club M", false, 76, 74, [29, 5, 8, 0, 0, 4, 6, 12, 1, 0, 2, 3], "22:03"),
+      g("g8", "s4", -24, "Ομάδα Λ", false, 59, 66, [21, 3, 8, 1, 3, 0, 0, 6, 0, 0, 1, 1], "23:15"),
+      g("g9", "s1", -30, "Ομάδα Μ", false, 78, 74, [31, 6, 11, 1, 4, 3, 4, 4, 7, 3, 0, 2], "21:55"),
+      g("g10", "s2", -30, "Club N", true, 82, 69, [24, 6, 7, 0, 0, 1, 2, 8, 0, 1, 4, 1], "21:52"),
+      g("g11", "s1", 0, "Ομάδα Ν", true, 86, 81, [33, 6, 10, 4, 8, 2, 2, 5, 11, 1, 0, 2], "", { done: false }),
+      g("g12", "s4", 0, "Ομάδα Ξ", false, 64, 70, [26, 5, 9, 1, 3, 2, 2, 10, 2, 0, 1, 2], "", { done: false, time: "17:00" }),
+      g("g13", "s2", 1, "Club O", false, 77, 72, [28, 8, 12, 0, 0, 2, 4, 10, 2, 1, 2, 2], "", { done: false, time: "19:30" })
+    ],
+    track: {
+      s1: { on: true, src: "api", to: "designer@example.com", rcpt: "player1@example.com, coach.a@example.com", lang: "el" },
+      s2: { on: true, src: "api", to: "designer@example.com", rcpt: "player2@example.com, club.b@example.com", lang: "en" },
+      s4: { on: true, src: "sheet", to: "designer@example.com", rcpt: "player4@example.com", lang: "el" }
+    },
+    months: {}, mailset: { hour: "10:00", check: true },
+    letters: [{ id: "l1", subj: "Phenom weekly: best performances", list: "clubs", text: "Here is how our players did this week.", perf: true, sent: "" }]
+  };
+}
+const full = d => d.games ? d : Object.assign(d, auto());
 let mem = null;
-const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === V) return d; } catch (e) {} return mem || (mem = seed()); };
+const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === V) return full(d); } catch (e) {} return mem || (mem = full(seed())); };
 const save = db => { mem = db; try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const url = s => /^https?:\/\//i.test(s || "") ? s : "";

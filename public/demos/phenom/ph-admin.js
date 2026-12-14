@@ -61,7 +61,7 @@ function alerts() {
 function nav() {
   let cur = (location.hash.slice(1) || "home").split("/")[0]; if (cur === "player") cur = "players";
   const unread = db.msgs.filter(x => !x.read).length, late = db.pays.filter(x => !x.paid && left(x.due) < 0).length;
-  $("#nav").innerHTML = [["home", "Σήμερα"], ["players", "Παίκτες"], ["offers", "Προτάσεις ομάδων"], ["needs", "Τι ζητούν οι ομάδες"], ["pays", "Προμήθειες", late], ["msgs", "Μηνύματα", unread], ["news", "Νέα"], ["site", "Κείμενα του site"]]
+  $("#nav").innerHTML = [["home", "Σήμερα"], ["players", "Παίκτες"], ["offers", "Προτάσεις ομάδων"], ["needs", "Τι ζητούν οι ομάδες"], ["pays", "Προμήθειες", late], ["games", "Briefs αγώνων", db.games.filter(g => g.done && !g.sent).length], ["mail", "Email με Brevo"], ["msgs", "Μηνύματα", unread], ["news", "Νέα"], ["site", "Κείμενα του site"]]
     .map(([k, n, c]) => `<a href="#${k}" class="${cur === k ? "on" : ""}" ${cur === k ? 'aria-current="page"' : ""}>${n}${c ? `<em>${c}</em>` : ""}</a>`).join("");
 }
 const head = (t, d, b = "") => `<div class="head"><div><h1>${t}</h1>${d ? `<p>${d}</p>` : ""}</div><div class="row">${b}</div></div>`;
@@ -90,7 +90,7 @@ const V = {
   player(id) {
     const p = P(id);
     if (!p) return head("Δεν βρέθηκε", "Ο φάκελος έχει διαγραφεί.") + '<a class="b" href="#players">Όλοι οι παίκτες</a>';
-    const tabs = [["info", "Στοιχεία & στατιστικά"], ["contract", "Συμβόλαιο"], ["docs", "Έγγραφα"], ["offers", "Προτάσεις"], ["notes", "Σημειώσεις"]];
+    const tabs = [["info", "Στοιχεία & στατιστικά"], ["contract", "Συμβόλαιο"], ["docs", "Έγγραφα"], ["offers", "Προτάσεις"], ["games", "Αγώνες"], ["notes", "Σημειώσεις"]];
     const sws = [["vis", "Φαίνεται στο site"], ["feat", "Πρώτος στην κατηγορία του"], ["avail", "Ένδειξη «Available» στην κάρτα"], ["y", "Νέο ταλέντο"]];
     return `<a class="back" href="#players">← Όλοι οι παίκτες</a>
       <div class="pf"><img src="${PH.img(p)}" alt=""><div class="g"><h1>${esc(p.n)}${smp(p)}</h1><div class="row"><span id="stp">${st(p)}</span><span class="sub">${esc([GR[p.g], p.team].filter(Boolean).join(", "))}</span></div><div class="row"><label class="b sm up">Αλλαγή φωτογραφίας<input type="file" accept="image/*" data-photo class="vh"></label><button class="b sm" type="button" data-act="sheet" data-id="${p.id}">Παρουσίαση για ομάδα</button><button class="b sm del" type="button" data-act="delPlayer" data-id="${p.id}">Διαγραφή</button></div></div>
@@ -141,6 +141,101 @@ const V = {
   }
 };
 
+/* ---------- game briefs and Brevo emails (demo: nothing is really sent) ---------- */
+const SRC = { api: "Αυτόματα από πάροχο", sheet: "Από φύλλο αγώνα" };
+const LISTS = { clubs: "Ομάδες", press: "Δημοσιογράφοι", fans: "Φίλοι και χορηγοί" };
+const STAT = ["Λεπτά", "Δίποντα εύστοχα", "Δίποντα σύνολο", "Τρίποντα εύστοχα", "Τρίποντα σύνολο", "Βολές εύστοχες", "Βολές σύνολο", "Ριμπάουντ", "Ασίστ", "Κλεψίματα", "Κοψίματα", "Λάθη"];
+const DEMO = '<p class="demo">Demo με φανταστικούς παίκτες και αγώνες. Κανένα email δεν φεύγει πραγματικά.</p>';
+let mtab = "month", msel = "";
+const now = () => day(0) + " " + new Date().toTimeString().slice(0, 5);
+const stamp = s => s ? dt(s.slice(0, 10)) + " στις " + s.slice(11) : "";
+const pts = g => g.s[1] * 2 + g.s[3] * 3 + g.s[5];
+const n1 = n => (Math.round(n * 10) / 10).toLocaleString("el-GR");
+const cnt = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const win = g => g.us > g.them;
+const teamOf = g => P(g.pid)?.team || "Ομάδα";
+const score = g => g.home ? `${teamOf(g)} - ${g.opp} ${g.us}-${g.them}` : `${g.opp} - ${teamOf(g)} ${g.them}-${g.us}`;
+const doneOf = pid => db.games.filter(g => g.done && g.pid === pid).sort((a, b) => a.d < b.d ? 1 : -1);
+const line = g => `${cnt(pts(g), "πόντος", "πόντοι")}, ${g.s[7]} ριμπάουντ, ${g.s[8]} ασίστ`;
+const lineEn = g => [cnt(pts(g), "point", "points"), cnt(g.s[7], "rebound", "rebounds"), cnt(g.s[8], "assist", "assists")].join(", ");
+// Every number below is calculated from the box score. The AI only rewrites the wording in the real system.
+function brief(g) {
+  const p = P(g.pid), s = g.s, pt = pts(g), dd = [pt, s[7], s[8], s[9], s[10]].filter(x => x >= 10).length;
+  const prev = doneOf(g.pid).filter(x => x.d < g.d), best = prev.length > 1 && prev.every(x => pts(x) < pt);
+  const tag = dd > 2 ? "triple-double" : dd === 2 ? "double-double" : "";
+  const extra = [s[9] && cnt(s[9], "κλέψιμο", "κλεψίματα"), s[10] && cnt(s[10], "κόψιμο", "κοψίματα")].filter(Boolean).join(" και ");
+  return {
+    title: g.title || `${p.n}: ${tag ? tag + ", " : ""}${line(g)}`,
+    text: g.text || `${score(g)}, ${win(g) ? "νίκη" : "ήττα"}. ${cnt(pt, "πόντος", "πόντοι")} σε ${s[0]} λεπτά, με ${s[1]}/${s[2]} δίποντα${s[4] ? `, ${s[3]}/${s[4]} τρίποντα` : ""}${s[6] ? `, ${s[5]}/${s[6]} βολές` : ""}. Είχε ${s[7]} ριμπάουντ και ${s[8]} ασίστ${extra ? `, μαζί με ${extra}` : ""}.${best ? ` Είναι ο καλύτερος αγώνας του σε πόντους από τους ${prev.length + 1} που έχουμε καταγράψει.` : ""}`,
+    cap: g.cap || `${pt} PTS | ${s[7]} REB | ${s[8]} AST\n${p.n} ${tag ? `with the ${tag}` : win(g) ? "helps his team get the win" : "keeps working"}. ${win(g) ? "W" : "L"} ${g.us}-${g.them}\n#bePHENOMenal #PhenomSports`
+  };
+}
+const box = g => [["Πόντοι", pts(g)], ["Ριμπάουντ", g.s[7]], ["Ασίστ", g.s[8]], ["Δίποντα", `${g.s[1]}/${g.s[2]}`], ["Τρίποντα", `${g.s[3]}/${g.s[4]}`], ["Βολές", `${g.s[5]}/${g.s[6]}`], ["Λεπτά", g.s[0]]];
+const tiles = l => `<div class="bx">${l.map(([k, v]) => `<div><b>${esc(v)}</b>${k}</div>`).join("")}</div>`;
+
+const MON = m => new Date(m + "-15").toLocaleDateString("el-GR", { month: "long", year: "numeric" });
+const MONEN = m => new Date(m + "-15").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+const monthsOf = () => [...new Set(db.games.filter(g => g.done).map(g => g.d.slice(0, 7)))].sort().reverse();
+const nextFirst = m => months(m + "-01", 1);
+const isPast = m => m < day(0).slice(0, 7);
+// Past months count as sent on the 1st; the current one waits for approval.
+const mstate = (pid, m) => { const x = db.months[pid + "|" + m]; return x || (isPast(m) ? { sent: nextFirst(m) + " " + db.mailset.hour } : {}); };
+function sum(pid, m) {
+  const l = doneOf(pid).filter(g => g.d.startsWith(m)), avg = f => l.reduce((a, g) => a + f(g), 0) / l.length;
+  return { l, w: l.filter(win).length, p: avg(pts), r: avg(g => g.s[7]), a: avg(g => g.s[8]), best: l.slice().sort((a, b) => pts(b) - pts(a))[0] };
+}
+const rc = s => String(s || "").split(/[,;\s]+/).filter(Boolean);
+const okMail = s => rc(s).every(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+
+// The email exactly as the recipient sees it, in the same full-screen layer as the club presentation.
+function mailView(subj, to, body, btn = "", lang = "el") {
+  $("#sheet").innerHTML = `<div class="sbar"><span>Προεπισκόπηση email. Στο demo δεν στέλνεται πραγματικά.</span><div class="row"><button class="b" type="button" data-act="closeSheet">Κλείσιμο</button>${btn}</div></div><article class="page em"><dl class="eh"><dt>Προς</dt><dd>${esc(to) || "Δεν έχει οριστεί"}</dd><dt>Θέμα</dt><dd>${esc(subj)}</dd></dl><div class="bar"><img src="${LOGO}" alt="Phenom Sports Services"></div><div class="eb" lang="${lang}">${body}</div></article>`;
+  $("#sheet").hidden = false; $("#sheet").scrollTop = 0; $("#sheet button").focus();
+}
+function viewBrief(g) {
+  const b = brief(g), t = db.track[g.pid] || {};
+  mailView("Brief: " + b.title, t.to, `<h2>${esc(b.title)}</h2>${tiles(box(g))}<p>${esc(b.text)}</p><h3>Πρόταση για caption</h3><p class="cap" lang="en">${esc(b.cap)}</p><h3>Φωτογραφία παίκτη</h3><img class="eph" src="${PH.img(P(g.pid))}" alt="">`, g.sent ? "" : `<button class="b pri" type="button" data-act="briefSend" data-id="${g.id}">Αποστολή στον συνεργάτη</button>`);
+}
+function viewMonth(pid, m) {
+  const p = P(pid), t = db.track[pid], x = sum(pid, m), en = t.lang === "en", b = x.best, L = en ? ["Points", "Rebounds", "Assists", "Games", "Wins"] : ["Πόντοι", "Ριμπάουντ", "Ασίστ", "Αγώνες", "Νίκες"], f = n => en ? String(Math.round(n * 10) / 10) : n1(n), s = mstate(pid, m);
+  mailView(`${p.n}, ${en ? MONEN(m) : MON(m)}`, rc(t.rcpt).join(", "), `<h2>${esc(p.n)}</h2><p>${en ? "Monthly report, " + MONEN(m) : "Μηνιαία αναφορά, " + MON(m)}. ${en ? "Averages per game." : "Μέσοι όροι ανά αγώνα."}</p>${tiles([[L[0], f(x.p)], [L[1], f(x.r)], [L[2], f(x.a)], [L[3], x.l.length], [L[4], x.w]])}<h3>${en ? "Best game" : "Καλύτερος αγώνας"}</h3><p>${dt(b.d)}, ${esc(score(b))}. ${en ? lineEn(b) : line(b)}.</p><h3>${en ? "All games" : "Όλοι οι αγώνες"}</h3><table><thead><tr><th>${en ? "Date" : "Ημερομηνία"}</th><th>${en ? "Game" : "Αγώνας"}</th><th class="r">${L[0]}</th><th class="r">${L[1]}</th><th class="r">${L[2]}</th></tr></thead><tbody>${x.l.map(g => `<tr><td class="num">${dt(g.d)}</td><td>${esc(score(g))}</td><td class="r num">${pts(g)}</td><td class="r num">${g.s[7]}</td><td class="r num">${g.s[8]}</td></tr>`).join("")}</tbody></table>`,
+    s.sent || s.ok ? "" : `<button class="b pri" type="button" data-act="mOk" data-id="${pid}" data-m="${m}">Έγκριση</button>`, t.lang);
+}
+function viewLetter(l) {
+  const top = db.games.filter(g => g.done && left(g.d) >= -7 && P(g.pid)).sort((a, b) => pts(b) - pts(a)).slice(0, 3), news = db.news.filter(n => n.pub).slice(0, 3);
+  mailView(l.subj, "Λίστα: " + LISTS[l.list], `<h2>${esc(l.subj)}</h2><p style="white-space:pre-line">${esc(l.text)}</p>${l.perf && top.length ? `<h3>Top performances</h3>${top.map(g => `<div class="perf"><img class="ph" src="${PH.img(P(g.pid))}" alt=""><div><b>${esc(P(g.pid).n)}</b><br>${lineEn(g)}</div></div>`).join("")}` : ""}${news.length ? `<h3>News</h3>${news.map(n => `<p><b>${esc(n.t)}</b><br>${esc(n.x)}</p>`).join("")}` : ""}<p class="sub uns">You receive this email because you signed up for news from Phenom Sports Services. Unsubscribe</p>`, l.sent ? "" : `<button class="b pri" type="button" data-act="letterSend" data-id="${l.id}">Αποστολή</button>`, "en");
+}
+const needTo = pid => { const t = db.track[pid]; if (t?.to) return true; toast("Όρισε πρώτα email συνεργάτη στις ρυθμίσεις του παίκτη."); return false; };
+
+Object.assign(V, {
+  games() {
+    const ok = g => P(g.pid), next = db.games.filter(g => !g.done && ok(g) && db.track[g.pid]?.on).sort((a, b) => a.d + a.time < b.d + b.time ? -1 : 1), done = db.games.filter(g => g.done && ok(g)).sort((a, b) => !!a.sent - !!b.sent || (a.d + a.time < b.d + b.time ? 1 : -1));
+    const card = g => { const b = brief(g), p = P(g.pid);
+      return `<section class="box ${g.sent ? "" : "unread"}"><div class="bh"><img class="ph" src="${PH.img(p)}" alt=""><div class="g"><h3>${esc(b.title)}</h3><span class="sub">${dt(g.d)}, ${link(p)}${smp(p)}</span></div>${g.sent ? pill("Στάλθηκε " + stamp(g.sent), "grn") : pill("Περιμένει έλεγχο", "amb")}</div><p class="bt">${esc(b.text)}</p><div class="row"><button class="b sm" type="button" data-act="briefView" data-id="${g.id}">Προεπισκόπηση email</button><button class="b sm" type="button" data-act="briefCopy" data-id="${g.id}">Αντιγραφή caption</button><button class="b sm" type="button" data-act="briefEdit" data-id="${g.id}">Επεξεργασία</button>${g.sent ? "" : `<button class="b sm pri" type="button" data-act="briefSend" data-id="${g.id}">Αποστολή στον συνεργάτη</button>`}</div></section>`; };
+    return head("Briefs αγώνων", "Μόλις τελειώσει ένας αγώνας, το σύστημα παίρνει τα στατιστικά, γράφει το brief και το στέλνει στον συνεργάτη που φτιάχνει τα post.") + DEMO +
+      `<div class="two"><section class="box"><h2>Αγώνες που έρχονται</h2>${next.length ? `<ul class="list">${next.map(g => `<li><div class="g">${link(P(g.pid))}${smp(P(g.pid))}<small>${esc(g.home ? teamOf(g) + " - " + g.opp : g.opp + " - " + teamOf(g))}, ${when(g.d)} στις ${g.time}</small></div><button class="b sm" type="button" data-act="${db.track[g.pid].src === "sheet" ? "gameSheet" : "gameEnd"}" data-id="${g.id}">${db.track[g.pid].src === "sheet" ? "Δοκιμή με φύλλο αγώνα" : "Δοκιμή: τέλος αγώνα"}</button></li>`).join("")}</ul>` : '<p class="none">Δεν υπάρχουν άλλοι αγώνες στο demo. Η «Επαναφορά demo» στο μενού τους ξαναφέρνει.</p>'}</section>
+      <section class="box"><div class="hh"><h2>Ποιους παρακολουθούμε</h2><button class="b sm" type="button" data-act="track">Προσθήκη παίκτη</button></div><ul class="list">${Object.entries(db.track).filter(([id]) => P(id)).map(([id, t]) => `<li><div class="g">${link(P(id))}<small>${t.on ? SRC[t.src] : "Σε παύση"}${P(id).league ? ", " + esc(P(id).league) : ""}</small></div><button class="b sm" type="button" data-act="track" data-id="${esc(id)}">Ρυθμίσεις</button></li>`).join("")}</ul></section></div>
+      <h2 class="sec">Briefs</h2>${done.map(card).join("") || empty("Κανένα brief ακόμα.")}`;
+  },
+  mail() {
+    const tabs = [["month", "Μηνιαία ανά παίκτη"], ["letter", "Newsletter"]];
+    return head("Email με Brevo", "Τα briefs του μήνα γίνονται ένα email για κάθε παίκτη. Από εδώ φεύγει και το newsletter.") + DEMO +
+      `<div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === mtab}" data-act="mtab" data-t="${k}">${n}</button>`).join("")}</div><div role="tabpanel">${mtab === "month" ? monthly() : letters()}</div>`;
+  }
+});
+function monthly() {
+  const ms = monthsOf(); if (!ms.includes(msel)) msel = ms[0] || "";
+  const ids = Object.keys(db.track).filter(id => P(id) && sum(id, msel).l.length), set = db.mailset;
+  const state = (id, s) => s.sent ? pill("Στάλθηκε " + dt(s.sent.slice(0, 10)), "grn") : !rc(db.track[id].rcpt).length ? pill("Λείπουν παραλήπτες", "red") : s.ok || !set.check ? pill("Φεύγει " + dt(nextFirst(msel)), "teal") : pill("Περιμένει έγκριση", "amb");
+  const wait = ids.filter(id => { const s = mstate(id, msel); return !s.sent && !s.ok && rc(db.track[id].rcpt).length; });
+  return `<section class="box"><h2>Αυτόματη αποστολή</h2><div class="row" style="gap:20px"><label class="row">Την 1η κάθε μήνα στις <input type="time" data-act="mHour" value="${esc(set.hour)}" style="width:120px"></label><label class="sw"><input type="checkbox" data-act="mCheck" ${set.check ? "checked" : ""}>Να ζητάει έγκριση πριν φύγουν</label></div></section>
+    <div class="filters" style="margin-top:18px"><select data-act="mSel" aria-label="Μήνας">${opts(ms.map(m => [m, MON(m)]), msel)}</select>${wait.length > 1 && set.check ? `<button class="b pri" type="button" data-act="mAll">Έγκριση όλων (${wait.length})</button>` : ""}</div>
+    ${ids.length ? `<div class="tw cards"><table><thead><tr><th>Παίκτης</th><th class="r">Αγώνες</th><th class="r">Πόντοι</th><th class="r">Ριμπ.</th><th class="r">Ασίστ</th><th>Παραλήπτες</th><th>Κατάσταση</th><th><span class="vh">Ενέργειες</span></th></tr></thead><tbody>${ids.map(id => { const x = sum(id, msel), s = mstate(id, msel), t = db.track[id]; return `<tr><td class="wc"><div class="who">${link(P(id))}${smp(P(id))}</div></td><td class="r num hm">${x.l.length}</td><td class="r num hm">${n1(x.p)}</td><td class="r num hm">${n1(x.r)}</td><td class="r num hm">${n1(x.a)}</td><td class="hm">${rc(t.rcpt).map(esc).join("<br>")}</td><td>${state(id, s)}</td><td class="acts"><div class="row" style="flex-wrap:nowrap"><button class="b sm" type="button" data-act="mView" data-id="${esc(id)}" data-m="${msel}">Προεπισκόπηση</button><button class="b sm" type="button" data-act="track" data-id="${esc(id)}">Παραλήπτες</button></div></td></tr>`; }).join("")}</tbody></table></div><p class="sub" style="margin-top:10px">Μέσοι όροι ανά αγώνα. Όποιος δεν έπαιξε μέσα στον μήνα δεν παίρνει email.</p>` : empty("Δεν υπάρχουν αγώνες ακόμα.")}`;
+}
+function letters() {
+  return `<div class="row" style="margin-bottom:14px"><button class="b pri" type="button" data-act="letter">Νέο newsletter</button></div>${db.letters.map(l => `<section class="box"><div class="hh" style="margin:0"><h2>${esc(l.subj)}</h2>${l.sent ? pill("Στάλθηκε " + stamp(l.sent), "grn") : pill("Πρόχειρο")}</div><span class="sub">Λίστα: ${LISTS[l.list]}</span><p class="msg">${esc(l.text)}</p><div class="row"><button class="b" type="button" data-act="letterView" data-id="${l.id}">Προεπισκόπηση</button>${l.sent ? "" : `<button class="b" type="button" data-act="letter" data-id="${l.id}">Επεξεργασία</button>`}<button class="b del" type="button" data-act="delLetter" data-id="${l.id}">Διαγραφή</button></div></section>`).join("") || empty("Κανένα newsletter ακόμα.")}<p class="sub" style="margin-top:14px">Οι λίστες και οι διαγραφές συνδρομητών κρατιούνται στο Brevo. Στο newsletter μπαίνουν μόνα τους οι καλύτερες εμφανίσεις της εβδομάδας και τα δημοσιευμένα νέα.</p>`;
+}
+
 /* ---------- tabs in a player's file ---------- */
 const PT = {
   info: p => `<div data-auto="player" data-id="${p.id}"><section class="box"><h2>Στο site</h2><div class="grid">${F("n", "Όνομα", p.n)}${F("g", "Κατηγορία", p.g, { list: opts(Object.entries(GR), p.g) })}${F("pos", "Θέση", p.pos, { list: opts([["", "Δεν ορίστηκε"], ...["PG", "SG", "SF", "PF", "C", "Head coach", "Assistant coach"].map(x => [x, x])], p.pos) })}${F("ht", "Ύψος (εκ.)", p.ht, { type: "number" })}${F("born", "Γέννηση", p.born, { type: "date", hint: "Στο site φαίνεται μόνο το έτος" })}${F("nat", "Εθνικότητα στα αγγλικά", p.nat)}${F("team", "Ομάδα", p.team)}${F("video", "Βίντεο highlights (link)", p.video, { type: "url" })}${F("ig", "Instagram (link)", p.ig, { type: "url" })}${F("bio", "Περιγραφή στα αγγλικά", p.bio, { type: "area", wide: 1 })}</div></section>
@@ -156,6 +251,9 @@ const PT = {
 
   offers: p => { const l = db.offers.filter(o => o.pid === p.id);
     return `<section class="box"><div class="hh"><h2>Προτάσεις ομάδων</h2><button class="b sm" type="button" data-act="offer" data-pid="${p.id}">Νέα πρόταση</button></div>${l.length ? `<ul class="list">${l.map(o => `<li><div class="g"><b>${esc(o.club)}</b><small>${esc([o.league, o.note].filter(Boolean).join(". "))}</small></div><strong class="num">${eur(o.amt)}</strong>${pill(STAGE[o.stage], o.stage === 3 ? "grn" : o.stage === 4 ? "" : "teal")}<button class="b sm" type="button" data-act="offer" data-id="${o.id}">Άνοιγμα</button></li>`).join("")}</ul>` : '<p class="none">Καμία πρόταση ακόμα.</p>'}</section>`; },
+
+  games: p => { const l = doneOf(p.id);
+    return `<section class="box"><div class="hh"><h2>Αγώνες</h2><button class="b sm" type="button" data-act="track" data-id="${p.id}">Ρυθμίσεις παρακολούθησης</button></div>${l.length ? `<ul class="list">${l.map(g => `<li><div class="g"><b>${line(g)}</b><small>${dt(g.d)}, ${esc(score(g))}</small></div><button class="b sm" type="button" data-act="briefView" data-id="${g.id}">Brief</button></li>`).join("")}</ul>` : '<p class="none">Δεν έχει καταγραφεί αγώνας.</p>'}</section>`; },
 
   notes: p => `<section class="box"><h2>Σημειώσεις</h2><form data-form="note" data-id="${p.id}" style="margin-bottom:18px"><textarea name="t" required aria-label="Νέα σημείωση" placeholder="Τι είπατε, τι θέλει, τι μένει να γίνει"></textarea><button class="b" style="margin-top:8px">Προσθήκη σημείωσης</button></form><ul class="list">${p.notes.map((n, i) => `<li><div class="g"><small>${dt(n.d)}</small><span style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.t)}</span></div><button class="b sm del" type="button" data-act="delNote" data-id="${p.id}" data-i="${i}">Διαγραφή</button></li>`).join("")}</ul></section>`
 };
@@ -243,7 +341,7 @@ const A = {
       tab = "info"; location.hash = "player/" + p.id; save("Δημιουργήθηκε. Δεν φαίνεται ακόμα στο site.");
     }, { ok: "Δημιουργία" });
   },
-  delPlayer(b) { const p = P(b.dataset.id); ask(`Διαγραφή: ${esc(p.n)}`, "Σβήνεται ο φάκελος μαζί με τις προτάσεις και τις προμήθειές του. Αν θέλεις μόνο να μη φαίνεται στο site, κλείσε τον διακόπτη «Φαίνεται στο site».", () => { drop("players", p.id); ["offers", "pays"].forEach(k => db[k] = db[k].filter(x => x.pid !== p.id)); save("Διαγράφηκε"); location.hash = "players"; }); },
+  delPlayer(b) { const p = P(b.dataset.id); ask(`Διαγραφή: ${esc(p.n)}`, "Σβήνεται ο φάκελος μαζί με τις προτάσεις και τις προμήθειές του. Αν θέλεις μόνο να μη φαίνεται στο site, κλείσε τον διακόπτη «Φαίνεται στο site».", () => { drop("players", p.id); delete db.track[p.id]; ["offers", "pays", "games"].forEach(k => db[k] = db[k].filter(x => x.pid !== p.id)); save("Διαγράφηκε"); location.hash = "players"; }); },
   sheet(b) { sheet([b.dataset.id]); },
   closeSheet() { $("#sheet").hidden = true; },
   print() { window.print(); },
@@ -303,6 +401,51 @@ const A = {
   },
   pub(b) { const n = by("news", b.dataset.id); n.pub = !n.pub; save(n.pub ? "Δημοσιεύτηκε στο site" : "Αποσύρθηκε από το site"); render(1); },
   delNews(b) { ask("Διαγραφή ανακοίνωσης", "Αν είναι δημοσιευμένη, σβήνεται και από το site.", () => gone("news", b.dataset.id)); },
+  gameEnd(b) {
+    const g = by("games", b.dataset.id); if (!needTo(g.pid)) return;
+    Object.assign(g, { done: true, d: day(0), sent: now() }); save("Το brief είναι έτοιμο"); render(1);
+    const steps = [`Τελικό σκορ: ${score(g)}`, `Στατιστικά: ${line(g)}`, "Γράφτηκε το brief και η πρόταση για caption", `Email προς ${db.track[g.pid].to} (προσομοίωση)`];
+    dlg("Τέλος αγώνα", `<ol class="steps w">${steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`, () => { setTimeout(() => viewBrief(g)); }, { ok: "Δες το brief", text: "Έτσι θα τρέχει μόνο του, χωρίς να πατάει κανείς κάτι." });
+    $$(".steps li").forEach((li, i) => setTimeout(() => li.classList.add("on"), 350 + i * 650));
+  },
+  gameSheet(b) {
+    const g = by("games", b.dataset.id);
+    dlg("Στατιστικά από φύλλο αγώνα", F("us", "Σκορ, " + esc(teamOf(g)), g.us, { type: "number" }) + F("them", "Σκορ, " + esc(g.opp), g.them, { type: "number" }) + STAT.map((n, i) => F("s" + i, n, g.s[i], { type: "number" })).join(""), v => {
+      const s = STAT.map((_, i) => v["s" + i]), all = [...s, v.us, v.them];
+      if (all.some(x => !Number.isInteger(x) || x < 0)) return "Συμπλήρωσε όλα τα πεδία με ακέραιους αριθμούς.";
+      if ([1, 3, 5].some(i => s[i] > s[i + 1])) return "Τα εύστοχα δεν μπορεί να είναι περισσότερα από το σύνολο.";
+      if (v.us === v.them) return "Ο αγώνας δεν μπορεί να λήξει ισόπαλος.";
+      if (s[1] * 2 + s[3] * 3 + s[5] > v.us) return "Ο παίκτης έχει περισσότερους πόντους από την ομάδα του.";
+      Object.assign(g, { s, us: v.us, them: v.them, done: true, d: day(0) }); save("Το brief είναι έτοιμο για έλεγχο"); render(1);
+    }, { ok: "Σωστά, φτιάξε brief", text: "Για λίγκες χωρίς αυτόματα στατιστικά: ανεβαίνει φωτογραφία ή PDF, το AI διαβάζει τους αριθμούς και εσύ τους ελέγχεις. Εδώ είναι συμπληρωμένοι από δείγμα." });
+  },
+  briefView(b) { viewBrief(by("games", b.dataset.id)); },
+  briefSend(b) { const g = by("games", b.dataset.id); if (!needTo(g.pid)) return; g.sent = now(); $("#sheet").hidden = true; save("Σημειώθηκε ως σταλμένο (προσομοίωση)"); render(1); },
+  briefCopy(b) { const c = brief(by("games", b.dataset.id)).cap; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => toast("Αντιγράφηκε το caption"), () => toast("Δεν αντιγράφηκε. Πάρε το από την προεπισκόπηση.")); },
+  briefEdit(b) { const g = by("games", b.dataset.id), x = brief(g); dlg("Επεξεργασία brief", F("title", "Τίτλος", x.title, { wide: 1 }) + F("text", "Κείμενο", x.text, { type: "area", wide: 1 }) + F("cap", "Caption για Instagram", x.cap, { type: "area", wide: 1 }), v => { ["title", "text", "cap"].forEach(k => { if (v[k] !== x[k]) g[k] = v[k]; }); save(); render(1); }, { text: "Αν αδειάσεις ένα πεδίο, ξαναγράφεται αυτόματα από τα στατιστικά." }); },
+  track(b) {
+    const id = b.dataset.id, t = db.track[id] || { on: true, src: "api", to: "designer@example.com", rcpt: "", lang: "el" };
+    dlg(id ? `Παρακολούθηση: ${esc(P(id).n)}` : "Προσθήκη παίκτη", (id ? "" : F("pid", "Παίκτης", "", { list: '<option value="">Διάλεξε</option>' + opts(db.players.filter(p => p.g !== "coaches" && !db.track[p.id]).map(p => [p.id, p.n + (p.sample ? " (δείγμα)" : "")])), wide: 1 })) + F("on", "Κατάσταση", "", { list: opts([["1", "Ενεργή"], ["", "Σε παύση"]], t.on ? "1" : "") }) + F("src", "Στατιστικά", "", { list: opts(Object.entries(SRC), t.src) }) + F("to", "Email συνεργάτη για τα post", t.to, { wide: 1 }) + F("rcpt", "Παραλήπτες μηνιαίου email", t.rcpt, { type: "area", wide: 1, hint: "Χώρισέ τους με κόμμα" }) + F("lang", "Γλώσσα μηνιαίου email", "", { list: opts([["el", "Ελληνικά"], ["en", "Αγγλικά"]], t.lang) }), v => {
+      const pid = id || v.pid; if (!pid) return "Διάλεξε παίκτη.";
+      if (!okMail(v.to) || rc(v.to).length > 1) return "Το email του συνεργάτη δεν είναι σωστό.";
+      if (!okMail(v.rcpt)) return "Κάποιο email παραλήπτη δεν είναι σωστό.";
+      db.track[pid] = { on: !!v.on, src: v.src, to: v.to, rcpt: rc(v.rcpt).join(", "), lang: v.lang }; save(); render(1);
+    }, db.track[id] ? { del: () => { delete db.track[id]; save("Σταμάτησε η παρακολούθηση"); render(1); } } : {});
+  },
+  mtab(b) { mtab = b.dataset.t; render(1); $(`[data-t="${mtab}"]`).focus({ preventScroll: true }); },
+  mView(b) { viewMonth(b.dataset.id, b.dataset.m); },
+  mOk(b) { const { id, m } = b.dataset; if (!rc(db.track[id].rcpt).length) return toast("Όρισε πρώτα παραλήπτες."); db.months[id + "|" + m] = { ok: true }; $("#sheet").hidden = true; save("Εγκρίθηκε. Φεύγει " + dt(nextFirst(m))); render(1); },
+  mAll() { Object.keys(db.track).forEach(id => { const s = mstate(id, msel); if (P(id) && sum(id, msel).l.length && !s.sent && rc(db.track[id].rcpt).length) db.months[id + "|" + msel] = { ok: true }; }); save("Εγκρίθηκαν. Φεύγουν " + dt(nextFirst(msel))); render(1); },
+  letter(b) {
+    const l = by("letters", b.dataset.id) || { subj: "", list: "clubs", text: "", perf: true }, isNew = !l.id;
+    dlg(isNew ? "Νέο newsletter" : "Newsletter", F("subj", "Θέμα στα αγγλικά", l.subj, { wide: 1 }) + F("list", "Λίστα", "", { list: opts(Object.entries(LISTS), l.list) }) + F("perf", "Καλύτερες εμφανίσεις εβδομάδας", "", { list: opts([["1", "Ναι"], ["", "Όχι"]], l.perf ? "1" : "") }) + F("text", "Εισαγωγή στα αγγλικά", l.text, { type: "area", wide: 1 }), v => {
+      if (!v.subj) return "Γράψε θέμα."; v.perf = !!v.perf;
+      if (isNew) db.letters.unshift({ ...v, id: uid("l"), sent: "" }); else Object.assign(l, v); save(isNew ? "Αποθηκεύτηκε ως πρόχειρο" : ""); render(1);
+    });
+  },
+  letterView(b) { viewLetter(by("letters", b.dataset.id)); },
+  letterSend(b) { by("letters", b.dataset.id).sent = now(); $("#sheet").hidden = true; save("Σημειώθηκε ως σταλμένο (προσομοίωση)"); render(1); },
+  delLetter(b) { ask("Διαγραφή newsletter", "Σβήνεται από τη λίστα.", () => gone("letters", b.dataset.id)); },
   backup() { download(`phenom-${day(0)}.json`, JSON.stringify(db, null, 1), "application/json"); },
   csv() {
     const c = v => { v = String(v ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
@@ -325,6 +468,9 @@ document.addEventListener("change", e => {
   const t = e.target, act = t.dataset.act;
   if (act === "vis") { P(t.dataset.id).vis = t.checked; return save(t.checked ? "Φαίνεται στο site" : "Κρύφτηκε από το site"); }
   if (act === "task") { by("tasks", t.dataset.id).done = t.checked; save(); return render(1); }
+  if (act === "mSel") { msel = t.value; return render(1); }
+  if (act === "mCheck") { db.mailset.check = t.checked; save(); return render(1); }
+  if (act === "mHour") { if (t.value) { db.mailset.hour = t.value; save(); } return; }
   if (act === "stage") return stage(by("offers", t.dataset.id), +t.value);
   if (t.dataset.flt) { flt[t.dataset.flt] = t.value; $("#plist").innerHTML = plist(); return; }
   if (t.matches("[data-photo]")) return photo(t);

@@ -103,7 +103,7 @@ details.box[open]>summary{margin-bottom:14px}
 /* players */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .filters select,.filters input[type=search]{width:auto;min-width:170px}
-.tw{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto}
+.tw{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-weight:650;font-size:13px;color:var(--mut);padding:11px 14px;white-space:nowrap}
 td{padding:9px 14px;border-top:1px solid var(--line)}
@@ -173,6 +173,29 @@ tbody tr:hover{background:#f6f9f9}
 .page .st div{padding:12px 0;color:var(--mut);font-size:13px}
 .page .st b{display:block;color:var(--ink);font:800 28px/1.1 var(--f);font-variant-numeric:tabular-nums}
 .page .bio{grid-column:1/-1;max-width:68ch;white-space:pre-line}
+
+/* game briefs, emails */
+.demo{background:var(--ambt);color:var(--amb);font-weight:650;border-radius:8px;padding:10px 14px;margin-bottom:18px}
+.bh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bh .g{flex:1 1 260px;min-width:0}
+.bt{margin:12px 0 14px;max-width:80ch}
+.bx{display:flex;flex-wrap:wrap;gap:12px 26px;margin:18px 0;padding-top:14px;border-top:3px solid var(--bright)}
+.bx div{color:var(--mut);font-size:13px}
+.bx b{display:block;color:var(--ink);font:800 26px/1.1 var(--f);font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;display:grid;gap:10px}
+.steps li{padding:10px 12px;border-radius:6px;background:#eef2f2;color:var(--mut);opacity:.35;transition:opacity .25s}
+.steps li.on{opacity:1;background:var(--grnt);color:var(--grn);font-weight:650}
+.page.em{max-width:640px}
+.em .eh{padding:16px 28px;gap:4px 14px}
+.em .eb{padding:26px 28px}
+.em .eb h2{font:800 22px/1.25 var(--f);text-transform:none;margin-bottom:8px}
+.em .eb h3{margin:22px 0 6px}
+.em .cap{white-space:pre-line;background:var(--bg);border-radius:6px;padding:12px 14px}
+.em .eph{width:150px;border-radius:6px;display:block}
+.em .eb table{font-size:14px}
+.em .eb th,.em .eb td{padding:8px 8px 8px 0}
+.em .perf{display:flex;gap:12px;align-items:center;margin-top:10px}
+.em .uns{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 
 @media(max-width:1080px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
