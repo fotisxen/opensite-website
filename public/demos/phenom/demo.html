@@ -165,6 +165,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .mbox .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 @media(max-width:700px){.mbox{grid-template-columns:1fr}.mbox img{max-width:280px;margin:0 auto}}
 
+/* news */
+.news{background:var(--bg2)}.news[hidden]{display:none}
+#newsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.news article{padding:24px;background:var(--bg);box-shadow:inset 0 3px 0 var(--teal)}
+.news time{font:700 12px/1 var(--m);color:var(--teal)}
+.news h3{font:900 italic 26px/1 var(--f);font-stretch:112%;text-transform:uppercase;margin:12px 0 10px;overflow-wrap:anywhere}
+.news p{color:#a9bfc0}
+.card .av{position:absolute;left:8px;top:8px;z-index:2;background:var(--hot);color:#140702;font:800 10px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
+.pstats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.pstats div{font:700 11px/1.2 var(--m);color:var(--muted);text-transform:uppercase}.pstats b{display:block;font:700 26px/1.1 var(--m);color:var(--teal2)}
+
 /* contact */
 .contact{background:linear-gradient(180deg,var(--bg),#06191b)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:60px;align-items:start}
@@ -224,9 +234,9 @@ footer a{text-decoration:underline}
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker">FIBA licensed basketball agency · Thessaloniki · since 2020</span>
-      <h1 class="big">Game<br><span class="o">changers.</span><span class="tag">#be<b>PHENOM</b><span>enal</span></span></h1>
-      <p class="lead">We represent players and coaches across Greece and Europe. From the first contract to the day after the last game. Take a shot first →</p>
+      <span class="kicker" data-site="kicker"></span>
+      <h1 class="big"><span data-site="h1">Game</span><br><span class="o" data-site="h2">changers.</span><span class="tag">#be<b>PHENOM</b><span>enal</span></span></h1>
+      <p class="lead" data-site="lead">We represent players and coaches across Greece and Europe. From the first contract to the day after the last game. Take a shot first →</p>
       <div class="cta"><a class="btn" href="#roster">Meet the roster</a><a class="btn ghost" href="#play">Run the play</a></div>
     </div>
     <div class="court" id="court">
@@ -245,8 +255,8 @@ footer a{text-decoration:underline}
     <span class="kicker">The scoreboard</span>
     <h2 class="big" style="margin:16px 0 40px">By the <span class="t">numbers</span></h2>
     <div class="board" id="board">
-      <div class="cell t"><small>Players</small><b data-to="64">0</b></div>
-      <div class="cell t"><small>Coaches</small><b data-to="7">0</b></div>
+      <div class="cell t"><small>Players</small><b id="nPlayers" data-to="64">0</b></div>
+      <div class="cell t"><small>Coaches</small><b id="nCoaches" data-to="7">0</b></div>
       <div class="cell"><small>Services</small><b data-to="8">0</b></div>
       <div class="cell"><small>Est.</small><b data-to="2020">0</b></div>
     </div>
@@ -309,6 +319,10 @@ footer a{text-decoration:underline}
   <div class="mbox" id="mbox"></div>
 </div>
 
+<section class="news" id="news" hidden>
+  <div class="wrap"><span class="kicker">Latest</span><h2 class="big" style="margin:16px 0 34px">Fresh <span class="t">ink</span></h2><div id="newsList"></div></div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
@@ -316,9 +330,9 @@ footer a{text-decoration:underline}
       <h2 class="big" style="margin-top:16px">Call a <span class="t">timeout</span></h2>
       <p class="lead">Player, coach, club or brand? Tell us who you are and what you need. We'll get back to you.</p>
       <div class="meta">
-        <div><b>Office</b>Palaiologon 4, 57001 Thermi, Thessaloniki, Greece</div>
-        <div class="ph" data-note="Τηλέφωνο & email"><b>Phone · Email</b>+30 … · info@…</div>
-        <div><b>Follow</b><div class="socials"><a href="https://www.instagram.com/phenom_sports_services/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Phenom-Sports-Services-100538754901573/" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/Phenom_Agency" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.youtube.com/channel/UChjUc5V5wjHsEHDuiixTYMQ" target="_blank" rel="noopener">YouTube</a></div></div>
+        <div><b>Office</b><span data-site="office"></span></div>
+        <div class="ph" id="sitePhone" data-note="Τηλέφωνο & email: συμπληρώνονται από τη διαχείριση"><b>Phone · Email</b>+30 … · info@…</div>
+        <div><b>Follow</b><div class="socials" id="socials"></div></div>
       </div>
     </div>
     <form class="clip" id="clip" onsubmit="return false">
@@ -332,23 +346,35 @@ footer a{text-decoration:underline}
         </div>
         <label for="cm">Message</label>
         <textarea id="cm"></textarea>
+        <p id="cerr" role="alert" style="color:#b3261e;font-weight:700;font-size:14px;margin-top:10px"></p>
         <button class="btn" type="button" id="csend">Blow the whistle</button>
       </div>
-      <div class="sent" id="sent"><span class="whistle">📣</span><h3 style="margin-top:14px">Timeout called!</h3><p style="color:#4d5b5e;margin-top:8px">This is a demo, so nothing was sent. On the real site your message goes straight to the Phenom team.</p></div>
+      <div class="sent" id="sent"><span class="whistle">📣</span><h3 style="margin-top:14px">Timeout called!</h3><p style="color:#4d5b5e;margin-top:8px">This is a demo, so no email was sent. The message is now in the admin panel, under Messages.</p></div>
     </form>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© Phenom Sports Services · #bePHENOMenal</span><span>Demo by <a href="https://opensite.gr">OpenSite</a></span></div></footer>
+<footer><div class="wrap"><span>© Phenom Sports Services · #bePHENOMenal</span><span><a href="admin.html">Admin</a> · Demo by <a href="https://opensite.gr">OpenSite</a></span></div></footer>
 <button class="notes-toggle" id="notesToggle" type="button">Notes</button>
 
+<script src="ph-data.js?v=1"></script>
 <script>
+const DB = PH.load(), SITE = DB.site, GROUPS = PH.GROUPS, FIVE = SITE.people, PLAY = SITE.services, esc = PH.esc;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const html = document.documentElement, fine = matchMedia("(pointer:fine)").matches;
 $("#notesToggle").addEventListener("click", () => { const on = html.classList.toggle("notes"); try { localStorage.setItem("ph-notes", on ? "on" : "off"); } catch (e) {} });
 addEventListener("scroll", () => $("#nav").classList.toggle("solid", scrollY > 40), { passive: true });
 
+/* texts from the admin */
+["kicker", "h1", "h2", "lead", "office"].forEach(k => { const e = $(`[data-site="${k}"]`); if (e) e.textContent = SITE[k]; });
+if (SITE.phone || SITE.email) { const c = $("#sitePhone"); c.classList.remove("ph"); c.innerHTML = `<b>Phone · Email</b>${[SITE.phone && `<a href="tel:${esc(SITE.phone.replace(/[^+\d]/g, ""))}">${esc(SITE.phone)}</a>`, SITE.email && `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`].filter(Boolean).join(" · ")}`; }
+$("#socials").innerHTML = [["ig", "Instagram"], ["fb", "Facebook"], ["tw", "X / Twitter"], ["yt", "YouTube"]].filter(([k]) => PH.url(SITE[k])).map(([k, n]) => `<a href="${esc(SITE[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+{ const a = DB.players.filter(p => p.vis); $("#nPlayers").dataset.to = a.filter(p => p.g !== "coaches").length; $("#nCoaches").dataset.to = a.filter(p => p.g === "coaches").length; }
+{ const n = DB.news.filter(x => x.pub).slice(0, 3); if (n.length) { $("#news").hidden = false; $("#newsList").innerHTML = n.map(x => `<article><time>${esc(x.d.split("-").reverse().join("/"))}</time><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></article>`).join(""); } }
+addEventListener("storage", e => { if (e.key === PH.KEY) location.reload(); });
+
 /* overture: 24-second shot clock runs out */
+if (!SITE.intro) { html.classList.add("seen"); }
 if (!html.classList.contains("seen")) {
   let n = 24; const ov = $("#ov");
   const t = setInterval(() => { n--; $("#ovClock").textContent = n; if (n <= 0) { clearInterval(t); ov.classList.add("buzz"); setTimeout(() => ov.remove(), 2600); } }, 38);
@@ -466,43 +492,26 @@ $("#marq").innerHTML = Array(2).fill(["#bePHENOMenal", "Contract negotiation", "
 new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); $$("#board b").forEach(b => { const to = +b.dataset.to, from = to > 100 ? 1990 : 0, t0 = performance.now(); (function tick(t) { const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); })(t0); }); }, { threshold: .4 }).observe($("#board"));
 
 /* ---------- starting five ---------- */
-const FIVE = [
-  { pos: "PG", x: 50, y: 82, ini: "AP", name: "Alex Papasiopis", role: "Co-founder", lic: "FIBA Licence No. 202000124", facts: ["Law · Aristotle University", "Ex semi-pro player", "Agent since 2010"], bio: ["Graduated from the Law School of the Aristotle University of Thessaloniki in 2004 and has been involved in basketball for 20 years, playing semi-professionally in Greece until 2010.", "Sports journalist for 5 years and GM at ICBS B.C. (A2) for 3. Holder of the official Greek Basketball Federation Agents Licence since 2010, he started at Sfera Sports Group before founding Phenom with Nick Chaitoglou in 2020. He has signed American, European and other players across Greece and Europe."] },
-  { pos: "SG", x: 21, y: 52, ini: "NC", name: "Nick Chaitoglou", role: "Co-founder", lic: "", facts: ["Anatolia College · ULV", "U18 National Champion", "Ex VP SAAK Anatolia"], bio: ["Graduated from Anatolia College of Thessaloniki and holds a Business Administration degree from ULV.", "U18 National Champion with Iraklis B.C. in 1995, semi-pro until 2008. From 2015 to 2020 he was VP of Basketball Operations at SAAK Anatolia B.C., leading the club to a title and promotion to the Greek A2, before launching Phenom in 2020."] },
-  { pos: "SF", x: 79, y: 52, ini: "ZC", name: "Zois Christou", role: "Agent", lic: "FIBA Licence No. 201800434", facts: ["Physical Education · Athens", "Ex Greece Deaf NT assistant", "FIBA agent since 2018"], bio: ["Graduated in Physical Education and Sport Science in Athens, with a postgraduate degree in Special Education.", "Assistant coach of the Greek National Deaf Basketball teams: European champions with the Women in 2016 and 4th at the Deaflympics with the Men (2013, 2017). FIBA agent since February 2018, at Phenom since 2020."] },
-  { pos: "PF", x: 30, y: 24, ini: "AL", name: "Alexandra Liaga", role: "Head of Legal Services", lic: "", facts: ["LLM International Law", "Member of the BAR since 2004", "Certified Mediator"], bio: ["Law School graduate of the Aristotle University of Thessaloniki with an LLM in International Law from the same university.", "Member of the BAR since 2004 and a certified Mediator in civil and commercial cases. Fluent in Greek, English, French, Italian and German."] },
-  { pos: "C", x: 70, y: 24, ini: "FT", name: "Fotis Triantafillidis", role: "Media & Communications Coordinator", lic: "", facts: ["20 years semi-pro", "Ex Team Manager SAAK Anatolia", "Title in B division"], bio: ["Born in Thessaloniki. Semi-professional player for 20 years, then Team Manager of SAAK Anatolia B.C., winning the B division title.", "Joined Phenom in 2020 to run media and communications."] }
-];
 (() => {
   const J = $("#jerseys");
-  J.innerHTML = FIVE.map((p, i) => `<button class="jersey" type="button" data-i="${i}" style="left:${p.x}%;top:${p.y}%"><svg viewBox="0 0 100 100"><path class="shirt" d="M30 8 Q50 22 70 8 L92 18 L84 44 L76 40 L76 94 L24 94 L24 40 L16 44 L8 18Z"/><text class="num" x="50" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-style="italic" font-size="28" fill="#5fe3e0">${p.ini}</text></svg><small>${p.pos} · ${p.name.split(" ")[0]}</small></button>`).join("");
+  J.innerHTML = FIVE.map((p, i) => `<button class="jersey" type="button" data-i="${i}" style="left:${p.x}%;top:${p.y}%"><svg viewBox="0 0 100 100"><path class="shirt" d="M30 8 Q50 22 70 8 L92 18 L84 44 L76 40 L76 94 L24 94 L24 40 L16 44 L8 18Z"/><text class="num" x="50" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-style="italic" font-size="28" fill="#5fe3e0">${esc(p.ini)}</text></svg><small>${p.pos} · ${esc(p.name.split(" ")[0])}</small></button>`).join("");
   function show(i) {
     const p = FIVE[i];
     $$(".jersey").forEach((j, k) => j.classList.toggle("on", k === i));
-    $("#bio").innerHTML = `<div class="fadein"><span class="role">${p.pos} · ${p.role}</span><h3>${p.name}</h3>${p.lic ? `<span class="lic">${p.lic}</span>` : ""}${p.bio.map(t => `<p>${t}</p>`).join("")}<div class="facts">${p.facts.map(f => `<span>${f}</span>`).join("")}</div></div>`;
+    $("#bio").innerHTML = `<div class="fadein"><span class="role">${p.pos} · ${esc(p.role)}</span><h3>${esc(p.name)}</h3>${p.lic ? `<span class="lic">${esc(p.lic)}</span>` : ""}${p.bio.map(t => `<p>${esc(t)}</p>`).join("")}<div class="facts">${p.facts.map(f => `<span>${esc(f)}</span>`).join("")}</div></div>`;
   }
   J.addEventListener("click", e => { const b = e.target.closest(".jersey"); if (b) show(+b.dataset.i); });
   show(0);
 })();
 
 /* ---------- the play (services) ---------- */
-const PLAY = [
-  { t: "Player representation", d: "We represent players and coaches with one goal: the right team, at the right moment, on the right terms.", ph: true, path: "M250 400 L250 300" },
-  { t: "Scouting & placement", d: "We study every market, follow the clubs and match each client with the team and role that fits.", ph: true, path: "M90 300 Q120 200 170 150" },
-  { t: "Contract negotiation", d: "We negotiate and draft contracts between our clients and basketball clubs. The most obvious is sometimes the most difficult. We pursue every possible benefit so our clients get the best possible deal. In some cases, maybe even the impossible one!", path: "M410 300 Q380 200 330 150" },
-  { t: "Legal services", d: "Our legal team of experienced lawyers in Sports and International Law covers all matters of Sports and Employment Law, including contract disputes at ASEAD, Labor Courts, BAT or CAS.", path: "M170 150 L330 150" },
-  { t: "Endorsements & brand building", d: "We actively seek endorsements and marketing opportunities, working with advertising companies and media outlets to present our clients to brands looking for a face for their products.", path: "M330 150 Q300 90 250 70" },
-  { t: "Social media & image building", d: "Regular weekly updates that connect athletes with their fans, protection against fake profiles and fake news, and Social Media Awareness so they use social media responsibly.", path: "M170 150 Q200 90 250 70" },
-  { t: "Wealth management", d: "Upon request, we advise on investment opportunities and help tackle tax issues that may arise depending on the country of employment.", path: "M250 300 L250 120" },
-  { t: "Post career planning", d: "When the playing career is over, our work doesn't stop. Coaching, sports media or a legacy plan: we help veterans navigate their next steps.", path: "M250 120 L250 58" }
-];
 (() => {
   const svg = $("#playSvg");
   const O = [[250, 400], [90, 300], [410, 300], [170, 150], [330, 150]];
   let base = `<rect width="500" height="470" fill="#0d1a1c"/><g fill="none" stroke="rgba(238,246,246,.22)" stroke-width="2.5"><rect x="10" y="10" width="480" height="450"/><rect x="170" y="10" width="160" height="190"/><circle cx="250" cy="200" r="60"/><path d="M40 10 V110 A215 215 0 0 0 460 110 V10"/><circle cx="250" cy="52" r="10" stroke="#ff6a3d"/><line x1="220" y1="38" x2="280" y2="38"/></g>`;
   base += `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5fe3e0"/></marker></defs><g id="paths"></g><g id="dots">${O.map((o, i) => `<g class="pl" data-i="${i}" transform="translate(${o[0]} ${o[1]})"><circle r="17" fill="#050708" stroke="#1fb3b5" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Archivo" font-weight="900" font-style="italic" font-size="17" fill="#5fe3e0">${i + 1}</text></g>`).join("")}</g><circle id="pball" r="7" fill="#ff6a3d" cx="250" cy="400"/>`;
   svg.innerHTML = base;
-  $("#steps").innerHTML = PLAY.map((p, i) => `<button class="step ${p.ph ? "ph" : ""}" ${p.ph ? 'data-note="Οι υπηρεσίες 1 και 2 λείπουν από το τωρινό site: να συμπληρωθούν"' : ""} type="button" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span><b>${p.t}</b><p>${p.d}</p></span></button>`).join("");
+  $("#steps").innerHTML = PLAY.map((p, i) => `<button class="step ${p.ph ? "ph" : ""}" ${p.ph ? 'data-note="Οι υπηρεσίες 1 και 2 λείπουν από το τωρινό site: να συμπληρωθούν"' : ""} type="button" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span><b>${esc(p.t)}</b><p>${esc(p.d)}</p></span></button>`).join("");
   const paths = $("#paths"), ball = $("#pball");
   let cur = -1, auto = null;
   function show(i) {
@@ -523,15 +532,8 @@ const PLAY = [
 })();
 
 /* ---------- roster (cards from phenomsports.eu) ---------- */
-const U = "https://www.phenomsports.eu/uploads/9/4/2/2/9422596/";
-const R = {
-  guards: [["ryan-allen", "Ryan Allen"], ["ermeidis-dimitris-2025-signed", "Dimitrios Ermeidis"], ["james-signed", "Christian James"], ["mclean-signed", "Zavian McLean"], ["tyler-peterson-2025-signed", "Tyler Peterson"], ["kyle-pulliam", "Kyle Pulliam"], ["rhyjon-blackwell-2", "Rhyjon Blackwell"], ["tyre-cathright-2026-2", "Tyre Gathright"], ["alex-komnia-2", "Alex Komnia", 1], ["reggie-mesidor-si", "Reggie Mesidor"], ["poulianitis-m-2", "M. Poulianitis"], ["justice-shoats-2", "Justice Shoats"], ["tyree-boykin-signed-25", "Tyree Boykin"], ["quentin-hardrict-2023-si", "Quentin Hardrict"], ["komnianidis-ioannis-2", "Ioannis Komnianidis", 1], ["naoumis-2021-sign", "Naoumis"], ["stelios-poulianitis-2025-signed", "Stelios Poulianitis"], ["evan-taylor-2025-signed", "Evan Taylor"], ["anthony-durham-ii-2025-signed", "Anthony Durham II"], ["supreme-hannah-2025-si", "Supreme Hannah"], ["aleksa-kovaceviv-si", "Aleksa Kovacevic"], ["jack-pagenkopf-signed-25", "Jack Pagenkopf"], ["gyasi-powell-2025-signed", "Gyasi Powell"], ["jamarii-thomas-signed-2025", "Jamarii Thomas"]],
-  wings: [["dalan-ancrum-2022-2", "Dalan Ancrum"], ["eikens-signed", "DeSean Eikens"], ["jesse-hafemeister-2", "Jesse Hafemeister"], ["craig-lecesne-2026-signed", "Craig LeCesne"], ["giannis-sidiroilias-2024-si", "Giannis Sidiroilias"], ["barnes-auston-signed", "Auston Barnes"], ["justin-elder-davis-2025-signed", "Justin Elder-Davis"], ["justin-gray-2025-signed", "Justin Gray"], ["manthopoulos-si", "Manthopoulos", 1], ["skoulidas-2025-signed", "Skoulidas"], ["judah-brown-4", "Judah Brown"], ["georgiou-christos-2022-signed", "Christos Georgiou"], ["signed", "Jehloni James"], ["greg-mckay-2025-si", "Greg McKay"], ["nick-stampley-2", "Nick Stampley"], ["tyree-eady-si", "Tyree Eady"], ["gravas-2022-signed", "Gravas"], ["kamaras-2025-signed", "Kamaras"], ["ioannis-mermigkis-2025-signed", "Ioannis Mermigkis"], ["elijah-watson-2025-2", "Elijah Watson"]],
-  bigs: [["adams-eric-2023-signed", "Eric Adams"], ["keyshawn-feazell-2023-signed", "Keyshawn Feazell"], ["iatridis-2023-2", "Iatridis"], ["kavvadas-signed-22", "Kavvadas"], ["eralpenn2", "Eral Penn"], ["nana-2", "Nana Antwi-Boasiako"], ["georgalas-2023", "Georgalas"], ["tristan-ikpe-si", "Tristan Ikpe"], ["kottas-2022-signed", "Kottas"], ["sachpatzidis-2021-sign", "Sachpatzidis"], ["signed-2", "Nehemiah Benson"], ["gkiouzelis-si", "Gkiouzelis"], ["2", "Saiquan Jamison"], ["kouze2", "Ioannis Kouzeloglou"], ["stamatogiannis-2023-signed", "Stamatogiannis"], ["bold-signed", "Nikiforos Boldoglou"], ["signed-3", "Alex Holt"], ["kamperidis-signed-2023", "Kamperidis"], ["malelis-fotis-2022-signed", "Fotis Malelis"], ["thanos-vlachos-2", "Thanos Vlachos", 1]],
-  coaches: [["chasanidis-2024-signed", "Chasanidis"], ["livadiotis-2021-si", "Livadiotis"], ["mexas-signed", "Mexas"], ["nerantzakis-signed", "Nerantzakis"], ["kalyvas-av", "Kalyvas"], ["ziagkos-2024-signed", "Ziagkos"], ["vincent-van-sliedregt", "Vincent van Sliedregt"]]
-};
-const GROUPS = [["guards", "Guards"], ["wings", "Wings & Forwards"], ["bigs", "Bigs"], ["young", "Young prospects"], ["coaches", "Coaches"]];
-const ALL = Object.entries(R).flatMap(([g, list]) => list.map(([f, n, y]) => ({ g, f, n, y: !!y })));
+const ALL = DB.players.filter(p => p.vis).sort((a, b) => (b.feat ? 1 : 0) - (a.feat ? 1 : 0));
+const R = Object.fromEntries(GROUPS.map(([g]) => [g, ALL.filter(p => p.g === g)]));
 (() => {
   let grp = "guards";
   const count = g => g === "young" ? ALL.filter(p => p.y).length : R[g].length;
@@ -539,7 +541,7 @@ const ALL = Object.entries(R).flatMap(([g, list]) => list.map(([f, n, y]) => ({ 
   function render() {
     const q = $("#q").value.trim().toLowerCase();
     const list = q ? ALL.filter(p => p.n.toLowerCase().includes(q)) : grp === "young" ? ALL.filter(p => p.y) : ALL.filter(p => p.g === grp);
-    $("#cards").innerHTML = list.length ? list.map((p, i) => `<div class="card" data-f="${p.f}" style="animation-delay:${Math.min(i, 16) * 35}ms" tabindex="0" aria-label="${p.n}"><div class="sk"></div><img loading="lazy" src="${U + p.f}_orig.png" alt="${p.n}" onload="this.classList.add('ld');this.previousElementSibling.remove()"></div>`).join("") : `<p class="empty">No one by that name… yet.</p>`;
+    $("#cards").innerHTML = list.length ? list.map((p, i) => `<div class="card" data-f="${esc(p.id)}" style="animation-delay:${Math.min(i, 16) * 35}ms" tabindex="0" aria-label="${esc(p.n)}"><div class="sk"></div>${p.avail ? `<span class="av">Available</span>` : ""}<img loading="lazy" src="${PH.img(p)}" alt="${esc(p.n)}" onload="this.classList.add('ld');this.parentNode.querySelector('.sk').remove()"></div>`).join("") : `<p class="empty">No one by that name… yet.</p>`;
   }
   $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; grp = b.dataset.g; $("#q").value = ""; $$("#filters button").forEach(x => x.classList.toggle("on", x === b)); render(); });
   $("#q").addEventListener("input", render);
@@ -552,8 +554,10 @@ const ALL = Object.entries(R).flatMap(([g, list]) => list.map(([f, n, y]) => ({ 
   });
   cards.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
   const open = c => {
-    const p = ALL.find(x => x.f === c.dataset.f), gn = GROUPS.find(g => g[0] === p.g)[1];
-    $("#mbox").innerHTML = `<button class="x" type="button" data-close>✕</button><img src="${U + p.f}_orig.png" alt="${p.n}"><div><span class="kicker">${gn}${p.y ? " · Young prospect" : ""}</span><h3>${p.n}</h3><p class="ph" data-note="Εδώ μπαίνουν στατιστικά, ομάδες, highlights video και social για κάθε παίκτη">Career stats, previous teams, highlights and social links go here.</p><div class="acts"><a class="btn" href="#contact" data-close data-ask="${p.n}">Ask about ${p.n.split(" ")[0]}</a><button class="btn ghost" type="button" data-close>Back to roster</button></div></div>`;
+    const p = ALL.find(x => x.id === c.dataset.f), gn = GROUPS.find(g => g[0] === p.g)[1];
+    const st = p.stats, facts = [p.pos, p.ht && p.ht + " cm", p.born && "Born " + p.born.slice(0, 4), p.nat, p.team].filter(Boolean), has = p.bio || facts.length || st.ppg;
+    const nums = [["ppg", "PTS"], ["rpg", "REB"], ["apg", "AST"], ["gp", "Games"]].filter(([k]) => st[k] !== "" && st[k] != null);
+    $("#mbox").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button><img src="${PH.img(p)}" alt="${esc(p.n)}"><div><span class="kicker">${gn}${p.y ? " · Young prospect" : ""}</span><h3>${esc(p.n)}</h3>${has ? `${facts.length ? `<p>${facts.map(esc).join(" · ")}</p>` : ""}${nums.length ? `<div class="pstats">${nums.map(([k, l]) => `<div><b>${esc(st[k])}</b>${l}</div>`).join("")}</div>` : ""}${p.bio ? `<p>${esc(p.bio)}</p>` : ""}` : `<p class="ph" data-note="Στατιστικά, ομάδα, highlights και social: συμπληρώνονται από τη διαχείριση">Career stats, previous teams, highlights and social links go here.</p>`}<div class="acts"><a class="btn" href="#contact" data-close data-ask="${esc(p.n)}">Ask about ${esc(p.n.split(" ")[0])}</a>${PH.url(p.video) ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Highlights</a>` : ""}${PH.url(p.ig) ? `<a class="btn ghost" href="${esc(p.ig)}" target="_blank" rel="noopener">Instagram</a>` : ""}<button class="btn ghost" type="button" data-close>Back to roster</button></div></div>`;
     $("#modal").classList.add("on");
   };
   cards.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) open(c); });
@@ -568,7 +572,11 @@ const ALL = Object.entries(R).flatMap(([g, list]) => list.map(([f, n, y]) => ({ 
 
 /* ---------- contact ---------- */
 $("#who").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#who button").forEach(x => x.classList.toggle("on", x === b)); });
-$("#csend").addEventListener("click", () => { $("#cbody").style.display = "none"; $("#sent").classList.add("on"); });
+$("#csend").addEventListener("click", () => {
+  const name = $("#cn").value.trim(), email = $("#ce").value.trim(), text = $("#cm").value.trim(), bad = !name ? "#cn" : !/^\S+@\S+\.\S+$/.test(email) ? "#ce" : !text ? "#cm" : "";
+  if (bad) { $("#cerr").textContent = { "#cn": "Please add your name.", "#ce": "Please add a valid email.", "#cm": "Please write a short message." }[bad]; $(bad).focus(); return; }
+  const db = PH.load(); db.msgs.unshift({ id: "m" + Date.now(), d: PH.day(0), who: $("#who .on").textContent, name, email, text, read: false, done: false }); PH.save(db);
+  $("#cbody").style.display = "none"; $("#sent").classList.add("on"); });
 </script>
 </body>
 </html>

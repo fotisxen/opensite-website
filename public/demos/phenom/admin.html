@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071012">
+<title>Διαχείριση · Phenom Sports Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,900&family=Commissioner:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ph-admin.css?v=2">
+</head>
+<body>
+<aside class="side" id="side">
+  <a class="brand" href="#home"><img src="https://www.phenomsports.eu/uploads/9/4/2/2/9422596/phenom-logo-01_orig.png" alt="Phenom Sports Services"></a>
+  <nav id="nav" aria-label="Διαχείριση"></nav>
+  <div class="sfoot"><a href="demo.html?clean" target="_blank" rel="noopener">Άνοιγμα του site</a><button type="button" data-act="backup">Αντίγραφο δεδομένων</button><button type="button" data-act="reset">Επαναφορά demo</button></div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button class="menu" type="button" data-act="menu" aria-label="Μενού" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="find"><label class="vh" for="find">Αναζήτηση παίκτη</label><input id="find" type="search" placeholder="Βρες παίκτη ή προπονητή" autocomplete="off"><div id="hits" hidden></div></div>
+    <button class="b pri" type="button" data-act="newPlayer">Νέος παίκτης</button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div class="scrim" id="scrim" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="sheet" hidden></div>
+<script src="ph-data.js?v=1"></script>
+<script src="ph-admin.js?v=1"></script>
+</body>
+</html>

@@ -120,7 +120,7 @@ export const DEMOS: Demo[] = [
   { slug: "session-fitness", name: "Session Fitness", kind: "Boutique fitness studio", created: "2026-11-10", instagram: "https://www.instagram.com/sessionfitness.gr/" },
   { slug: "chalkidis-katharismoi", name: "Χαλκίδης Θ. & ΣΙΑ Ο.Ε.", kind: "Συνεργείο καθαρισμού", created: "2026-11-09" },
   { slug: "simplydominus", name: "SimplyDominus", kind: "Storytelling art piece", created: "2026-11-09" },
-  { slug: "phenom", name: "Phenom Sports Services", kind: "Basketball agency", created: "2026-11-09", instagram: "https://www.instagram.com/phenom_sports_services/" },
+  { slug: "phenom", name: "Phenom Sports Services", kind: "Basketball agency, site + διαχείριση παικτών", created: "2026-11-09", instagram: "https://www.instagram.com/phenom_sports_services/" },
   { slug: "archontiko", name: "Αρχοντικό Meat Restaurant", kind: "Steakhouse · Θέρμη & Χαλκιδική", created: "2026-11-09", instagram: "https://www.instagram.com/archontiko_meat_restaurant/" },
   { slug: "midas-touch", name: "The kalaMIDAS Touch", kind: "CrossFit box", created: "2026-11-06", instagram: "https://www.instagram.com/klmidastouch/" },
   { slug: "anna-dogtrainer", name: "Anna Dogtrainer", kind: "Positive dog trainer", created: "2026-11-06", instagram: "https://www.instagram.com/annadogtrainer.positive/" },

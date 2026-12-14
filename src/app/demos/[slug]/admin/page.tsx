@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // Demos that come with a demo admin panel (public/demos/<slug>/admin.html).
 // Gives them a clean /demos/<slug>/admin/ URL that forwards to the file, like the parent route does for demo.html.
-const WITH_ADMIN = ["psychologos-rethymno"];
+const WITH_ADMIN = ["psychologos-rethymno", "phenom"];
 
 export const dynamicParams = false;
 
