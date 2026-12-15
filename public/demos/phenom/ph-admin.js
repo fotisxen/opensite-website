@@ -93,7 +93,7 @@ const V = {
     const tabs = [["info", "Στοιχεία & στατιστικά"], ["contract", "Συμβόλαιο"], ["docs", "Έγγραφα"], ["offers", "Προτάσεις"], ["games", "Αγώνες"], ["notes", "Σημειώσεις"]];
     const sws = [["vis", "Φαίνεται στο site"], ["feat", "Πρώτος στην κατηγορία του"], ["avail", "Ένδειξη «Available» στην κάρτα"], ["y", "Νέο ταλέντο"]];
     return `<a class="back" href="#players">← Όλοι οι παίκτες</a>
-      <div class="pf"><img src="${PH.img(p)}" alt=""><div class="g"><h1>${esc(p.n)}${smp(p)}</h1><div class="row"><span id="stp">${st(p)}</span><span class="sub">${esc([GR[p.g], p.team].filter(Boolean).join(", "))}</span></div><div class="row"><label class="b sm up">Αλλαγή φωτογραφίας<input type="file" accept="image/*" data-photo class="vh"></label><button class="b sm" type="button" data-act="sheet" data-id="${p.id}">Παρουσίαση για ομάδα</button><button class="b sm del" type="button" data-act="delPlayer" data-id="${p.id}">Διαγραφή</button></div></div>
+      <div class="pf"><img src="${PH.img(p)}" alt=""><div class="g"><h1>${esc(p.n)}${smp(p)}</h1><div class="row"><span id="stp">${st(p)}</span><span class="sub">${esc([GR[p.g], p.team].filter(Boolean).join(", "))}</span></div><div class="row"><label class="b sm up">Αλλαγή φωτογραφίας<input type="file" accept="image/*" data-photo class="vh"></label>${p.vis ? `<a class="b sm" href="player.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Σελίδα στο site</a>` : ""}<button class="b sm" type="button" data-act="sheet" data-id="${p.id}">Παρουσίαση για ομάδα</button><button class="b sm del" type="button" data-act="delPlayer" data-id="${p.id}">Διαγραφή</button></div></div>
       <div class="sws" data-auto="player" data-id="${p.id}">${sws.map(([k, n]) => `<label class="sw"><input type="checkbox" data-k="${k}" ${p[k] ? "checked" : ""}>${n}</label>`).join("")}</div></div>
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === tab}" data-act="tab" data-t="${k}">${n}</button>`).join("")}</div><div role="tabpanel">${PT[tab](p)}</div>`;
   },
@@ -204,6 +204,10 @@ function viewMonth(pid, m) {
 function viewLetter(l) {
   const top = db.games.filter(g => g.done && left(g.d) >= -7 && P(g.pid)).sort((a, b) => pts(b) - pts(a)).slice(0, 3), news = db.news.filter(n => n.pub).slice(0, 3);
   mailView(l.subj, "Λίστα: " + LISTS[l.list], `<h2>${esc(l.subj)}</h2><p style="white-space:pre-line">${esc(l.text)}</p>${l.perf && top.length ? `<h3>Top performances</h3>${top.map(g => `<div class="perf"><img class="ph" src="${PH.img(P(g.pid))}" alt=""><div><b>${esc(P(g.pid).n)}</b><br>${lineEn(g)}</div></div>`).join("")}` : ""}${news.length ? `<h3>News</h3>${news.map(n => `<p><b>${esc(n.t)}</b><br>${esc(n.x)}</p>`).join("")}` : ""}<p class="sub uns">You receive this email because you signed up for news from Phenom Sports Services. Unsubscribe</p>`, l.sent ? "" : `<button class="b pri" type="button" data-act="letterSend" data-id="${l.id}">Αποστολή</button>`, "en");
+}
+function addSeason(g) {
+  const st = P(g.pid)?.stats; if (!st) return; const n = +st.gp || 0, avg = (a, v) => Math.round(((+a || 0) * n + v) / (n + 1) * 10) / 10;
+  Object.assign(st, { season: st.season || "2026-27", ppg: avg(st.ppg, pts(g)), rpg: avg(st.rpg, g.s[7]), apg: avg(st.apg, g.s[8]), gp: n + 1 });
 }
 const needTo = pid => { const t = db.track[pid]; if (t?.to) return true; toast("Όρισε πρώτα email συνεργάτη στις ρυθμίσεις του παίκτη."); return false; };
 
@@ -403,8 +407,8 @@ const A = {
   delNews(b) { ask("Διαγραφή ανακοίνωσης", "Αν είναι δημοσιευμένη, σβήνεται και από το site.", () => gone("news", b.dataset.id)); },
   gameEnd(b) {
     const g = by("games", b.dataset.id); if (!needTo(g.pid)) return;
-    Object.assign(g, { done: true, d: day(0), sent: now() }); save("Το brief είναι έτοιμο"); render(1);
-    const steps = [`Τελικό σκορ: ${score(g)}`, `Στατιστικά: ${line(g)}`, "Γράφτηκε το brief και η πρόταση για caption", `Email προς ${db.track[g.pid].to} (προσομοίωση)`];
+    Object.assign(g, { done: true, d: day(0), sent: now() }); addSeason(g); save("Το brief είναι έτοιμο"); render(1);
+    const steps = [`Τελικό σκορ: ${score(g)}`, `Στατιστικά: ${line(g)}`, "Γράφτηκε το brief και η πρόταση για caption", "Ενημερώθηκαν τα στατιστικά στη σελίδα του στο site", `Email προς ${db.track[g.pid].to} (προσομοίωση)`];
     dlg("Τέλος αγώνα", `<ol class="steps w">${steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`, () => { setTimeout(() => viewBrief(g)); }, { ok: "Δες το brief", text: "Έτσι θα τρέχει μόνο του, χωρίς να πατάει κανείς κάτι." });
     $$(".steps li").forEach((li, i) => setTimeout(() => li.classList.add("on"), 350 + i * 650));
   },
@@ -416,7 +420,7 @@ const A = {
       if ([1, 3, 5].some(i => s[i] > s[i + 1])) return "Τα εύστοχα δεν μπορεί να είναι περισσότερα από το σύνολο.";
       if (v.us === v.them) return "Ο αγώνας δεν μπορεί να λήξει ισόπαλος.";
       if (s[1] * 2 + s[3] * 3 + s[5] > v.us) return "Ο παίκτης έχει περισσότερους πόντους από την ομάδα του.";
-      Object.assign(g, { s, us: v.us, them: v.them, done: true, d: day(0) }); save("Το brief είναι έτοιμο για έλεγχο"); render(1);
+      Object.assign(g, { s, us: v.us, them: v.them, done: true, d: day(0) }); addSeason(g); save("Το brief είναι έτοιμο για έλεγχο"); render(1);
     }, { ok: "Σωστά, φτιάξε brief", text: "Για λίγκες χωρίς αυτόματα στατιστικά: ανεβαίνει φωτογραφία ή PDF, το AI διαβάζει τους αριθμούς και εσύ τους ελέγχεις. Εδώ είναι συμπληρωμένοι από δείγμα." });
   },
   briefView(b) { viewBrief(by("games", b.dataset.id)); },

@@ -58,7 +58,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .logo img{height:40px;width:auto}
 .links{display:flex;gap:28px;font:700 12px/1 var(--f);font-stretch:110%;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .links a:hover{color:var(--teal2)}
-@media(max-width:980px){.links{display:none}nav .btn{padding:12px 16px;font-size:12px}}
+.links a{white-space:nowrap}
+@media(max-width:1180px){.links{gap:18px}}
+@media(max-width:1060px){.links{display:none}nav .btn{padding:12px 16px;font-size:12px}}
 
 /* hero */
 .hero{min-height:100svh;padding:110px 0 50px;display:grid;align-items:center;overflow:hidden;background:radial-gradient(900px 600px at 72% 40%,rgba(31,179,181,.16),transparent 70%),radial-gradient(600px 400px at 10% 90%,rgba(31,179,181,.08),transparent 70%),var(--bg)}
@@ -175,6 +177,56 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .card .av{position:absolute;left:8px;top:8px;z-index:2;background:var(--hot);color:#140702;font:800 10px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
 .pstats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.pstats div{font:700 11px/1.2 var(--m);color:var(--muted);text-transform:uppercase}.pstats b{display:block;font:700 26px/1.1 var(--m);color:var(--teal2)}
 
+/* game night: the latest numbers, straight from the game briefs */
+.gn{background:radial-gradient(900px 500px at 15% 0,rgba(255,106,61,.1),transparent 70%),var(--bg2)}
+.gn[hidden],.feed[hidden]{display:none}
+.gnl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.gcard{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;padding:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;transition:transform .2s,box-shadow .2s}
+.gcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--teal)}
+.gcard img{width:92px;height:100px;object-fit:cover;border-radius:4px;background:#0a5f62}
+.gcard .res{font:700 11px/1.3 var(--m);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.gcard .res b{color:var(--teal2)}
+.gcard h3{font:900 italic 21px/1 var(--f);font-stretch:112%;text-transform:uppercase;margin:6px 0 10px}
+.gcard .ln{display:flex;gap:14px}
+.gcard .ln div{font:700 10px/1.2 var(--m);color:var(--muted);text-transform:uppercase}
+.gcard .ln b{display:block;font:700 26px/1.05 var(--m);color:var(--ink)}
+.gcard .ln div:first-child b{color:#ffb02e;text-shadow:0 0 12px rgba(255,176,46,.4)}
+.gnote{color:var(--muted);margin-top:20px;font-size:14px}
+/* a season with Phenom */
+.season{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:q}
+.season div{padding:26px 22px 26px 0;border-top:3px solid var(--line);position:relative}
+.season div::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--teal)}
+.season div:hover::before{background:var(--teal)}
+.season small{font:700 12px/1 var(--m);letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+.season b{display:block;font:900 italic 30px/1 var(--f);font-stretch:115%;text-transform:uppercase;margin:12px 0 10px}
+.season p{color:#a9bfc0;font-size:15px}
+@media(max-width:860px){.season{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.season{grid-template-columns:1fr}}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;align-items:start}
+.qtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qtabs button{padding:11px 14px;font:800 12px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.qtabs button[aria-selected=true]{background:var(--teal);color:#021213;box-shadow:none}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:800 18px/1.3 var(--f)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 24px/1 var(--m);color:var(--teal);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:#a9bfc0;padding:0 0 20px;max-width:62ch}
+@media(max-width:900px){.faq .wrap{grid-template-columns:1fr;gap:20px}}
+/* instagram strip */
+.feed{padding:90px 0}
+.feed .rhead{margin-bottom:30px}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ig a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#0a5f62}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ig a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(5,7,8,.8))}
+.ig span{position:absolute;left:10px;bottom:8px;z-index:1;font:800 11px/1.15 var(--f);letter-spacing:.06em;text-transform:uppercase}
+.ig a:hover img{transform:scale(1.07)}
+@media(max-width:760px){.ig{grid-template-columns:repeat(3,1fr)}}
+.card .smp{position:absolute;right:8px;top:8px;z-index:2;background:rgba(5,7,8,.8);color:var(--muted);box-shadow:inset 0 0 0 1px var(--muted);font:800 9.5px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:5px 6px}
+.mbox h3 a:hover{color:var(--teal2)}
+
 /* contact */
 .contact{background:linear-gradient(180deg,var(--bg),#06191b)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:60px;align-items:start}
@@ -226,7 +278,7 @@ footer a{text-decoration:underline}
 <nav id="nav">
   <div class="wrap">
     <a href="#top" class="logo"><img src="https://www.phenomsports.eu/uploads/9/4/2/2/9422596/phenom-logo-01_orig.png" alt="Phenom Sports Services"></a>
-    <div class="links"><a href="#five">Our people</a><a href="#play">Services</a><a href="#roster">Players / Coaches</a><a href="#contact">Contact</a></div>
+    <div class="links"><a href="#five">Our people</a><a href="#play">Services</a><a href="#roster">Players / Coaches</a><a href="#gamenight">Game night</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     <a class="btn" href="#contact">Call a timeout</a>
   </div>
 </nav>
@@ -315,12 +367,47 @@ footer a{text-decoration:underline}
   </div>
 </section>
 
+<section class="gn" id="gamenight" hidden>
+  <div class="wrap">
+    <div class="rhead"><div><span class="kicker">Last 14 days</span><h2 class="big" style="margin:16px 0 34px">Game <span class="t">night</span></h2></div><a class="btn ghost" href="#roster">All players</a></div>
+    <div class="gnl" id="gnl"></div>
+    <p class="gnote">Updated automatically after every final buzzer.</p>
+  </div>
+</section>
+
+<section class="seasonw" id="season">
+  <div class="wrap">
+    <span class="kicker">How we work</span>
+    <h2 class="big" style="margin:16px 0 50px">A season with <span class="t">Phenom</span></h2>
+    <div class="season ph" data-note="Κείμενα δείγμα για τον τρόπο δουλειάς: να εγκριθούν από την Phenom">
+      <div><small>May – July</small><b>Off-season</b><p>We review the last season, cut new video and talk to clubs before the market opens.</p></div>
+      <div><small>July – September</small><b>Market</b><p>Offers, negotiation, medicals, visas and the contract, line by line.</p></div>
+      <div><small>October – April</small><b>Season</b><p>Weekly stats and content after every game, and we stay in touch with the club.</p></div>
+      <div><small>All year</small><b>Life</b><p>Legal support, brand deals, money matters and the plan for the day after.</p></div>
+    </div>
+  </div>
+</section>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="mbox" id="mbox"></div>
 </div>
 
 <section class="news" id="news" hidden>
   <div class="wrap"><span class="kicker">Latest</span><h2 class="big" style="margin:16px 0 34px">Fresh <span class="t">ink</span></h2><div id="newsList"></div></div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div><span class="kicker">FAQ</span><h2 class="big" style="margin-top:16px;font-size:clamp(46px,6.4vw,96px)">Free <span class="t">throws</span></h2><p style="color:var(--muted);margin-top:20px;max-width:380px">Quick answers for players, parents and clubs. Something else? Call a timeout below.</p></div>
+    <div class="ph" data-note="Ερωτήσεις και απαντήσεις δείγμα: να εγκριθούν από την Phenom"><div class="qtabs" role="tablist" id="qtabs"></div><div id="qlist"></div></div>
+  </div>
+</section>
+
+<section class="feed" id="feed" hidden>
+  <div class="wrap">
+    <div class="rhead"><div><span class="kicker">#bePHENOMenal</span><h2 class="big" style="margin-top:16px">On the <span class="t">feed</span></h2></div><a class="btn" id="igBtn" target="_blank" rel="noopener">Follow on Instagram</a></div>
+    <div class="ig" id="ig"></div>
+  </div>
 </section>
 
 <section class="contact" id="contact">
@@ -357,7 +444,7 @@ footer a{text-decoration:underline}
 <footer><div class="wrap"><span>© Phenom Sports Services · #bePHENOMenal</span><span><a href="admin.html">Admin</a> · Demo by <a href="https://opensite.gr">OpenSite</a></span></div></footer>
 <button class="notes-toggle" id="notesToggle" type="button">Notes</button>
 
-<script src="ph-data.js?v=2"></script>
+<script src="ph-data.js?v=3"></script>
 <script>
 const DB = PH.load(), SITE = DB.site, GROUPS = PH.GROUPS, FIVE = SITE.people, PLAY = SITE.services, esc = PH.esc;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -369,7 +456,7 @@ addEventListener("scroll", () => $("#nav").classList.toggle("solid", scrollY > 4
 ["kicker", "h1", "h2", "lead", "office"].forEach(k => { const e = $(`[data-site="${k}"]`); if (e) e.textContent = SITE[k]; });
 if (SITE.phone || SITE.email) { const c = $("#sitePhone"); c.classList.remove("ph"); c.innerHTML = `<b>Phone · Email</b>${[SITE.phone && `<a href="tel:${esc(SITE.phone.replace(/[^+\d]/g, ""))}">${esc(SITE.phone)}</a>`, SITE.email && `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`].filter(Boolean).join(" · ")}`; }
 $("#socials").innerHTML = [["ig", "Instagram"], ["fb", "Facebook"], ["tw", "X / Twitter"], ["yt", "YouTube"]].filter(([k]) => PH.url(SITE[k])).map(([k, n]) => `<a href="${esc(SITE[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
-{ const a = DB.players.filter(p => p.vis); $("#nPlayers").dataset.to = a.filter(p => p.g !== "coaches").length; $("#nCoaches").dataset.to = a.filter(p => p.g === "coaches").length; }
+{ const a = DB.players.filter(p => p.vis && !p.sample); $("#nPlayers").dataset.to = a.filter(p => p.g !== "coaches").length; $("#nCoaches").dataset.to = a.filter(p => p.g === "coaches").length; }
 { const n = DB.news.filter(x => x.pub).slice(0, 3); if (n.length) { $("#news").hidden = false; $("#newsList").innerHTML = n.map(x => `<article><time>${esc(x.d.split("-").reverse().join("/"))}</time><h3>${esc(x.t)}</h3><p>${esc(x.x)}</p></article>`).join(""); } }
 addEventListener("storage", e => { if (e.key === PH.KEY) location.reload(); });
 
@@ -541,7 +628,7 @@ const R = Object.fromEntries(GROUPS.map(([g]) => [g, ALL.filter(p => p.g === g)]
   function render() {
     const q = $("#q").value.trim().toLowerCase();
     const list = q ? ALL.filter(p => p.n.toLowerCase().includes(q)) : grp === "young" ? ALL.filter(p => p.y) : ALL.filter(p => p.g === grp);
-    $("#cards").innerHTML = list.length ? list.map((p, i) => `<div class="card" data-f="${esc(p.id)}" style="animation-delay:${Math.min(i, 16) * 35}ms" tabindex="0" aria-label="${esc(p.n)}"><div class="sk"></div>${p.avail ? `<span class="av">Available</span>` : ""}<img loading="lazy" src="${PH.img(p)}" alt="${esc(p.n)}" onload="this.classList.add('ld');this.parentNode.querySelector('.sk').remove()"></div>`).join("") : `<p class="empty">No one by that name… yet.</p>`;
+    $("#cards").innerHTML = list.length ? list.map((p, i) => `<div class="card" data-f="${esc(p.id)}" style="animation-delay:${Math.min(i, 16) * 35}ms" tabindex="0" aria-label="${esc(p.n)}"><div class="sk"></div>${p.avail ? `<span class="av">Available</span>` : ""}${p.sample ? `<span class="smp">Sample</span>` : ""}<img loading="lazy" src="${PH.img(p)}" alt="${esc(p.n)}" onload="this.classList.add('ld');this.parentNode.querySelector('.sk').remove()"></div>`).join("") : `<p class="empty">No one by that name… yet.</p>`;
   }
   $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; grp = b.dataset.g; $("#q").value = ""; $$("#filters button").forEach(x => x.classList.toggle("on", x === b)); render(); });
   $("#q").addEventListener("input", render);
@@ -557,7 +644,7 @@ const R = Object.fromEntries(GROUPS.map(([g]) => [g, ALL.filter(p => p.g === g)]
     const p = ALL.find(x => x.id === c.dataset.f), gn = GROUPS.find(g => g[0] === p.g)[1];
     const st = p.stats, facts = [p.pos, p.ht && p.ht + " cm", p.born && "Born " + p.born.slice(0, 4), p.nat, p.team].filter(Boolean), has = p.bio || facts.length || st.ppg;
     const nums = [["ppg", "PTS"], ["rpg", "REB"], ["apg", "AST"], ["gp", "Games"]].filter(([k]) => st[k] !== "" && st[k] != null);
-    $("#mbox").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button><img src="${PH.img(p)}" alt="${esc(p.n)}"><div><span class="kicker">${gn}${p.y ? " · Young prospect" : ""}</span><h3>${esc(p.n)}</h3>${has ? `${facts.length ? `<p>${facts.map(esc).join(" · ")}</p>` : ""}${nums.length ? `<div class="pstats">${nums.map(([k, l]) => `<div><b>${esc(st[k])}</b>${l}</div>`).join("")}</div>` : ""}${p.bio ? `<p>${esc(p.bio)}</p>` : ""}` : `<p class="ph" data-note="Στατιστικά, ομάδα, highlights και social: συμπληρώνονται από τη διαχείριση">Career stats, previous teams, highlights and social links go here.</p>`}<div class="acts"><a class="btn" href="#contact" data-close data-ask="${esc(p.n)}">Ask about ${esc(p.n.split(" ")[0])}</a>${PH.url(p.video) ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Highlights</a>` : ""}${PH.url(p.ig) ? `<a class="btn ghost" href="${esc(p.ig)}" target="_blank" rel="noopener">Instagram</a>` : ""}<button class="btn ghost" type="button" data-close>Back to roster</button></div></div>`;
+    $("#mbox").innerHTML = `<button class="x" type="button" data-close aria-label="Close">✕</button><img src="${PH.img(p)}" alt="${esc(p.n)}"><div><span class="kicker">${gn}${p.y ? " · Young prospect" : ""}</span><h3><a href="player.html?id=${encodeURIComponent(p.id)}">${esc(p.n)}</a></h3>${has ? `${facts.length ? `<p>${facts.map(esc).join(" · ")}</p>` : ""}${nums.length ? `<div class="pstats">${nums.map(([k, l]) => `<div><b>${esc(st[k])}</b>${l}</div>`).join("")}</div>` : ""}${p.bio ? `<p>${esc(p.bio)}</p>` : ""}` : `<p class="ph" data-note="Στατιστικά, ομάδα, highlights και social: συμπληρώνονται από τη διαχείριση">Career stats, previous teams, highlights and social links go here.</p>`}<div class="acts"><a class="btn" href="player.html?id=${encodeURIComponent(p.id)}">Full profile</a><a class="btn ghost" href="#contact" data-close data-ask="${esc(p.n)}">Ask about ${esc(p.n.split(" ")[0])}</a>${PH.url(p.video) ? `<a class="btn ghost" href="${esc(p.video)}" target="_blank" rel="noopener">Highlights</a>` : ""}${PH.url(p.ig) ? `<a class="btn ghost" href="${esc(p.ig)}" target="_blank" rel="noopener">Instagram</a>` : ""}<button class="btn ghost" type="button" data-close>Back to roster</button></div></div>`;
     $("#modal").classList.add("on");
   };
   cards.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) open(c); });
@@ -569,6 +656,39 @@ const R = Object.fromEntries(GROUPS.map(([g]) => [g, ALL.filter(p => p.g === g)]
   addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.remove("on"); });
   render();
 })();
+
+/* ---------- game night: latest finished games of visible players ---------- */
+(() => {
+  const P = id => DB.players.find(p => p.id === id && p.vis), pts = g => g.s[1] * 2 + g.s[3] * 3 + g.s[5];
+  const l = (DB.games || []).filter(g => g.done && P(g.pid) && (new Date(PH.day(0)) - new Date(g.d)) / 864e5 <= 14).sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 6);
+  if (!l.length) return;
+  $("#gamenight").hidden = false;
+  $("#gnl").innerHTML = l.map(g => { const p = P(g.pid), w = g.us > g.them; return `<a class="gcard" href="player.html?id=${encodeURIComponent(p.id)}"><img loading="lazy" src="${PH.img(p)}" alt=""><div><span class="res"><b>${w ? "W" : "L"} ${g.us}-${g.them}</b> ${g.home ? "vs" : "at"} <span ${/[\u0370-\u03ff]/.test(g.opp) ? 'lang="el"' : ""}>${esc(g.opp)}</span> · ${g.d.slice(8, 10)}/${g.d.slice(5, 7)}</span><h3 ${/[\u0370-\u03ff]/.test(p.n) ? 'lang="el"' : ""}>${esc(p.n)}</h3><div class="ln">${[["PTS", pts(g)], ["REB", g.s[7]], ["AST", g.s[8]]].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("")}</div></div></a>`; }).join("");
+})();
+
+/* ---------- FAQ ---------- */
+(() => {
+  const Q = {
+    Players: [["How do I get represented by Phenom?", "Send us your video, stats and current situation through the contact form. We watch everything and reply either way."], ["Do I pay anything up front?", "No. The agency fee is a percentage of your contract, and only when you sign."], ["Will you help me abroad?", "Yes. Visas, housing, taxes and anything you need on the ground, in Greece and in Europe."]],
+    Parents: [["My child is under 18. Can you help?", "We follow young prospects with their family: development, school and the right first step. Nothing is signed without the parents."], ["How do you protect young players online?", "Social Media Awareness sessions, privacy settings and quick action against fake profiles."]],
+    Clubs: [["How fast can you send options?", "Tell us the position, the budget and the timing. We send names, video and numbers, usually within a day."], ["Can we get a player presentation?", "Yes. Every player has a one-page presentation with photo, stats and contact, ready to print or forward."]]
+  }, K = Object.keys(Q);
+  const show = k => { $$("#qtabs button").forEach(b => b.setAttribute("aria-selected", b.textContent === k)); $("#qlist").innerHTML = Q[k].map(([q, a], i) => `<details ${i ? "" : "open"}><summary>${q}</summary><p>${a}</p></details>`).join(""); };
+  $("#qtabs").innerHTML = K.map(k => `<button type="button" role="tab">${k}</button>`).join("");
+  $("#qtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.textContent); });
+  show(K[0]);
+})();
+
+/* ---------- Instagram strip ---------- */
+(() => {
+  const l = DB.players.filter(p => p.vis && !p.sample && p.f && p.g !== "coaches").slice(0, 6);
+  if (!l.length || !PH.url(SITE.ig)) return;
+  $("#feed").hidden = false; $("#igBtn").href = SITE.ig;
+  $("#ig").innerHTML = l.map(p => `<a href="player.html?id=${encodeURIComponent(p.id)}"><img loading="lazy" src="${PH.img(p)}" alt=""><span>${esc(p.n)}</span></a>`).join("");
+})();
+
+/* "Ask about" from a player page */
+try { const a = sessionStorage.getItem("ph-ask"); if (a) { sessionStorage.removeItem("ph-ask"); $("#cm").value = `Hi Phenom team, I'd like to know more about ${a}.`; $$("#who button").forEach(b => b.classList.toggle("on", b.textContent === "Club")); } } catch (e) {}
 
 /* ---------- contact ---------- */
 $("#who").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#who button").forEach(x => x.classList.toggle("on", x === b)); });
