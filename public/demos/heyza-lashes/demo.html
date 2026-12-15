@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heyza Lashes · Βλεφαρίδες Θεσσαλονίκη · Volume, Fox eyes, Lash lift</title>
+<meta name="description" content="Heyza Lashes: προεκτάσεις βλεφαρίδων, φρύδια και PMU στο Λιμάνι Θεσσαλονίκης. Σχεδίασε το look σου online και κλείσε ραντεβού.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hz.css?v=1">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("hz-clean")==="1")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <div class="txt">
+      <div>
+        <p class="kick" style="margin-bottom:26px">Russian top lashmaker · Θεσσαλονίκη</p>
+        <h1><span>Βλεφαρίδες</span><span class="it">που μοιάζουν</span><span>δικές σου.</span></h1>
+      </div>
+      <div style="display:grid;gap:26px">
+        <div class="recipe"><span>Doll & Fox hybrid</span><span>D curl</span><span>4/5D volume</span><span>8–12 mm</span></div>
+        <p style="font-size:18px;max-width:520px;color:var(--ink2)">Κάθε σετ ξεκινά από το σχήμα του δικού σου ματιού. Σχεδίασε το look σου εδώ, κλείσε ώρα σε ένα λεπτό και έλα στον νέο μας χώρο στο Λιμάνι.</p>
+        <div class="row"><a class="btn" href="kratisi.html">Κλείσε ραντεβού</a><a class="btn o" href="#builder">Σχεδίασε το look σου</a></div>
+        <div class="stat"><div><b>4.000</b><small>κορίτσια μας ακολουθούν</small></div><div><b>~20</b><small>πελάτισσες τον μήνα, για να μένει χρόνος για την καθεμία</small></div></div>
+      </div>
+    </div>
+    <div class="pics">
+      <img src="img/h11.webp" alt="Η lash artist του Heyza">
+      <img src="img/h04.webp" alt="Βλεφαρίδες M curl 4D, 7 έως 13 mm">
+      <img src="img/h00.webp" alt="Doll & Fox hybrid, D curl, 4/5D, 8 έως 12 mm">
+    </div>
+  </section>
+
+  <section class="sec" id="builder"><div class="wrap">
+    <div class="rv" style="display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap;margin-bottom:40px">
+      <div><p class="kick">Lash builder</p><h2 style="margin-top:14px">Σχεδίασε το <span class="it g">look</span> σου.</h2></div>
+      <p style="max-width:440px;color:var(--ink2)">Εφέ, καμπύλη, όγκος και μάκρος, όπως τα γράφουμε κάτω από κάθε δουλειά μας. Το σχέδιο αλλάζει μαζί σου και η συνταγή έρχεται έτοιμη στο ραντεβού.</p>
+    </div>
+    <div class="bld rv">
+      <div class="stage">
+        <div><p class="kick">Το look σου</p><p class="lbl" id="bLbl" style="margin-top:10px">Doll & Fox hybrid</p></div>
+        <svg id="lashSvg" viewBox="20 0 500 330" role="img" aria-label="Σχέδιο βλεφαρίδων"></svg>
+        <p class="rec" id="bRec"></p>
+      </div>
+      <div class="ctrl">
+        <div><p class="kick">Εφέ</p><div class="opts" data-g="eff">
+          <button class="opt" data-v="natural">Natural</button><button class="opt" data-v="doll">Doll</button><button class="opt" data-v="fox">Fox / Foxy</button><button class="opt on" data-v="hybrid">Doll & Fox</button><button class="opt" data-v="wet">Wet</button><button class="opt" data-v="kylie">Kylie</button><button class="opt" data-v="anime">Anime</button>
+        </div></div>
+        <div><p class="kick">Καμπύλη</p><div class="opts" data-g="curl"><button class="opt" data-v="C">C</button><button class="opt on" data-v="D">D</button><button class="opt" data-v="L">L</button><button class="opt" data-v="M">M</button></div></div>
+        <div><p class="kick">Όγκος</p><div class="opts" data-g="vol"><button class="opt" data-v="Classic">Classic 1:1</button><button class="opt" data-v="2D">2D</button><button class="opt" data-v="3D">3D</button><button class="opt on" data-v="4D">4D</button><button class="opt" data-v="5D">5D</button><button class="opt" data-v="Mega">Mega</button></div></div>
+        <div><p class="kick"><span>Μάκρος</span><span id="bMin" style="letter-spacing:0">8 mm</span></p>
+          <div class="rng"><span>μικρότερο</span><input type="range" id="rMin" min="6" max="12" value="8" aria-label="Μικρότερο μάκρος"><span></span></div>
+          <div class="rng" style="margin-top:8px"><span>μεγαλύτερο</span><input type="range" id="rMax" min="9" max="15" value="12" aria-label="Μεγαλύτερο μάκρος"><span id="bMax">12 mm</span></div>
+        </div>
+        <div class="price ph" data-note="Τιμές ενδεικτικές: μπαίνουν οι δικές σας"><span style="font-size:14px;color:var(--mute)">Πλήρες σετ, ενδεικτικά</span><b id="bPrice">60 €</b></div>
+        <a class="btn" id="bBook" href="kratisi.html">Κλείσε ραντεβού με αυτό το look</a>
+        <p style="font-size:12.5px;color:var(--mute)">Στο ραντεβού κοιτάμε μαζί το μάτι σου και προσαρμόζουμε τη συνταγή. Το σχέδιο είναι η αφετηρία.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="looks" style="padding-top:0"><div class="wrap">
+    <div class="rv"><p class="kick">Portfolio</p><h2 style="margin-top:14px">Δουλειές με τη <span class="it">συνταγή</span> τους.</h2></div>
+    <div class="opts filters" id="wf"><button class="opt on" data-f="all">Όλα</button><button class="opt" data-f="volume">Volume</button><button class="opt" data-f="fox">Fox eyes</button><button class="opt" data-f="hybrid">Hybrid</button><button class="opt" data-f="half">Half set</button><button class="opt" data-f="natural">Natural</button></div>
+    <div class="works">
+      <figure class="work" data-k="hybrid volume"><img src="img/h00.webp" alt="" loading="lazy"><p><b>Doll & Fox hybrid</b> · D curl · 4/5D · 8–12 mm</p></figure>
+      <figure class="work" data-k="volume"><img src="img/h04.webp" alt="" loading="lazy"><p><b>Volume 4D</b> · M curl · 7–13 mm</p></figure>
+      <figure class="work" data-k="fox volume"><img src="img/h12.webp" alt="" loading="lazy"><p><b>Foxy eyes</b> · L/C curl · 4D · 7–12 mm</p></figure>
+      <figure class="work" data-k="half"><img src="img/h14.webp" alt="" loading="lazy"><p><b>Half set</b> · L curl · 7–14 mm</p></figure>
+      <figure class="work" data-k="natural"><img src="img/h16.webp" alt="" loading="lazy"><p><b>Mascara effect</b></p></figure>
+      <figure class="work" data-k="volume"><img src="img/h22.webp" alt="" loading="lazy"><p><b>Volume</b> · πλήρες σετ</p></figure>
+      <figure class="work" data-k="half natural"><img src="img/h10.webp" alt="" loading="lazy"><p><b>Half set</b> · perfect for every day</p></figure>
+      <figure class="work" data-k="volume"><img src="img/h25.webp" alt="" loading="lazy"><p><b>Volume</b> · πλήρες σετ</p></figure>
+      <figure class="work" data-k="volume fox"><img src="img/h23.webp" alt="" loading="lazy"><p><b>Volume</b> · ανοιχτή εξωτερική γωνία</p></figure>
+      <figure class="work" data-k="volume"><img src="img/h28.webp" alt="" loading="lazy"><p><b>Volume</b> · πλήρες σετ</p></figure>
+      <figure class="work" data-k="half"><img src="img/h20.webp" alt="" loading="lazy"><p><b>Half set</b></p></figure>
+      <figure class="work" data-k="natural volume"><img src="img/h31.webp" alt="" loading="lazy"><p><b>Light volume</b> · πλήρες σετ</p></figure>
+    </div>
+  </div></section>
+
+  <section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap about">
+    <div class="pic rv"><img src="img/h13.webp" alt="Η founder του Heyza Lashes"><div class="tag">Μοναδική εκπρόσωπος του brand Le Mat στην Ελλάδα</div></div>
+    <div class="rv">
+      <p class="kick">Λίγα λόγια</p>
+      <h2 style="margin:14px 0 24px">Από τη Ρωσία, <span class="it">στο Λιμάνι.</span></h2>
+      <p>Έμαθα την τέχνη των βλεφαρίδων εκεί όπου οι τεχνικές volume γεννήθηκαν, και τη φέρνω στη Θεσσαλονίκη με την ίδια ακρίβεια: σωστή απομόνωση, βάρος που αντέχει η φυσική βλεφαρίδα, κόλλα που δεν ενοχλεί.</p>
+      <p>Δουλεύω με τα επαγγελματικά υλικά της Le Mat, που τα φέρνω και για άλλες lash artists, και εκπαιδεύω σε μικρά τμήματα των δύο ατόμων.</p>
+      <p class="quote">«Η καθεμία από εσάς δεν είναι απλώς μία πελάτισσα, αλλά μέρος της πορείας μου.»</p>
+      <div class="facts"><div><b>2</b><small>άτομα ανά σεμινάριο</small></div><div><b>Le Mat</b><small>επίσημη εκπρόσωπος</small></div><div><b>4D–5D</b><small>volume, fox, wet, anime</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="rv" style="margin-bottom:36px"><p class="kick">Με ποια θα κλείσεις</p><h2 style="margin-top:14px">Ίδια standards, <span class="it">δύο επιλογές.</span></h2></div>
+    <div class="two rv">
+      <div>
+        <p class="kick">Με εμένα</p>
+        <div class="pr ph" data-note="Τιμή ενδεικτική">από 60 €</div>
+        <p style="color:var(--ink2)">Κρατάω περίπου 20 ραντεβού τον μήνα, ώστε να έχω τον χρόνο που χρειάζεται κάθε σετ.</p>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>Θέσεις αυτού του μήνα</span><b>3 από 20 ελεύθερες</b></div>
+        <div class="meter"><i style="width:85%"></i></div>
+        <a class="btn" href="kratisi.html?who=me" style="margin-top:10px">Δες τις ελεύθερες ώρες μου</a>
+      </div>
+      <div>
+        <p class="kick">Με τη lash artist της ομάδας</p>
+        <div class="pr ph" data-note="Τιμή ενδεικτική">από 48 €</div>
+        <p style="color:var(--ink2)">Τη διάλεξα και την εμπιστεύομαι απόλυτα. Ίδιες τεχνικές, ίδια υλικά, ίδιος έλεγχος, σε πιο προσιτή τιμή.</p>
+        <ul><li>Περισσότερες ελεύθερες ώρες, και απογεύματα</li><li>Ίδια υλικά Le Mat</li><li>Κάθε σετ περνά από τον δικό μου έλεγχο</li></ul>
+        <a class="btn o" href="kratisi.html?who=team" style="margin-top:10px">Κλείσε με την ομάδα</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="rv" style="margin-bottom:30px"><p class="kick">Aftercare</p><h2 style="margin-top:14px">Για να κρατήσουν <span class="it">περισσότερο.</span></h2></div>
+    <div class="care rv">
+      <div><b>24h</b><h3>Μακριά από νερό</h3><p>Το πρώτο 24ωρο η κόλλα δένει. Χωρίς ατμό, σάουνα και πολύ ζεστό ντους.</p></div>
+      <div><b>01</b><h3>Καθάρισμα κάθε μέρα</h3><p>Με foam χωρίς λάδια, όπως το Le Mat Clean & Care, και ένα μαλακό πινέλο.</p></div>
+      <div><b>02</b><h3>Βούρτσισμα</h3><p>Ένα πέρασμα το πρωί με το βουρτσάκι που σου δίνουμε. Ποτέ τρίψιμο.</p></div>
+      <div><b>2–3</b><h3>Εβδομάδες για συμπλήρωση</h3><p>Σου στέλνουμε υπενθύμιση. Μετά τις 3 εβδομάδες χρειάζεται συνήθως νέο σετ.</p></div>
+    </div>
+    <div class="faq rv" style="margin-top:60px">
+      <details><summary>Πόσο κρατάει το ραντεβού;</summary><p>Ένα πλήρες σετ θέλει περίπου 2 με 2,5 ώρες, η συμπλήρωση από 75 λεπτά. Έλα με καθαρά μάτια χωρίς μάσκαρα.</p></details>
+      <details><summary>Θα βαρύνουν τις δικές μου βλεφαρίδες;</summary><p>Όχι, αν διαλέξουμε σωστό πάχος και μάκρος. Γι' αυτό κοιτάμε πρώτα τη φυσική σου βλεφαρίδα και μετά το look.</p></details>
+      <details><summary>Τι γίνεται αν αργήσω ή ακυρώσω;</summary><p class="ph" data-note="Όροι ακύρωσης: θα μπουν οι δικοί σας">Ακύρωση δωρεάν έως 24 ώρες πριν, με ένα κλικ από το SMS. Με καθυστέρηση πάνω από 15 λεπτά μπορεί να χρειαστεί να μικρύνει το σετ.</p></details>
+      <details><summary>Κάνετε και φρύδια;</summary><p>Ναι: σχήμα και βαφή, laminating και μόνιμο μακιγιάζ (PMU) φρυδιών μετά από συνάντηση γνωριμίας.</p></details>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="visit rv">
+      <div class="in">
+        <p class="kick">Ο νέος μας χώρος</p>
+        <h2 style="font-size:48px;margin-top:12px">Στο Λιμάνι.</h2>
+        <dl>
+          <dt>Πού</dt><dd class="ph" data-note="Ακριβής διεύθυνση: θα μπει η δική σας">Περιοχή Λιμάνι, Θεσσαλονίκη</dd>
+          <dt>Ώρες</dt><dd class="ph" data-note="Ωράριο ενδεικτικό">Δευτέρα – Σάββατο, 10:00 – 20:00 · μόνο με ραντεβού</dd>
+          <dt>Γλώσσες</dt><dd>Ελληνικά · Русский · English</dd>
+        </dl>
+        <a class="btn" href="kratisi.html">Κλείσε ραντεβού</a>
+      </div>
+      <iframe loading="lazy" title="Χάρτης: Λιμάνι Θεσσαλονίκης" src="https://www.google.com/maps?q=Ladadika,+Thessaloniki&z=15&output=embed"></iframe>
+    </div>
+  </div></section>
+</main>
+<script src="hz.js?v=1"></script>
+</body>
+</html>

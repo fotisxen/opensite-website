@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="el" class="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κράτηση τραπεζιού · Phos Rooftop Bar Restaurant</title>
+<meta name="description" content="Κλείσε τραπέζι στο Phos online: μέρα, ώρα με βάση τη δύση του ηλίου, άτομα και θέση.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ph.css?v=1">
+<script>(function(){var h=document.documentElement;try{var q=new URLSearchParams(location.search);if(q.has("clean")||sessionStorage.getItem("ph-clean")==="1")h.classList.remove("notes");if(q.has("clean"))h.classList.add("clean");}catch(e){}})();</script>
+</head>
+<body data-page="book">
+<main>
+  <header class="phead"><div class="wrap">
+    <div><p class="kick" style="margin-bottom:20px">Κράτηση · χωρίς προκαταβολή</p><h1>Ένα τραπέζι <em>στο φως.</em></h1></div>
+    <p style="max-width:380px">Οι ώρες με την πορτοκαλί τελεία πέφτουν στη golden hour εκείνης της μέρας. Τις υπολογίζουμε από τη δύση του ηλίου στην Αθήνα.</p>
+  </div></header>
+
+  <div class="wrap bk">
+    <form id="bookForm" novalidate>
+      <div class="step">
+        <h3><small>01</small>Μέρα</h3>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="step">
+        <h3><small>02</small>Ώρα</h3>
+        <div class="slots" id="slots"></div>
+        <div class="legend"><span><i></i>Golden hour</span><span id="ssNote"></span><span style="text-decoration:line-through">πλήρες</span></div>
+      </div>
+      <div class="step">
+        <h3><small>03</small>Άτομα</h3>
+        <div class="cnt"><button type="button" id="minus" aria-label="Λιγότερα">−</button><b id="ppl">2</b><button type="button" id="plus" aria-label="Περισσότερα">+</button></div>
+        <p id="big" style="display:none;margin-top:14px;font-size:14.5px">Για παρέα πάνω από 8 άτομα, σου κρατάμε ολόκληρη γωνία. Στείλε μας και ένα <a href="#private" style="border-bottom:1px solid var(--amber)">αίτημα εκδήλωσης</a> για μενού και ποτά.</p>
+      </div>
+      <div class="step">
+        <h3><small>04</small>Πού θες να κάτσεις</h3>
+        <div class="zones">
+          <button type="button" class="zone on" data-z="edge"><img src="img/p12.webp" alt=""><div><b>Πρώτη σειρά</b><small>Στο κάγκελο, με θέα Λυκαβηττό</small></div></button>
+          <button type="button" class="zone" data-z="bar"><img src="img/p07.webp" alt=""><div><b>Στο bar</b><small>Μπροστά στους bartenders</small></div></button>
+          <button type="button" class="zone" data-z="lounge"><img src="img/p04.webp" alt=""><div><b>Lounge</b><small>Καναπέδες, για μεγαλύτερες παρέες</small></div></button>
+        </div>
+      </div>
+      <div class="step">
+        <h3><small>05</small>Τα στοιχεία σου</h3>
+        <div class="g2">
+          <div class="fld"><label for="nm">Ονοματεπώνυμο</label><input id="nm" autocomplete="name"></div>
+          <div class="fld"><label for="tel">Κινητό</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="69…"></div>
+        </div>
+        <div class="fld"><label for="occ">Περίσταση</label><select id="occ"><option>Απλά για ένα ποτό</option><option>Γενέθλια</option><option>Επέτειος</option><option>Πρόταση γάμου (θα σας βοηθήσουμε)</option><option>Επαγγελματικό</option></select></div>
+        <div class="fld"><label for="nt">Κάτι που πρέπει να ξέρουμε;</label><textarea id="nt" rows="2" placeholder="αλλεργίες, καρέκλα για μωρό, τούρτα…"></textarea></div>
+      </div>
+    </form>
+
+    <aside class="sum">
+      <img id="sImg" src="img/p12.webp" alt="">
+      <div class="in">
+        <p class="kick">Η κράτησή σου</p>
+        <dl>
+          <dt>Μέρα</dt><dd id="sDay">—</dd>
+          <dt>Ώρα</dt><dd id="sTime">—</dd>
+          <dt>Άτομα</dt><dd id="sPpl">2 άτομα</dd>
+          <dt>Θέση</dt><dd id="sZone">—</dd>
+          <dt>Event</dt><dd id="sEv">—</dd>
+        </dl>
+        <button class="btn fill" form="bookForm" type="submit">Επιβεβαίωση κράτησης</button>
+        <p class="err" id="err"></p>
+        <p class="fine">Κρατάμε το τραπέζι 15 λεπτά. Αν αργείς, στείλε μας ένα μήνυμα. Ακύρωση με ένα κλικ από το SMS.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="sec" id="private" style="border-top:1px solid var(--line);scroll-margin-top:80px"><div class="wrap split">
+    <div class="rv"><img src="img/p05.webp" alt="Πάρτι στο Phos" style="width:100%;aspect-ratio:4/5;object-fit:cover"></div>
+    <div class="rv">
+      <p class="kick">Ιδιωτικές εκδηλώσεις</p>
+      <h2 style="margin:14px 0 18px">Γενέθλια, εταιρικά, <em>όλο το rooftop.</em></h2>
+      <p>Πες μας τι γιορτάζεις και πόσοι θα είστε. Σου στέλνουμε πρόταση με μενού, ποτά και κόστος μέσα στη μέρα.</p>
+      <form id="evForm" style="margin-top:26px">
+        <div class="g2">
+          <div class="fld"><label>Τύπος</label><select><option>Γενέθλια</option><option>Εταιρικό</option><option>Αρραβώνας / πρόταση</option><option>Κλειστό rooftop</option></select></div>
+          <div class="fld"><label>Άτομα (περίπου)</label><input type="number" min="8" value="20"></div>
+          <div class="fld"><label>Ημερομηνία</label><input type="date"></div>
+          <div class="fld"><label>Κινητό</label><input id="evTel" type="tel" inputmode="tel" placeholder="69…"></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:10px">Στείλε αίτημα</button>
+      </form>
+    </div>
+  </div></section>
+
+  <div class="modal" id="done" role="dialog" aria-modal="true">
+    <div class="box">
+      <span class="ring"></span>
+      <h3>Τα λέμε <em>εκεί.</em></h3>
+      <p id="mTxt"></p>
+      <code id="mCode">PH-0000</code>
+      <p style="font-size:13px;color:var(--mute)">Κωδικός κράτησης. Δεν χρειάζεται να τον θυμάσαι, είναι και στο SMS.</p>
+      <button class="btn" data-close style="margin-top:20px">Κλείσιμο</button>
+    </div>
+  </div>
+</main>
+<script src="ph.js?v=1"></script>
+</body>
+</html>
