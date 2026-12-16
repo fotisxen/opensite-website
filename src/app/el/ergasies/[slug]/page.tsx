@@ -8,6 +8,7 @@ import HeroGlow from "@/components/greek/HeroGlow";
 import Reveal from "@/components/landing/Reveal";
 import Link from "next/link";
 import { getGreekCase, greekCases } from "@/lib/greek";
+import { guideForCase } from "@/lib/guides";
 
 export function generateStaticParams() {
   return greekCases.map((c) => ({ slug: c.slug }));
@@ -29,6 +30,7 @@ export default async function GreekCasePage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const c = getGreekCase(slug);
   if (!c) notFound();
+  const guide = guideForCase(c.slug);
 
   return (
     <GreekFrame>
@@ -53,6 +55,14 @@ export default async function GreekCasePage({ params }: { params: Promise<{ slug
           >
             Δείτε το site
           </a>
+        )}
+        {guide && (
+          <p className="mt-3 font-body-md text-body-md text-text-secondary">
+            Δείτε επίσης:{" "}
+            <Link href={`/el/${guide.slug}/`} className="text-primary underline underline-offset-4">
+              {guide.navLabel}
+            </Link>
+          </p>
         )}
       </section>
 

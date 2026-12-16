@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
 import { getAllArticles } from "@/lib/contentful";
 import { greekCases } from "@/lib/greek";
+import { guides } from "@/lib/guides";
 import { landingKeys, landings } from "@/lib/landing";
 
 const BASE_URL = "https://opensite.gr";
@@ -36,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "el/schetika/",
     "el/epikoinonia/",
     ...greekCases.map((c) => `el/ergasies/${c.slug}/`),
+    ...guides.map((g) => `el/${g.slug}/`),
   ].map((route) => ({
     url: `${BASE_URL}/${route}`,
     lastModified: new Date(),

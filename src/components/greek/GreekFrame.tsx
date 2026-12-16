@@ -2,6 +2,7 @@ import Link from "next/link";
 import CookieSettingsLink from "@/components/CookieSettingsLink";
 import ContactButtons from "@/components/landing/ContactButtons";
 import { GREEK_NAV } from "@/lib/greek";
+import { guides } from "@/lib/guides";
 import { hasCompanyIdentity } from "@/lib/legal";
 import { siteConfig } from "@/lib/site.config";
 import GreekNav from "./GreekNav";
@@ -49,6 +50,13 @@ export default function GreekFrame({
                 <li key={link.href}>
                   <Link href={link.href} className="inline-flex min-h-[32px] items-center hover:text-text-primary">
                     {link.label}
+                  </Link>
+                </li>
+              ))}
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/el/${g.slug}/`} className="inline-flex min-h-[32px] items-center hover:text-text-primary">
+                    {g.navLabel}
                   </Link>
                 </li>
               ))}

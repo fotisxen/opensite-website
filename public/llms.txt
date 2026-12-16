@@ -1,0 +1,32 @@
+# OpenSite
+
+> OpenSite is a web development studio in Thessaloniki, Greece. It builds websites, e-shops, custom admin panels and CRMs for small and medium businesses across Greece and Cyprus. Clients speak directly with the developer who builds their site, and see a free sample of their home page before they decide.
+
+- Location: Thessaloniki, Greece. Serves all of Greece and Cyprus, remotely.
+- Languages: Greek and English.
+- Contact: info@opensite.gr, +30 698 449 6660, https://opensite.gr/el/epikoinonia/
+- Specialities: e-shops connected to the SoftOne ERP (PrestaShop, WooCommerce), restaurant and hospitality websites with table booking, storytelling websites, website redesigns that keep Google rankings, custom CRMs and admin panels.
+
+## Services (Greek)
+
+- [Υπηρεσίες](https://opensite.gr/el/ypiresies/): websites, e-shops, redesigns, CRM, SharePoint intranets, desktop and mobile apps, SEO.
+- [Κατασκευή ιστοσελίδων](https://opensite.gr/kataskevi-istoselidon/): websites for businesses across Greece.
+- [Δημιουργία eshop](https://opensite.gr/kataskevi-eshop/): e-shops for stores across Greece.
+- [E-shop με σύνδεση SoftOne](https://opensite.gr/el/eshop-softone/): e-shops that sync products, prices and quantities with the SoftOne ERP.
+- [Ιστοσελίδα για εστιατόριο](https://opensite.gr/el/istoselida-estiatoriou/): restaurant websites with menu, booking, opening hours and maps.
+- [Ανακατασκευή ιστοσελίδας](https://opensite.gr/anakataskevi-istoselidas/): rebuilding slow or old websites on the same domain.
+
+## Work (live client sites)
+
+- [Γκώνιας Τροφοδοσίες](https://opensite.gr/el/ergasies/gkonias/): B2B e-shop for a food service supplier in Lamia, connected to SoftOne. Live: https://gkonias.gr/
+- [Αρχοντικό Meat Restaurant](https://opensite.gr/el/ergasies/archontiko/): steakhouse with two locations (Thermi, Halkidiki), showcase of cuts and table booking. Live: https://archontikomeat.com/
+- [The Platterie Box](https://opensite.gr/el/ergasies/platterie-box/): storytelling site for a deli in Thessaloniki. Live: https://theplatteriebox.gr/
+- [Χαλκίδης Καθαρισμοί](https://opensite.gr/el/ergasies/chalkidis-katharismoi/): cleaning company in Thessaloniki. Live: https://chalkidis-katharismoi.gr/
+- [DF Real Estate](https://opensite.gr/el/ergasies/df-real-estate/): real estate listings in two languages, with a private CRM. Live: https://df-real-estate.com/
+- [All work](https://opensite.gr/el/ergasies/)
+
+## About
+
+- [Σχετικά](https://opensite.gr/el/schetika/)
+- [About (English)](https://opensite.gr/about/)
+- Google rating: 4.9 from 14 reviews.
