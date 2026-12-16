@@ -22,7 +22,9 @@ const KEY = process.env.GEMI_API_KEY;
 if (!gemiNo || !manualPath || !outPath) { console.error("Χρήση: node gemi-sync.mjs <ΓΕΜΗ> <manual.json> <out.json>"); process.exit(1); }
 
 const BASE = "https://opendata-api.businessportal.gr/api/opendata/v1";
-const ENDPOINTS = { company: `/companies/${gemiNo}`, persons: `/companies/${gemiNo}/persons`, history: `/companies/${gemiNo}/documents` };
+// Επιβεβαιωμένα στο Swagger (opendata-api.businessportal.gr/api-docs) με πραγματικό κλειδί, 2026-12-16.
+// Οι διαχειριστές/εταίροι έρχονται μέσα στο /companies/{arGemi} (πεδίο persons)· δεν υπάρχει /persons.
+const ENDPOINTS = { company: `/companies/${gemiNo}`, history: `/companies/${gemiNo}/documents` };
 
 async function api(path) {
   const r = await fetch(BASE + path, { headers: { api_key: KEY, accept: "application/json" } });
@@ -44,11 +46,11 @@ let out;
 try {
   if (!KEY) throw new Error("Λείπει το GEMI_API_KEY");
   const c = await api(ENDPOINTS.company); await pause(8000);
-  const persons = await api(ENDPOINTS.persons).catch(() => []); await pause(8000);
-  const docs = await api(ENDPOINTS.history).catch(() => []);
+  const persons = c.persons ?? [];
+  const docs = await api(ENDPOINTS.history).catch(() => ({}));
 
-  const addr = [pick(c, "address.street", "street"), pick(c, "address.streetNumber", "streetNumber")].filter(Boolean).join(" ");
-  const city = [pick(c, "address.zipCode", "zipCode"), pick(c, "address.city", "city", "municipality.descr")].filter(Boolean).join(" ");
+  const addr = [pick(c, "street"), pick(c, "streetNumber")].filter(Boolean).join(" ");
+  const city = [pick(c, "zipCode"), pick(c, "city", "municipality.descr")].filter(Boolean).join(" ");
 
   out = {
     syncedAt: new Date().toISOString(),
@@ -58,24 +60,33 @@ try {
       title: G(pick(c, "coTitlesEl.0", "distinctiveTitle")) ?? M(manual.title),
       legalForm: G(pick(c, "legalType.descr", "legalForm")),
       gemi: G(pick(c, "arGemi", "gemiNumber") ?? gemiNo),
-      afm: G(pick(c, "afm", "vatNumber")),
-      doy: G(pick(c, "doy.descr", "taxOffice")),
+      afm: G(pick(c, "afm")),
+      doy: G(pick(c, "doy.descr", "taxOffice")) ?? M(manual.doy),   // το API δεν δίνει ΔΟΥ
       status: G(pick(c, "status.descr", "status")),
       founded: G(pick(c, "incorporationDate", "registrationDate")),
       seat: G(pick(c, "municipality.descr", "seat")),
       address: G([addr, city].filter(Boolean).join(", ") || undefined),
-      kad: G(pick(c, "activities.0.activity.descr", "mainActivity")),
-      capital: G(Number(pick(c, "capital.0.capitalStock", "capital"))) ?? M(manual.capital),
+      kad: G((c.activities ?? []).find(a => a.type === "Κύρια" && !a.dtTo)?.activity?.descr ?? pick(c, "activities.0.activity.descr")),
+      capital: G(pick(c, "capital.0.capitalStock", "capital.0.amount")) ?? M(manual.capital),
       office: G(pick(c, "gemiOffice.descr", "chamber")),
       guarantee: M(manual.guarantee),
       phone: M(manual.phone), email: M(manual.email), website: M(manual.website),
     }).filter(([, v]) => v)),
-    managers: (Array.isArray(persons) ? persons : persons.persons ?? [])
-      .filter(p => /διαχειρ/i.test(pick(p, "capacity.descr", "role") ?? ""))
-      .map(p => ({ name: pick(p, "fullName", "name"), role: pick(p, "capacity.descr", "role"), since: pick(p, "dateFrom", "since"), source: "gemi" })),
-    partners: manual.partners.map(p => ({ ...p, source: "manual" })),
-    history: (Array.isArray(docs) ? docs : docs.documents ?? [])
-      .map(d => ({ date: pick(d, "dateAnnounced", "date"), text: pick(d, "subject", "description"), source: "gemi" }))
+    managers: persons.filter(p => !p.dtTo && /διαχειρ/i.test(p.role ?? ""))
+      .map(p => ({ name: (p.personName ?? p.businessName ?? "").trim(), role: p.role, since: p.dtFrom, source: "gemi" })),
+    // Εταίροι + ποσοστά από το ΓΕΜΗ· διεύθυνση/λοιπά (αν υπάρχουν) από το manual, με ταίριασμα ονόματος
+    partners: (() => {
+      const g = persons.filter(p => !p.dtTo && p.category === "Εταίροι");
+      if (!g.length) return (manual.partners ?? []).map(p => ({ ...p, source: "manual" }));
+      const norm = x => (x ?? "").replace(/\s+/g, " ").trim().toUpperCase();
+      return g.map(p => {
+        const name = (p.personName ?? p.businessName ?? "").trim();
+        const m = (manual.partners ?? []).find(x => norm(x.name) === norm(name)) ?? {};
+        return { contributions: [], capital: 0, ...m, name, shares: parseFloat(String(p.percentage ?? "").replace(",", ".")) || m.shares, source: "gemi" };
+      });
+    })(),
+    history: [...(docs.decision ?? []), ...(docs.publication ?? [])]
+      .map(d => ({ date: pick(d, "dateAnnounced", "dateRegistrated"), text: pick(d, "decisionSubject", "summary", "subject"), source: "gemi" }))
       .filter(h => h.date && h.text).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15),
   };
   if (!out.managers.length && manual.managers) out.managers = manual.managers.map(m => ({ ...m, source: "manual" }));
