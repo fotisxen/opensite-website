@@ -14,6 +14,7 @@
 - [Δημιουργία eshop](https://opensite.gr/kataskevi-eshop/): e-shops for stores across Greece.
 - [E-shop με σύνδεση SoftOne](https://opensite.gr/el/eshop-softone/): e-shops that sync products, prices and quantities with the SoftOne ERP.
 - [Ιστοσελίδα για εστιατόριο](https://opensite.gr/el/istoselida-estiatoriou/): restaurant websites with menu, booking, opening hours and maps.
+- [Ιστοσελίδα ΙΚΕ με στοιχεία από το ΓΕΜΗ](https://opensite.gr/el/istoselida-ike/): websites for Greek private companies (ΙΚΕ) with everything Article 47 of Law 4072/2012 requires, synced daily from the official ΓΕΜΗ Open Data API.
 - [Ανακατασκευή ιστοσελίδας](https://opensite.gr/anakataskevi-istoselidas/): rebuilding slow or old websites on the same domain.
 
 ## Work (live client sites)

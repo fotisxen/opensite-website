@@ -21,7 +21,7 @@ export function guideMetadata(g: Guide): Metadata {
 }
 
 export default function GuidePage({ guide: g }: { guide: Guide }) {
-  const c = getGreekCase(g.caseSlug);
+  const c = g.caseSlug ? getGreekCase(g.caseSlug) : undefined;
   const url = `${BASE_URL}/el/${g.slug}/`;
 
   const jsonLd = [
@@ -106,6 +106,16 @@ export default function GuidePage({ guide: g }: { guide: Guide }) {
                 >
                   Όλο το έργο
                 </Link>
+              )}
+              {g.demoHref && (
+                <a
+                  href={g.demoHref}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-label-md text-label-md text-primary underline underline-offset-4"
+                >
+                  Δείτε το δείγμα
+                </a>
               )}
               {c?.link && (
                 <a
