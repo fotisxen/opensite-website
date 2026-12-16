@@ -91,3 +91,7 @@ export function englishCounterpart(pathname: string | null | undefined) {
 export function isAdminPath(pathname: string | null | undefined) {
   return normalize(pathname).startsWith("/admin");
 }
+
+// Pages written in Greek: the /el/ site plus the Greek landing pages outside it.
+export const GREEK_PATH_RE_SRC = "^\\/(el(\\/|$)|kataskevi-|anakataskevi-|efcharistoume)";
+export const isGreekPath = (pathname: string) => new RegExp(GREEK_PATH_RE_SRC).test(pathname);

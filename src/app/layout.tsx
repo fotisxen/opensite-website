@@ -3,6 +3,7 @@ import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import TrackingProvider from "@/components/TrackingProvider";
+import { GREEK_PATH_RE_SRC } from "@/lib/routes";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -31,7 +32,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        {/* One root layout serves both languages, so mark the Greek pages
+            (the /el/ site and the Greek landing pages) before first paint.
+            Hostinger runs this as a Node app, so a post-build HTML rewrite
+            is not possible. SiteChrome keeps it right on client navigation. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/${GREEK_PATH_RE_SRC}/.test(location.pathname))document.documentElement.lang="el"`,
+          }}
+        />
+      </head>
       <body className={`${sora.variable} ${inter.variable} overflow-x-hidden`}>
         <SiteChrome>{children}</SiteChrome>
         <TrackingProvider />
