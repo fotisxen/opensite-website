@@ -1,7 +1,30 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+
+// useInView only fires when the element crosses the viewport edge. A jump
+// (anchor link, fast scroll, scroll restore) can carry it from below the
+// screen to above with no crossing, leaving it at opacity 0 for good. This
+// adds a scroll check that also counts anything already on or above the screen.
+function useSeen(ref: RefObject<HTMLElement | null>, once: boolean, margin: `${number}px`) {
+  const inView = useInView(ref, { once, margin });
+  const [passed, setPassed] = useState(false);
+  useEffect(() => {
+    if (passed) return;
+    const check = () => {
+      const el = ref.current;
+      if (el && el.getBoundingClientRect().top < window.innerHeight) setPassed(true);
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("hashchange", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("hashchange", check);
+    };
+  }, [ref, passed]);
+  return inView || passed;
+}
 
 type FadeInProps = {
   children: ReactNode;
@@ -29,7 +52,7 @@ export function FadeIn({
   once = true,
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: "-80px" });
+  const isInView = useSeen(ref, once, "-80px");
   // Sideways offsets park the element off-screen before it animates in, which
   // makes the whole page pannable left/right on phones. Use a vertical offset there.
   const [narrow, setNarrow] = useState(false);
@@ -68,7 +91,7 @@ type StaggerProps = {
 
 export function Stagger({ children, className = "", stagger = 0.1 }: StaggerProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const isInView = useSeen(ref, true, "-60px");
 
   return (
     <motion.div

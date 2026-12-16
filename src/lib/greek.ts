@@ -54,6 +54,7 @@ export const greekServices: GreekService[] = [
   {
     id: "eshop",
     icon: "shopping_cart",
+    image: { src: "/work/gkonias.webp", width: 800, height: 500, alt: "Το e-shop της Γκώνιας Τροφοδοσίες" },
     title: "E-shop",
     summary: "Ηλεκτρονικό κατάστημα με απλή διαδρομή από το προϊόν στο checkout.",
     points: [

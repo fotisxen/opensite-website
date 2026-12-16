@@ -24,17 +24,29 @@ export default function WorkShot({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // A jump (anchor link, fast scroll) can carry the box past the screen
+    // without the observer seeing it cross, which left the screenshot empty.
+    // The scroll check loads anything already within reach or above.
+    const load = () => {
+      setShow(true);
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight + 200) load();
+    };
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          io.disconnect();
-        }
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) load();
       },
       { rootMargin: "200px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

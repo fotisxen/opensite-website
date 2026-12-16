@@ -1,7 +1,7 @@
 import { SeoStrategyPage } from "@/components/pages/SeoStrategyPage";
 
 export const metadata = {
-  title: "SEO Strategy | OpenSite",
+  title: "SEO Strategy",
   description:
     "Visibility is infrastructure, not luck, technical audits, keyword architecture, content systems, and authority building.",
 };

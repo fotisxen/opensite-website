@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!cs) return {};
 
   return {
-    title: `${cs.title} Case Study | OpenSite`,
+    title: `${cs.title} Case Study`,
     description: cs.subtitle,
     alternates: {
       canonical: `https://opensite.gr/case-studies/${slug}/`,
