@@ -106,6 +106,11 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#faf8f4}
 .tg{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:0;cursor:pointer}.tg input{accent-color:var(--por);width:16px;height:16px}
 .cmsSave{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px;box-shadow:0 -6px 20px rgba(0,0,0,.05);font-size:13px;color:var(--mute)}
 @media (max-width:1100px){.cmsg{grid-template-columns:minmax(0,1fr)}.cmsP{position:static}.cmsP iframe{height:70vh}}
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ok);background:#eef5ef;border:1px solid #cfe3d4;border-radius:20px;padding:6px 12px;font-weight:500}.conn i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(47,107,69,.18)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px}.chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:default}.chart div:hover{opacity:.75}.chart i{display:block;width:100%}.chart i:first-child{border-radius:3px 3px 0 0}
+.cx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:6px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 4px 0 10px;vertical-align:-1px}
+.ads .sync{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 @media (max-width:760px){
  .app{grid-template-columns:minmax(0,1fr)}
  .sd{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:40;transform:translateX(-100%);transition:.3s}.sd.on{transform:none}
@@ -133,7 +138,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#faf8f4}
 </div>
 <div class="scrim" id="scrim"></div><aside class="dr" id="dr"><div class="h"><div id="drH"></div><button id="drX" aria-label="Κλείσιμο">×</button></div><div class="b" id="drB"></div></aside>
 <div class="toast" id="toast"></div>
-<script src="rgcms.js?v=1"></script><script src="../rigopoulos-ekklisiastika/ek-data.js?v=1"></script><script src="rg-data.js?v=1"></script><script src="crm-cms.js?v=1"></script>
+<script src="rgcms.js?v=1"></script><script src="../rigopoulos-ekklisiastika/ek-data.js?v=1"></script><script src="rg-data.js?v=1"></script><script src="crm-cms.js?v=1"></script><script src="crm-ads.js?v=1"></script>
 <script>
 (() => {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -189,7 +194,7 @@ const upd=(id,fn)=>{const L=LS.get("rg-leads",[]);const l=L.find(x=>x.id===id);f
 const siteTag=l=>`<span class="tag ${SITE[l.site][1]}">${SITE[l.site][0]}</span>`;
 const srcTag=s=>s==="Google Ads"?`<span class="tag t-ads">Google Ads</span>`:`<span class="tag" style="background:#f1eee8;color:#6d655a">${esc(s)}</span>`;
 
-const NAVS=[["home","Επισκόπηση"],["pipe","Αιτήματα"],["appts","Ραντεβού"],["clients","Πελάτες"],["feasts","Εορτές ναών"]];
+const NAVS=[["home","Επισκόπηση"],["ads","Google Ads"],["pipe","Αιτήματα"],["appts","Ραντεβού"],["clients","Πελάτες"],["feasts","Εορτές ναών"]];
 function nav(){ const L=LS.get("rg-leads",[]); const nw=L.filter(l=>l.status==="new").length;
   const b=([k,t])=>`<button class="${k===view?"on":""}" data-v="${k}">${t}${k==="pipe"&&nw?`<i>${nw}</i>`:""}</button>`;
   $("#nav").innerHTML=`<h5>Πελάτες & αιτήματα</h5>`+NAVS.map(b).join("")+`<h5>Τα sites</h5>`+CMSV.nav.map(b).join("");
@@ -206,7 +211,7 @@ function home(){
   const nw=L.filter(l=>l.created>m30), won=L.filter(l=>l.status==="won"&&l.created>m30);
   const ap=L.filter(l=>l.appt&&l.appt>now&&l.appt<now+7*D);
   const open=L.filter(l=>l.status==="offer");
-  const ads=LS.get("rg-ads",{spend:360}), A=LS.get("rg-leads",[]).filter(l=>l.site==="ekkl"&&l.src==="Google Ads"&&l.created>m30);
+  const ads={spend:Math.round(ADSV.spend30())}, A=LS.get("rg-leads",[]).filter(l=>l.site==="ekkl"&&l.src==="Google Ads"&&l.created>m30);
   const aCalls=LS.get("rg-events",[]).filter(e=>e.site==="ekkl"&&e.src==="Google Ads"&&e.t>m30).length;
   const aWon=A.filter(l=>l.status==="won").reduce((s,l)=>s+(+l.value||0),0);
   const conv=A.length+aCalls, cpl=conv?ads.spend/conv:0;
@@ -222,7 +227,8 @@ function home(){
     <div class="card"><h3>Από πού ήρθαν <small>αιτήματα + κλήσεις, 30 ημ.</small></h3><div class="bars">${Object.entries(srcs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><i class="${k==="Google Ads"?"ads":""}" style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join("")||"<p class='empty'>Καμία κίνηση ακόμα</p>"}</div></div>
   </div><div>
     ${site!=="jewel"?`<div class="card ads"><h3>Google Ads · Εκκλησιαστικά <small>30 ημέρες</small></h3>
-      <label>Έξοδα διαφήμισης μήνα <input id="spend" type="number" min="0" value="${ads.spend}"> €</label>
+      <div class="sync"><span class="conn"><i></i>Συνδεδεμένο · ${new Date(ADSV.lastSync()).toLocaleString("el-GR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}</span><button class="btn" data-v2="ads">Αναλυτικά →</button></div>
+      <p style="font-size:13px;color:var(--mute);margin:-4px 0 12px">Έξοδα 30 ημερών από το Google Ads: <b style="color:var(--ink)">${eur(ads.spend)}</b></p>
       <div class="g"><div><span>Αιτήματα</span><b>${A.length}</b></div><div><span>Κλήσεις / Viber</span><b>${aCalls}</b></div><div><span>Κόστος / επαφή</span><b>${eur(cpl)}</b></div><div><span>Κερδισμένα</span><b>${A.filter(l=>l.status==="won").length}</b></div><div><span>Τζίρος από Ads</span><b>${eur(aWon)}</b></div><div><span>Απόδοση</span><b>${ads.spend?(aWon/ads.spend).toFixed(1)+"×":"—"}</b></div></div>
       <p style="font-size:12.5px;color:var(--mute);margin-top:12px">Κάθε αίτημα και κάθε πάτημα στο τηλέφωνο από επισκέπτη της διαφήμισης σημαδεύεται αυτόματα «Google Ads». Έτσι ξέρετε τι φέρνει κάθε ευρώ.</p></div>`:""}
     <div class="card"><h3>Επόμενα ραντεβού <small>Κοσμήματα</small></h3>${LS.get("rg-leads",[]).filter(l=>l.appt&&l.appt>now).sort((a,b)=>a.appt-b.appt).slice(0,4).map(l=>`<div class="ap" data-open="${l.id}" style="grid-template-columns:90px minmax(0,1fr)"><time style="font-size:13.5px">${new Date(l.appt).toLocaleDateString("el-GR",{weekday:"short",day:"numeric"})}<br>${new Date(l.appt).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"})}</time><div><b>${esc(l.name)}</b><br><span style="color:var(--mute);font-size:13px">${esc(l.what)}</span></div></div>`).join("")||"<p class='empty'>Κανένα</p>"}</div>
@@ -276,7 +282,10 @@ function render(){
   nav();
   if(CMSV.views[view]){ CMSV.show(view, render._c!==view); render._c=view; return; }
   render._c=view;
-  $("#main").innerHTML=({home,pipe,appts,clients,feasts})[view]();
+  const H={esc,eur,LS,now,toast,render};
+  $("#main").innerHTML=({home,pipe,appts,clients,feasts,ads:()=>ADSV.view(H)})[view]();
+  if(view==="ads") ADSV.bind(H);
+  $$("[data-v2]").forEach(b=>b.onclick=()=>{view=b.dataset.v2;render();scrollTo(0,0)});
   $$("[data-s]").forEach(b=>b.onclick=()=>{site=b.dataset.s;render()});
   $$("[data-open]").forEach(b=>b.onclick=()=>openLead(b.dataset.open));
   const qi=$("#q"); if(qi){qi.oninput=e=>{q=e.target.value;const p=qi.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};}
