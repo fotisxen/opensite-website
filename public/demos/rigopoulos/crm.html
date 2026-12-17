@@ -92,6 +92,20 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#faf8f4}
 .empty{color:var(--mute);padding:30px;text-align:center}
 .mtop{display:none}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+.sd nav h5{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8b7f6c;margin:18px 12px 6px;font-weight:600}
+.cmsg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.cmsP{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmsBar{display:flex;justify-content:space-between;padding:9px 14px;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line)}.cmsBar a{color:var(--por);font-weight:600;text-decoration:none}
+.cmsP iframe{display:block;width:100%;height:calc(100vh - 220px);border:0}
+.cmsS h3{display:flex;justify-content:space-between;gap:10px;align-items:center}.cmsS.off{opacity:.55}.cmsS.off .fld{display:none}
+.fld{margin-bottom:12px}.fl{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fl .chg{font-style:normal;text-transform:none;letter-spacing:0;background:#fbefe0;color:var(--warn);border-radius:4px;padding:0 6px}.fl .rs{text-transform:none;letter-spacing:0;color:var(--por);font-size:12px;text-decoration:underline}
+.fld textarea{display:block;width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;font:inherit;font-size:14px;resize:vertical;line-height:1.45}
+.fld textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.imgf{display:flex;gap:12px;align-items:center}.imgf img{width:110px;height:80px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.imgf>div{display:flex;gap:6px;flex-wrap:wrap}
+.tg{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:0;cursor:pointer}.tg input{accent-color:var(--por);width:16px;height:16px}
+.cmsSave{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px;box-shadow:0 -6px 20px rgba(0,0,0,.05);font-size:13px;color:var(--mute)}
+@media (max-width:1100px){.cmsg{grid-template-columns:minmax(0,1fr)}.cmsP{position:static}.cmsP iframe{height:70vh}}
 @media (max-width:760px){
  .app{grid-template-columns:minmax(0,1fr)}
  .sd{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:40;transform:translateX(-100%);transition:.3s}.sd.on{transform:none}
@@ -119,6 +133,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#faf8f4}
 </div>
 <div class="scrim" id="scrim"></div><aside class="dr" id="dr"><div class="h"><div id="drH"></div><button id="drX" aria-label="Κλείσιμο">×</button></div><div class="b" id="drB"></div></aside>
 <div class="toast" id="toast"></div>
+<script src="rgcms.js?v=1"></script><script src="../rigopoulos-ekklisiastika/ek-data.js?v=1"></script><script src="rg-data.js?v=1"></script><script src="crm-cms.js?v=1"></script>
 <script>
 (() => {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -176,7 +191,8 @@ const srcTag=s=>s==="Google Ads"?`<span class="tag t-ads">Google Ads</span>`:`<s
 
 const NAVS=[["home","Επισκόπηση"],["pipe","Αιτήματα"],["appts","Ραντεβού"],["clients","Πελάτες"],["feasts","Εορτές ναών"]];
 function nav(){ const L=LS.get("rg-leads",[]); const nw=L.filter(l=>l.status==="new").length;
-  $("#nav").innerHTML=NAVS.map(([k,t])=>`<button class="${k===view?"on":""}" data-v="${k}">${t}${k==="pipe"&&nw?`<i>${nw}</i>`:""}</button>`).join("");
+  const b=([k,t])=>`<button class="${k===view?"on":""}" data-v="${k}">${t}${k==="pipe"&&nw?`<i>${nw}</i>`:""}</button>`;
+  $("#nav").innerHTML=`<h5>Πελάτες & αιτήματα</h5>`+NAVS.map(b).join("")+`<h5>Τα sites</h5>`+CMSV.nav.map(b).join("");
   $$("#nav [data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;$("#sd").classList.remove("on");render();});
 }
 const top=(t,p,extra="")=>`<div class="top"><div><h1>${t}</h1><p>${p}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${extra}<div class="sw">${[["all","Όλα"],["jewel","Κοσμήματα"],["ekkl","Εκκλησιαστικά"]].map(([k,t])=>`<button class="${k===site?"on":""}" data-s="${k}">${t}</button>`).join("")}</div></div></div>`;
@@ -251,11 +267,15 @@ function openLead(id){
   $("#dr").classList.add("on");$("#scrim").classList.add("on");
 }
 const close=()=>{$("#dr").classList.remove("on");$("#scrim").classList.remove("on")};
+const openDr=(h,b)=>{$("#drH").innerHTML=h;$("#drB").innerHTML=b;$("#drB").scrollTop=0;$("#dr").classList.add("on");$("#scrim").classList.add("on")};
+window.__crm={render:()=>render(),openDr,closeDr:close,toast};
 $("#drX").onclick=close;$("#scrim").onclick=close;addEventListener("keydown",e=>e.key==="Escape"&&close());
 $("#mb").onclick=()=>$("#sd").classList.toggle("on");
 
 function render(){
   nav();
+  if(CMSV.views[view]){ CMSV.show(view, render._c!==view); render._c=view; return; }
+  render._c=view;
   $("#main").innerHTML=({home,pipe,appts,clients,feasts})[view]();
   $$("[data-s]").forEach(b=>b.onclick=()=>{site=b.dataset.s;render()});
   $$("[data-open]").forEach(b=>b.onclick=()=>openLead(b.dataset.open));
@@ -264,7 +284,7 @@ function render(){
   const cv=$("#csv"); if(cv) cv.onclick=()=>{const rows=[["Κωδικός","Site","Πηγή","Ημερομηνία","Όνομα","Τηλέφωνο","Ναός","Θέμα","Κατάσταση","Αξία"]].concat(leads().map(l=>[l.ref,SITE[l.site][0],l.src,new Date(l.created).toLocaleDateString("el-GR"),l.name,l.phone,l.naos||"",l.what,stName(l.status),l.value||0]));const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="rigopoulos-pelates.csv";a.click();};
 }
 render();
-addEventListener("storage",render);
+addEventListener("storage",e=>{ if(!CMSV.views[view]&&e.key!=="rg-cms") render(); });
 })();
 </script>
 </body>

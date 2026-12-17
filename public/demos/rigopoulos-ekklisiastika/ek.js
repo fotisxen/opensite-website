@@ -32,44 +32,20 @@ const CROSS = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 2h2.8
 const LOGO = `<svg viewBox="0 0 30 38" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 37V14C2 6.8 7.8 1 15 1s13 5.8 13 13v23z"/><path d="M15 9v20M9.5 15h11M11.5 25.5l7-3" stroke-width="1.6"/></svg>`;
 const BAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
 
-/* κατάλογος (ενδεικτικός) */
-const CATS = {
-  naos: [["skevi","Θεία Ευχαριστία"],["kandilia","Κανδήλια ναού"],["fos","Μανουάλια & κηροπήγια"],["thymiata","Θυμιατά"],["stavroi","Σταυροί ευλογίας"],["epend","Επενδύσεις & τέμπλο"]],
-  spiti: [["kandilia-s","Κανδήλια σπιτιού"],["eikones","Επάργυρες εικόνες"],["eikonostasia","Εικονοστάσια"],["thymiata-s","Θυμιατά σπιτιού"],["stavroi-s","Σταυροί"],["dora","Δώρα"]]
-};
-const MAT = { s:"Ασήμι 925", e:"Επάργυρο", g:"Επίχρυσο", b:"Ορείχαλκος" };
-const P = [
- {id:"n1",g:"naos",c:"skevi",im:"e10",n:"Σετ Θείας Ευχαριστίας",p:980,m:"seg",d:"Δισκοπότηρο, δισκάριο, αστερίσκος, λόγχη και λαβίδα, σε θήκη.",sp:[["Ύψος δισκοποτήρου","24 cm"],["Χρόνος κατασκευής","4–6 εβδομάδες"]]},
- {id:"n2",g:"naos",c:"skevi",im:"e09",pos:"62% 70%",n:"Δισκοπότηρο με σμάλτο",p:1450,m:"sg",d:"Χαρακτό σε ασήμι με σμάλτο και μικρές εικόνες στη βάση.",sp:[["Ύψος","28 cm"],["Σμάλτο","Βυζαντινό μπλε / κόκκινο"]]},
- {id:"n3",g:"naos",c:"kandilia",im:"e02",n:"Κανδήλι ναού «Βυζαντινό»",p:380,m:"seg",d:"Κρεμαστό, σφυρήλατο, με κόκκινο ή πράσινο ποτήρι.",sp:[["Ύψος","38 cm"],["Αλυσίδα","100 cm"]]},
- {id:"n4",g:"naos",c:"kandilia",im:"e04",n:"Κανδήλι ναού ασημένιο",p:420,m:"se",d:"Διάτρητο, με σφαιρίδια στις αλυσίδες, για προσκυνητάρι.",sp:[["Ύψος","34 cm"],["Ποτήρι","Γυάλινο, ανταλλακτικό"]]},
- {id:"n5",g:"naos",c:"kandilia",im:"e25",pos:"40% 40%",n:"Κανδήλι τέμπλου κρεμαστό",p:0,m:"seg",d:"Κατασκευάζεται στις διαστάσεις του ναού σας, μετά από αυτοψία.",sp:[["Διαστάσεις","Κατά παραγγελία"]]},
- {id:"n6",g:"naos",c:"fos",im:"e15",n:"Μανουάλι ναού",p:690,m:"eb",d:"Ορειχάλκινο με επαργύρωση ή επιχρύσωση, με θέσεις για 30 κεριά.",sp:[["Ύψος","110 cm"],["Θέσεις","30 κεριά"]]},
- {id:"n7",g:"naos",c:"fos",im:"e16",n:"Πολυκάντηλο προσκυνηταριού",p:540,m:"eg",d:"Για μπροστά από την εικόνα του προσκυνηταριού.",sp:[["Πλάτος","60 cm"]]},
- {id:"n8",g:"naos",c:"thymiata",im:"e17",pos:"52% 40%",n:"Θυμιατό λειτουργικό",p:260,m:"seg",d:"Με 12 κουδουνάκια, για την καθημερινή λειτουργία.",sp:[["Κουδουνάκια","12"],["Αλυσίδα","Διπλή"]]},
- {id:"n9",g:"naos",c:"stavroi",im:"e13",pos:"45% 55%",n:"Σταυρός ευλογίας",p:340,m:"sg",d:"Σκαλιστός, με πέτρες, για τον ιερέα. Χάραξη αφιέρωσης στην πίσω πλευρά.",sp:[["Μήκος","22 cm"]]},
- {id:"n10",g:"naos",c:"epend",im:"e06",n:"Επένδυση Ευαγγελίου",p:1200,m:"sg",d:"Σφυρήλατη επένδυση με παραστάσεις, στις διαστάσεις του βιβλίου σας.",sp:[["Παραστάσεις","Ανάσταση / Ευαγγελιστές"]]},
- {id:"n11",g:"naos",c:"epend",im:"e28",n:"Επένδυση εικόνας τέμπλου",p:0,m:"sg",d:"Ασημένια ή επάργυρη επένδυση για δεσποτικές εικόνες.",sp:[["Διαστάσεις","Μετά από αυτοψία"]]},
- {id:"n12",g:"naos",c:"stavroi",im:"e01",pos:"50% 30%",n:"Εξαπτέρυγα (ζεύγος)",p:1100,m:"eg",d:"Σφυρήλατα, με ξύλινο κοντάρι, για λιτανείες.",sp:[["Ύψος","180 cm"]]},
- {id:"s1",g:"spiti",c:"kandilia-s",im:"e03",n:"Κανδήλι σπιτιού",p:45,m:"eb",d:"Κρεμαστό, με κόκκινο ποτήρι.",sp:[["Ύψος","14 cm"]]},
- {id:"s2",g:"spiti",c:"eikonostasia",im:"e22",n:"Εικονοστάσι τοίχου",p:120,m:"b",d:"Ξύλινο με επάργυρη διακόσμηση και θέση για κανδήλι.",sp:[["Πλάτος","40 cm"]]},
- {id:"s3",g:"spiti",c:"eikones",im:"e19",pos:"50% 35%",n:"Επάργυρη εικόνα Παναγίας",p:85,m:"eg",d:"Σε ξύλο, με θήκη δώρου.",sp:[["Διαστάσεις","20 × 26 cm"]]},
- {id:"s4",g:"spiti",c:"eikones",im:"e18",pos:"45% 40%",n:"Επάργυρη εικόνα Χριστού",p:85,m:"eg",d:"Σε ξύλο, με θήκη δώρου.",sp:[["Διαστάσεις","20 × 26 cm"]]},
- {id:"s5",g:"spiti",c:"eikones",im:"e23",pos:"50% 45%",n:"Εικόνα με ασημένια επένδυση",p:240,m:"s",d:"Χειροποίητη επένδυση 925 σε αγιογραφία.",sp:[["Διαστάσεις","25 × 33 cm"]]},
- {id:"s6",g:"spiti",c:"thymiata-s",im:"e04",pos:"50% 75%",n:"Θυμιατό σπιτιού",p:38,m:"eb",d:"Μικρό, κρεμαστό ή με λαβή.",sp:[["Ύψος","12 cm"]]},
- {id:"s7",g:"spiti",c:"stavroi-s",im:"e31",n:"Ασημένιοι σταυροί",p:35,m:"sg",d:"Σε διάφορα μεγέθη, με αλυσίδα.",sp:[["Μήκος","2–5 cm"]]},
- {id:"s8",g:"spiti",c:"dora",im:"e26",n:"Δώρο χειροτονίας",p:150,m:"sg",d:"Επιστήθιος σταυρός ή εικόνα, με χαραγμένη αφιέρωση.",sp:[["Συσκευασία","Θήκη με βελούδο"]]},
- {id:"s9",g:"spiti",c:"dora",im:"e29",pos:"50% 40%",n:"Εικόνα δώρου γάμου",p:120,m:"eg",d:"Ζεύγος εικόνων για το στεφάνωμα ή δώρο στο ζευγάρι.",sp:[["Διαστάσεις","15 × 20 cm"]]},
- {id:"s10",g:"spiti",c:"kandilia-s",im:"e02",pos:"50% 55%",n:"Κανδήλι σπιτιού ασημένιο",p:160,m:"s",d:"Σφυρήλατο, 925, με χαραγμένα ονόματα.",sp:[["Ύψος","18 cm"]]}
-];
-const byId = id => P.find(p => p.id === id);
-const priceTxt = p => p.p ? `από <b>${eur(p.p)}</b>` : `<b>Τιμή μετά από μελέτη</b>`;
+/* κατάλογος: ek-data.js · αλλαγές από το CRM (rgcms.js) */
+const PG = location.pathname.split("/").pop().replace(".html","") || "demo";
+const CMS = RGCMS.apply("ekkl", PG), O = CMS.o || {};
+const { CATS, MAT } = window.EK_DATA;
+const ALLP = CMS.products || window.EK_DATA.P, P = ALLP.filter(p => !p.hide);
+const IM = im => RGCMS.imgSrc(im, "jpg");
+const byId = id => ALLP.find(p => p.id === id);
+const priceTxt = p => p.sale && p.p ? `<s style="color:var(--mute)">${eur(p.p)}</s> <b style="color:var(--por)">από ${eur(p.sale)}</b>` : p.p ? `από <b>${eur(p.p)}</b>` : `<b>Τιμή μετά από μελέτη</b>`;
 
 /* header / footer */
 const NAV = [["naos.html","Για τον ναό"],["spiti.html","Για το σπίτι & δώρα"],["epargyrosi.html","Επαργύρωση & επισκευή"],["demo.html#ergastirio","Εργαστήριο"],["demo.html#epikoinonia","Επικοινωνία"]];
 const on = h => (PAGE==="naos"&&h==="naos.html")||(PAGE==="spiti"&&h==="spiti.html")||(PAGE==="epa"&&h==="epargyrosi.html");
 document.body.insertAdjacentHTML("afterbegin", `
-<div class="bar"><div class="wrap"><span>Αποστολή σε όλη την Ελλάδα και την Κύπρο · <a href="epargyrosi.html#pascha">Επαργύρωση πριν το Πάσχα: κλείστε έγκαιρα</a></span><span><a href="tel:${TEL}" data-track="call">${TELT}</a> · Δευ–Σάβ</span></div></div>
+${O.bar && O.bar.on===false ? "" : `<div class="bar"><div class="wrap"><span>${O.bar && O.bar.text ? (O.bar.link?`<a href="${RGCMS.esc(O.bar.link)}">${RGCMS.md(O.bar.text)}</a>`:RGCMS.md(O.bar.text)) : `Αποστολή σε όλη την Ελλάδα και την Κύπρο · <a href="epargyrosi.html#pascha">Επαργύρωση πριν το Πάσχα: κλείστε έγκαιρα</a>`}</span><span><a href="tel:${TEL}" data-track="call">${TELT}</a> · Δευ–Σάβ</span></div></div>`}
 <header class="hdr"><div class="wrap">
   <a class="logo" href="demo.html">${LOGO}<span><b>RIGOPOULOS</b><small>Εκκλησιαστικά · Αίγιο</small></span></a>
   <nav>${NAV.map(([h,t])=>`<a href="${h}" class="${on(h)?"on":""}">${t}</a>`).join("")}</nav>
@@ -97,12 +73,12 @@ $("#ntog").onclick = () => H.classList.toggle("notes");
 document.addEventListener("click", e => { const a = e.target.closest("[data-track]"); if(a) track(a.dataset.track); });
 
 /* λίστα προσφοράς */
-let LIST = store.get("ek-list", []);
+let LIST = store.get("ek-list", []).filter(x => byId(x.id));
 const saveList = () => { store.set("ek-list", LIST); $("#qlN").textContent = LIST.length ? LIST.reduce((s,x)=>s+x.q,0) : ""; $$("[data-add]").forEach(b => { const inL = LIST.some(x=>x.id===b.dataset.add); b.classList.toggle("in", inL); b.textContent = inL ? "Στη λίστα ✓" : "Προσθήκη στη λίστα"; }); };
 const addList = (id, q=1, mat="", note="") => { const x = LIST.find(i=>i.id===id); if(x){ x.q += q; if(mat) x.mat=mat; if(note) x.note=note; } else LIST.push({id,q,mat:mat||MAT[byId(id).m[0]],note}); saveList(); toast(`«${byId(id).n}» μπήκε στη λίστα προσφοράς`); };
 function showList(){
   const draw = b => {
-    b.innerHTML = LIST.length ? `<p class="note">Δεν είναι καλάθι αγοράς. Μαζέψτε ό,τι σας ενδιαφέρει και στείλτε ένα αίτημα· σας απαντάμε με τιμή και χρόνο παράδοσης, συνήθως την ίδια μέρα.</p>${LIST.map((x,i)=>{ const p=byId(x.id); return `<div class="li"><img src="img/${p.im}.jpg" alt=""><div><b>${p.n}</b><small>${x.mat} · ${x.q} τεμ.${x.note?` · «${esc(x.note)}»`:""}</small></div><div style="text-align:right"><div class="qty" style="transform:scale(.85);transform-origin:right"><button type="button" data-m="${i}">−</button><input value="${x.q}" readonly aria-label="Ποσότητα"><button type="button" data-p="${i}">+</button></div><br><button type="button" class="rm" data-r="${i}">Αφαίρεση</button></div></div>`; }).join("")}
+    b.innerHTML = LIST.length ? `<p class="note">Δεν είναι καλάθι αγοράς. Μαζέψτε ό,τι σας ενδιαφέρει και στείλτε ένα αίτημα· σας απαντάμε με τιμή και χρόνο παράδοσης, συνήθως την ίδια μέρα.</p>${LIST.map((x,i)=>{ const p=byId(x.id); return `<div class="li"><img src="${IM(p.im)}" alt=""><div><b>${p.n}</b><small>${x.mat} · ${x.q} τεμ.${x.note?` · «${esc(x.note)}»`:""}</small></div><div style="text-align:right"><div class="qty" style="transform:scale(.85);transform-origin:right"><button type="button" data-m="${i}">−</button><input value="${x.q}" readonly aria-label="Ποσότητα"><button type="button" data-p="${i}">+</button></div><br><button type="button" class="rm" data-r="${i}">Αφαίρεση</button></div></div>`; }).join("")}
       <a class="btn btn-p" style="width:100%;margin-top:24px" href="prosfora.html">Συνέχεια στο αίτημα</a><a class="btn btn-o" style="width:100%;margin-top:8px" href="${VIBER}" data-track="viber">Στείλτε τη λίστα στο Viber</a>`
       : `<div class="empty"><p style="font:400 24px/1.3 'EB Garamond',serif;color:var(--ink);margin-bottom:8px">Η λίστα είναι άδεια</p>Πατήστε «Προσθήκη στη λίστα» σε όποιο είδος σας ενδιαφέρει.</div><a class="btn btn-o" style="width:100%" href="naos.html">Για τον ναό</a><a class="btn btn-o" style="width:100%;margin-top:8px" href="spiti.html">Για το σπίτι & δώρα</a>`;
     $$("[data-m]",b).forEach(x=>x.onclick=()=>{ const it=LIST[+x.dataset.m]; if(it.q>1) it.q--; saveList(); draw(b); });
@@ -116,9 +92,9 @@ $("#qlBtn").onclick = showList;
 /* καρτέλα είδους */
 function showItem(id){
   const p = byId(id); let mat = MAT[p.m[0]], q = 1;
-  openDr(p.n, `<div class="hero-im"><img src="img/${p.im}.jpg" alt="${p.n}" style="object-position:${p.pos||"50% 50%"}"></div>
+  openDr(p.n, `<div class="hero-im"><img src="${IM(p.im)}" alt="${p.n}" style="object-position:${p.pos||"50% 50%"}"></div>
     <p class="kick">${[...CATS.naos,...CATS.spiti].find(c=>c[0]===p.c)[1]}</p>
-    <p style="font:400 22px/1.3 'EB Garamond',serif;margin:8px 0 6px" class="ph" data-note="Ενδεικτικές τιμές: θα μπουν οι πραγματικές του καταστήματος">${p.p?"από "+eur(p.p):"Τιμή μετά από μελέτη"}</p>
+    <p style="font:400 22px/1.3 'EB Garamond',serif;margin:8px 0 6px" class="ph" data-note="Ενδεικτικές τιμές: θα μπουν οι πραγματικές του καταστήματος">${priceTxt(p)}</p>
     <p style="color:var(--ink2)">${p.d}</p>
     <ul class="spec">${p.sp.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("")}<li><span>Παράδοση</span><span>Σε όλη την Ελλάδα, ασφαλισμένη</span></li></ul>
     <label class="field"><span>Υλικό</span></label><div class="seg" id="iMat">${[...p.m].map(k=>`<button type="button" class="${MAT[k]===mat?"on":""}" data-mat="${MAT[k]}">${MAT[k]}</button>`).join("")}</div>
@@ -133,8 +109,15 @@ function showItem(id){
     });
 }
 
-const card = p => `<article class="card rv"><div class="im" data-item="${p.id}"><img src="img/${p.im}.jpg" alt="${p.n}" loading="lazy" style="object-position:${p.pos||"50% 50%"}"><span class="badge">${[...p.m].map(k=>MAT[k]).join(" · ")}</span></div><div class="b"><small>${[...CATS.naos,...CATS.spiti].find(c=>c[0]===p.c)[1]}</small><h3 data-item="${p.id}">${p.n}</h3><p class="pr">${priceTxt(p)}</p><button type="button" class="add" data-add="${p.id}">Προσθήκη στη λίστα</button></div></article>`;
+const card = p => `<article class="card rv"><div class="im" data-item="${p.id}"><img src="${IM(p.im)}" alt="${p.n}" loading="lazy" style="object-position:${p.pos||"50% 50%"}"><span class="badge">${[...p.m].map(k=>MAT[k]).join(" · ")}</span>${p.sale?`<span class="badge" style="bottom:52px;background:var(--por);color:#fff">Προσφορά</span>`:""}</div><div class="b"><small>${[...CATS.naos,...CATS.spiti].find(c=>c[0]===p.c)[1]}</small><h3 data-item="${p.id}">${p.n}</h3><p class="pr">${priceTxt(p)}</p><button type="button" class="add" data-add="${p.id}">Προσθήκη στη λίστα</button></div></article>`;
 document.addEventListener("click", e => { const i = e.target.closest("[data-item]"); if(i){ showItem(i.dataset.item); return; } const a = e.target.closest("[data-add]"); if(a){ if(LIST.some(x=>x.id===a.dataset.add)) showList(); else addList(a.dataset.add); } });
+
+/* προσφορές από το CRM */
+if(O.pascha === false) $$("#pascha").forEach(e => e.style.display = "none");
+if(O.promo && O.promo.on && (PG === "demo" || O.promo.all)){
+  const pr = O.promo;
+  $("main").insertAdjacentHTML("afterbegin", `<section class="promo" style="background:var(--por);color:#f7efe2"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 0">${pr.img?`<img src="${RGCMS.esc(pr.img)}" alt="" style="width:92px;height:92px;object-fit:cover;border-radius:46px 46px 0 0">`:""}<div style="flex:1;min-width:220px"><p class="kick" style="color:var(--gold2)">${RGCMS.md(pr.kick||"Προσφορά")}</p><p style="font:400 clamp(24px,2.6vw,34px)/1.2 'EB Garamond',serif;margin:6px 0 4px">${RGCMS.md(pr.title||"")}</p><p style="color:#e6d6c0;font-size:15px">${RGCMS.md(pr.text||"")}</p></div>${pr.cta?`<a class="btn btn-g" href="${RGCMS.esc(pr.link||"prosfora.html")}">${RGCMS.md(pr.cta)}</a>`:""}</div></section>`);
+}
 
 /* reveal */
 const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold:.06 });
@@ -155,7 +138,7 @@ if(feat){ feat.innerHTML = feat.dataset.ids.split(",").map(id=>card(byId(id))).j
 
 /* αντίστροφη μέτρηση: Ορθόδοξο Πάσχα 2/5/2027 */
 const cd = $("#cd");
-if(cd){ const T = new Date(2027,4,2,0,0,0); const tick = () => { const s = Math.max(0,(T-new Date())/1000); const v=[Math.floor(s/86400/7),Math.floor(s/86400%7),Math.floor(s%86400/3600)]; cd.innerHTML = v.map((x,i)=>`<div><b>${x}</b><small>${["Εβδομάδες","Ημέρες","Ώρες"][i]}</small></div>`).join(""); }; tick(); setInterval(tick, 60000); }
+if(cd){ const T = O.countdown ? new Date(O.countdown+"T00:00:00") : new Date(2027,4,2,0,0,0); const tick = () => { const s = Math.max(0,(T-new Date())/1000); const v=[Math.floor(s/86400/7),Math.floor(s/86400%7),Math.floor(s%86400/3600)]; cd.innerHTML = v.map((x,i)=>`<div><b>${x}</b><small>${["Εβδομάδες","Ημέρες","Ώρες"][i]}</small></div>`).join(""); }; tick(); setInterval(tick, 60000); }
 
 /* αφιέρωση: ζωντανή προεπισκόπηση */
 const eng = $("#engIn");
@@ -201,7 +184,7 @@ if(wiz){
   let step = 0;
   const WHO = [["naos","Ναός / ενορία","Εκκλησιαστικό συμβούλιο, επίτροποι"],["moni","Ιερά μονή","Μονή, μετόχι, ησυχαστήριο"],["iereas","Ιερέας","Προσωπική παραγγελία ή δώρο"],["idiotis","Ιδιώτης","Για το σπίτι, δώρο, τάμα"]];
   const WHAT = [["list","Τα είδη της λίστας μου",""],["new","Νέα κατασκευή","Ιερό σκεύος, κανδήλι, επένδυση"],["epa","Επαργύρωση / επιχρύσωση","Παλιά σκεύη που θέλουν φρεσκάρισμα"],["rep","Επισκευή","Σπασμένο, λυγισμένο, λείπει κομμάτι"]];
-  const asideDraw = () => { $("#wAside").innerHTML = `<h4>Το αίτημά σας</h4>${LIST.length?LIST.map(x=>{const p=byId(x.id);return `<div class="it"><img src="img/${p.im}.jpg" alt=""><div><b style="font-weight:500">${p.n}</b><br><span style="color:var(--mute)">${x.q} τεμ. · ${x.mat}</span></div></div>`}).join(""):`<p style="color:var(--mute);font-size:14px">Δεν έχετε προσθέσει είδη από τον κατάλογο. Δεν πειράζει: περιγράψτε μας τι χρειάζεστε.</p>`}${W.extra?`<p class="note" style="margin-top:14px">${esc(W.extra)}</p>`:""}${W.eng?`<p class="note" style="margin-top:14px;white-space:pre-line">Αφιέρωση:\n${esc(W.eng)}</p>`:""}
+  const asideDraw = () => { $("#wAside").innerHTML = `<h4>Το αίτημά σας</h4>${LIST.length?LIST.map(x=>{const p=byId(x.id);return `<div class="it"><img src="${IM(p.im)}" alt=""><div><b style="font-weight:500">${p.n}</b><br><span style="color:var(--mute)">${x.q} τεμ. · ${x.mat}</span></div></div>`}).join(""):`<p style="color:var(--mute);font-size:14px">Δεν έχετε προσθέσει είδη από τον κατάλογο. Δεν πειράζει: περιγράψτε μας τι χρειάζεστε.</p>`}${W.extra?`<p class="note" style="margin-top:14px">${esc(W.extra)}</p>`:""}${W.eng?`<p class="note" style="margin-top:14px;white-space:pre-line">Αφιέρωση:\n${esc(W.eng)}</p>`:""}
     <div style="margin-top:22px;font-size:14px;color:var(--ink2)"><b style="font:500 19px/1.2 'EB Garamond',serif;display:block;margin-bottom:6px">Θέλετε να μιλήσουμε;</b><a href="tel:${TEL}" data-track="call" class="lnk">${TELT}</a></div>`; };
   const sel = (arr, key) => `<div class="opts">${arr.filter(([k])=>key!=="what"||k!=="list"||LIST.length).map(([k,t,s])=>`<button type="button" class="${W[key]===k?"on":""}" data-o="${key}:${k}"><b>${t}</b><span>${s||(k==="list"?LIST.length+" είδη":"")}</span></button>`).join("")}</div>`;
   const steps = [

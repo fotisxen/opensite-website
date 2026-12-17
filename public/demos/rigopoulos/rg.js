@@ -6,6 +6,8 @@ const H = document.documentElement;
 try{ if(H.classList.contains("clean")) sessionStorage.setItem("rg-clean","1"); }catch(e){}
 const CLEAN = (()=>{ try{ return sessionStorage.getItem("rg-clean")==="1"; }catch(e){ return false; } })();
 if(CLEAN){ H.classList.add("clean"); H.classList.remove("notes"); }
+const PG = location.pathname.split("/").pop().replace(".html","") || "demo";
+const CMS = RGCMS.apply("jewel", PG), O = CMS.o || {}, GD = O.gd || {};
 function fixLinks(){ if(!CLEAN) return; $$("a[href$='.html'],a[href*='.html#']").forEach(a=>{ const h=a.getAttribute("href"); if(/^https?:/.test(h)||h.includes("clean")) return; const [p,hash]=h.split("#"); a.setAttribute("href", p+"?clean"+(hash?"#"+hash:"")); }); }
 const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }), {threshold:.08});
 const reveal = () => $$(".rv:not(.in)").forEach(e => io.observe(e));
@@ -19,9 +21,11 @@ document.addEventListener("click", e=>{ const a=e.target.closest('a[href^="tel:"
 const IG = "https://www.instagram.com/rigopoulos_jewels/";
 const TEL = "+302691061808", TELT = "26910 61808";
 const MAPQ = "Βασιλέως Κωνσταντίνου 107, Αίγιο";
-const NAV = [["monopetra.html","Μονόπετρα"],["demo.html#bapt","Βάπτιση"],["demo.html#atelier","Εργαστήριο"],["demo.html#golden","Golden Day"],["demo.html#visit","Κατάστημα"]];
+const NAV = [["monopetra.html","Μονόπετρα"],["demo.html#bapt","Βάπτιση"],["demo.html#atelier","Εργαστήριο"],["demo.html#golden","Golden Day"],["demo.html#visit","Κατάστημα"]].filter(n => GD.on!==false || !n[0].includes("golden"));
+if(GD.on === false) $$("#golden").forEach(e => e.style.display = "none");
+if(O.promo && O.promo.on && (PG === "demo" || O.promo.all)){ const pr = O.promo; $("main").insertAdjacentHTML("afterbegin", `<section class="promo" style="background:#161412;border-bottom:1px solid rgba(198,161,91,.25)"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 0">${pr.img?`<img src="${RGCMS.esc(pr.img)}" alt="" style="width:92px;height:92px;object-fit:cover">`:""}<div style="flex:1;min-width:220px"><p class="kick">${RGCMS.md(pr.kick||"Προσφορά")}</p><p style="font:400 clamp(24px,2.6vw,34px)/1.2 'Bodoni Moda',serif;margin:8px 0 4px">${RGCMS.md(pr.title||"")}</p><p style="color:#cfc7ba;font-size:15px">${RGCMS.md(pr.text||"")}</p></div>${pr.cta?`<a class="btn btn-g" href="${RGCMS.esc(pr.link||"demo.html#visit")}">${RGCMS.md(pr.cta)}</a>`:""}</div></section>`); }
 document.body.insertAdjacentHTML("afterbegin", `
-<div class="gd"><b>The Golden Day</b> · 24 Δεκεμβρίου · −30% σε όλα τα κοσμήματα του καταστήματος</div>
+${GD.on===false ? "" : `<div class="gd">${GD.bar ? RGCMS.md(GD.bar) : "<b>The Golden Day</b> · 24 Δεκεμβρίου · −30% σε όλα τα κοσμήματα του καταστήματος"}</div>`}
 <header class="hdr"><div class="wrap">
   <button class="burger" id="burger" aria-label="Μενού"><span></span><span></span><span></span></button>
   <nav>${NAV.slice(0,3).map(([h,t])=>`<a href="${h}" class="${PAGE==="mono"&&h==="monopetra.html"?"on":""}">${t}</a>`).join("")}</nav>
@@ -83,7 +87,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-appt]");
 
 /* Golden Day countdown */
 const cd = $("#cd");
-if(cd){ const tick=()=>{ const now=new Date(); let t=new Date(now.getFullYear(),11,24,9,0,0); if(now>new Date(now.getFullYear(),11,24,21)) t=new Date(now.getFullYear()+1,11,24,9); const s=Math.max(0,(t-now)/1000);
+if(cd){ const tick=()=>{ const now=new Date(); const [gm,gd]=(GD.date||"2026-12-24").split("-").slice(1).map(Number); let t=new Date(now.getFullYear(),gm-1,gd,9,0,0); if(now>new Date(now.getFullYear(),gm-1,gd,21)) t=new Date(now.getFullYear()+1,gm-1,gd,9); const s=Math.max(0,(t-now)/1000);
   const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)];
   cd.innerHTML = v.map((x,i)=>`<div><b>${String(x).padStart(2,"0")}</b><small>${["Ημέρες","Ώρες","Λεπτά","Δευτ."][i]}</small></div>`).join(""); }; tick(); setInterval(tick,1000); }
 
@@ -118,24 +122,11 @@ if(cfg){
 }
 
 /* κομμάτια */
-const PCS = [
- {im:"vintage",n:"Μονόπετρο Oval 2.02 ct",c:"mono",sp:[["Χρυσός","18 καράτια"],["Διαμάντι","Εργαστηριακό"],["Κοπή","Oval brilliant"],["Χρώμα / Καθαρότητα","D / VVS2"]],cert:"IGI"},
- {im:"igi",n:"Μονόπετρο Oval 1.56 ct",c:"mono",sp:[["Κοπή","Oval brilliant"],["Χρώμα","D"],["Καθαρότητα","VVS2"],["Θήκη","Rigopoulos"]],cert:"IGI"},
- {im:"princess",n:"Διαμάντι Princess 2.08 ct",c:"mono",sp:[["Κοπή","Princess cut"],["Χρώμα","D"],["Για","Μονόπετρο κατά παραγγελία"]],cert:"IGI"},
- {im:"gia",n:"Μονόπετρο Round 0.51 ct",c:"mono",sp:[["Χρυσός","18 καράτια"],["Διαμάντι","Φυσικό"],["Χρώμα / Καθαρότητα","J / SI1"],["Κοπή","Excellent"]],cert:"GIA"},
- {im:"velvet",n:"Μονόπετρο Oval 0.53 ct",c:"mono",sp:[["Χρυσός","18 καράτια"],["Διαμάντι","Εργαστηριακό"],["Κοπή","Oval brilliant"]],cert:"IGI"},
- {im:"solitaire",n:"Μονόπετρο 1 ct",c:"mono",sp:[["Χρυσός","18 καράτια"],["Διαμάντι","Φυσικό, 1 καράτι"],["Πιστοποιητικά","Όλα τα απαραίτητα"]],cert:"CERT",ph:1},
- {im:"oval",n:"Μονόπετρο vintage",c:"mono",sp:[["Χρυσός","18 καράτια"],["Δέσιμο","Με πλαϊνές πέτρες"]],ph:1},
- {im:"box",n:"Μονόπετρο σε θήκη δώρου",c:"mono",sp:[["Χρυσός","18 / 14 καράτια"],["Πέτρα","Κατ’ επιλογή"]],ph:1},
- {im:"hand",n:"Δαχτυλίδια με διαμάντια μαρκίζα",c:"ring",sp:[["Χρυσός","Ροζ / κίτρινος"],["Πέτρες","Μαρκίζα & brilliant"]],ph:1},
- {im:"daisy",n:"Δαχτυλίδι μαργαρίτες",c:"ring",sp:[["Χρυσός","Κίτρινος"],["Σχέδιο","Μαργαρίτες"]],ph:1},
- {im:"bracelet",n:"Χρυσό βραχιόλι",c:"brace",sp:[["Χρυσός","Κίτρινος"],["Πλέξη","Βενετσιάνικη"]],ph:1},
- {im:"daisy2",n:"Σετ μαργαρίτες",c:"ring",sp:[["Χρυσός","Κίτρινος"],["Θήκη","Rigopoulos"]],ph:1}
-];
+const PCS = (CMS.products || window.RG_DATA.PCS).filter(p => !p.hide);
 const pb = $("#pcsBox");
 if(pb){
   const lim = +pb.dataset.limit || PCS.length;
-  const card = p => `<article class="pc rv"><img class="zoom" src="img/${p.im}.webp" alt="${p.n} · Rigopoulos" loading="lazy"><div class="b">${p.cert?`<span class="cert">${p.cert==="CERT"?"Πιστοποιημένο":"Πιστοποιητικό "+p.cert}</span>`:""}<h3${p.ph?` class="ph" data-note="Περιγραφή από τη φωτογραφία: να επιβεβαιωθούν τα στοιχεία"`:""}>${p.n}</h3><ul>${p.sp.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul><button type="button" data-appt="${p.c==="mono"?"Μονόπετρο / πρόταση γάμου":"Άλλο"}" data-extra="Ενδιαφέρομαι για: ${p.n}">Δείτε το από κοντά →</button></div></article>`;
+  const card = p => `<article class="pc rv"><img class="zoom" src="${RGCMS.imgSrc(p.im,"webp")}" alt="${p.n} · Rigopoulos" loading="lazy"><div class="b">${p.cert?`<span class="cert">${p.cert==="CERT"?"Πιστοποιημένο":"Πιστοποιητικό "+p.cert}</span>`:""}<h3${p.ph?` class="ph" data-note="Περιγραφή από τη φωτογραφία: να επιβεβαιωθούν τα στοιχεία"`:""}>${p.n}</h3><ul>${p.sp.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul><button type="button" data-appt="${p.c==="mono"?"Μονόπετρο / πρόταση γάμου":"Άλλο"}" data-extra="Ενδιαφέρομαι για: ${p.n}">Δείτε το από κοντά →</button></div></article>`;
   const drawP = c => { pb.innerHTML = PCS.filter(p=>c==="all"||p.c===c).slice(0,lim).map(card).join(""); reveal(); };
   $$("[data-f]").forEach(b=>b.onclick=()=>{ $$("[data-f]").forEach(x=>x.classList.toggle("on",x===b)); drawP(b.dataset.f); });
   drawP(location.hash==="#all"?"all":(pb.dataset.start||"all"));
