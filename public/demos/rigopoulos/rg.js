@@ -11,6 +11,11 @@ const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ 
 const reveal = () => $$(".rv:not(.in)").forEach(e => io.observe(e));
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("on"), 2600); };
 const phoneOk = v => v.replace(/\D/g,"").length >= 10;
+const SRC = (()=>{ try{ let s=sessionStorage.getItem("rg-src"); if(s) return s; const q=new URLSearchParams(location.search), us=(q.get("utm_source")||"").toLowerCase(), r=document.referrer;
+  s = q.has("gclid")||q.has("gbraid")||q.has("wbraid") ? "Google Ads" : /instagram|facebook|ig|fb/.test(us)||/instagram|facebook/.test(r) ? "Instagram / Facebook" : /google\./.test(r) ? "Google (οργανικά)" : r&&!r.includes(location.host) ? "Άλλο site" : "Απευθείας";
+  sessionStorage.setItem("rg-src",s); return s; }catch(e){ return "Απευθείας"; } })();
+const LS = { get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+document.addEventListener("click", e=>{ const a=e.target.closest('a[href^="tel:"],a[href^="viber:"]'); if(!a) return; const E=LS.get("rg-events",[]); E.unshift({site:"jewel",type:a.href.startsWith("tel")?"call":"viber",src:SRC,t:Date.now(),page:PAGE}); LS.set("rg-events",E.slice(0,400)); });
 const IG = "https://www.instagram.com/rigopoulos_jewels/";
 const TEL = "+302691061808", TELT = "26910 61808";
 const MAPQ = "Βασιλέως Κωνσταντίνου 107, Αίγιο";
@@ -26,11 +31,11 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div class="mmenu" id="mmenu"><button class="x" id="mx" aria-label="Κλείσιμο">×</button><a href="demo.html">Αρχική</a>${NAV.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}<p style="margin-top:26px;color:var(--mute)">Βασιλέως Κωνσταντίνου 107–109, Αίγιο<br><a href="tel:${TEL}">${TELT}</a></p></div>`);
 document.body.insertAdjacentHTML("beforeend", `
 <footer class="foot"><div class="wrap"><div class="g">
-  <div><a class="logo" href="demo.html"><b>RIGOPOULOS</b><small>fine jewellery</small></a><p style="margin-top:16px;max-width:300px">Εργαστήριο κατασκευής κοσμημάτων στο Αίγιο. Μονόπετρα, βέρες, εκκλησιαστικά και βαπτιστικά είδη.</p></div>
+  <div><a class="logo" href="demo.html"><b>RIGOPOULOS</b><small>fine jewellery</small></a><p style="margin-top:16px;max-width:300px">Εργαστήριο κατασκευής κοσμημάτων στο Αίγιο. Μονόπετρα, βέρες, βαπτιστικά και κοσμήματα κατά παραγγελία.</p></div>
   <div><h4>Κατάστημα</h4><ul><li>Βασιλέως Κωνσταντίνου 107–109</li><li>Αίγιο, Αχαΐα</li><li><a href="https://maps.google.com/?q=${encodeURIComponent(MAPQ)}" target="_blank" rel="noopener">Οδηγίες →</a></li></ul></div>
   <div><h4>Συλλογές</h4><ul><li><a href="monopetra.html">Μονόπετρα</a></li><li><a href="monopetra.html#all">Δαχτυλίδια & βραχιόλια</a></li><li><a href="demo.html#bapt">Βαπτιστικά</a></li><li><a href="demo.html#atelier">Κατά παραγγελία</a></li></ul></div>
   <div><h4>Επικοινωνία</h4><ul><li><a href="tel:${TEL}">${TELT}</a></li><li><a href="${IG}" target="_blank" rel="noopener">Instagram</a></li><li><button data-appt style="color:var(--gold)">Κλείσε ραντεβού →</button></li></ul></div>
-</div><div class="b"><span>© ${new Date().getFullYear()} Rigopoulos fine jewellery · Αίγιο</span><span>Demo από <a href="https://opensite.gr" target="_blank" rel="noopener">OpenSite</a></span></div></div></footer>
+</div><div class="b"><span>© ${new Date().getFullYear()} Rigopoulos fine jewellery · Αίγιο</span><span><a href="crm.html">Διαχείριση (CRM)</a> · Demo από <a href="https://opensite.gr" target="_blank" rel="noopener">OpenSite</a></span></div></div></footer>
 <div class="mbar"><a class="btn btn-o" href="tel:${TEL}">Κλήση</a><button class="btn btn-g" data-appt>Ραντεβού</button></div>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer"><div class="dr-head"><h3 id="drT"></h3><button id="drX" aria-label="Κλείσιμο">×</button></div><div class="dr-body" id="drBody"></div></aside>
 <div class="lb" id="lb"><button class="x" id="lbX" aria-label="Κλείσιμο">×</button><img id="lbImg" alt=""></div>
@@ -70,7 +75,7 @@ function appt(reason, extra){
       $("#ago",b).onclick=()=>{ const n=$("#an").value.trim(), m=$("#am").value;
         if(!tm){ $("#ae").textContent="Διαλέξτε ώρα."; return; }
         if(!n||!phoneOk(m)){ $("#ae").textContent="Συμπληρώστε όνομα και κινητό."; return; }
-        const d=days[di];
+        const d=days[di]; const L=LS.get("rg-leads",[]); L.unshift({id:"L"+Date.now(),ref:"ΡΒ-"+(1600+L.filter(x=>x.site==="jewel").length+1),site:"jewel",src:SRC,created:Date.now(),status:"new",notes:[],type:"appt",what:$("#ar").value,desc:[extra,$("#ax").value.trim()].filter(Boolean).join(" · "),name:n,phone:m,appt:new Date(d.getFullYear(),d.getMonth(),d.getDate(),+tm.slice(0,2),+tm.slice(3)).getTime(),value:0}); LS.set("rg-leads",L);
         b.innerHTML = `<div class="done"><p class="kick" style="color:#9a7633">Το ραντεβού κλείστηκε</p><h3>Σας περιμένουμε</h3><p>${d.toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"})}, ${tm}<br>${$("#ar").value}</p><p style="color:#7a7266;font-size:13.5px;margin-top:12px">Θα λάβετε SMS επιβεβαίωσης στο ${m} και υπενθύμιση την προηγούμενη μέρα. (demo)</p></div>`; };
   });
 }

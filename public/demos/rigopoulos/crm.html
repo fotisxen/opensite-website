@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rigopoulos · Διαχείριση</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=EB+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1915;--mute:#7d756a;--line:#e4dfd6;--side:#17130f;--gold:#b08d4a;--por:#5a1820;--j:#9a7633;--e:#5a1820;--ok:#2f6b45;--warn:#b5651d;--bad:#a3262f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14.5px/1.5 "Commissioner",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.sd{background:var(--side);color:#d9cfbf;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{padding:0 10px 22px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.brand b{display:block;font:500 20px/1 "EB Garamond",serif;letter-spacing:.24em;color:#f3ead9}
+.brand small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.sd nav button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:10px 12px;border-radius:6px;margin-bottom:2px;color:#cfc4b2}
+.sd nav button:hover{background:rgba(255,255,255,.05)}
+.sd nav button.on{background:rgba(176,141,74,.16);color:#fff}
+.sd nav i{font-style:normal;font-size:11px;background:var(--por);color:#fff;border-radius:10px;padding:1px 7px}
+.sd .sites{margin-top:auto;font-size:12.5px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+.sd .sites a{display:block;padding:6px 12px;color:#bfb3a0;text-decoration:none}.sd .sites a:hover{color:#fff}
+.main{padding:26px 32px 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font:600 24px/1.2 "Commissioner";letter-spacing:-.01em}
+.top p{color:var(--mute);font-size:13.5px}
+.sw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px}
+.sw button{padding:7px 13px;border-radius:6px;font-size:13px;font-weight:500;color:var(--mute)}
+.sw button.on{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.k span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.k b{display:block;font:600 28px/1.2 "Commissioner";margin-top:6px}
+.k small{font-size:12.5px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3 small{font-weight:400;color:var(--mute);font-size:12.5px}
+.ads{border-color:#d9c7a3;background:linear-gradient(180deg,#fffaf0,#fff)}
+.ads .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ads .g div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.ads .g span{font-size:11.5px;color:var(--mute)}.ads .g b{display:block;font-size:19px;font-weight:600}
+.ads label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.ads input{width:110px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--gold)}
+.bars i.ads{background:var(--por)}
+.todo li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.todo li:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;letter-spacing:.02em;white-space:nowrap}
+.t-j{background:#f3ead7;color:var(--j)}.t-e{background:#f6e3e5;color:var(--e)}.t-ads{background:#e8eefc;color:#2a4fa8}.t-demo{background:#eee;color:#888}
+.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.colm{background:#ebe7df;border-radius:10px;padding:10px;min-height:300px}
+.colm h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:4px 6px 10px;display:flex;justify-content:space-between}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.lc:hover{border-color:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.lc .r1{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px}
+.lc b{font-weight:600;font-size:13.5px}
+.lc p{font-size:12.5px;color:var(--mute);margin-top:4px}
+.lc .r3{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#faf8f4}
+.search{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;min-width:240px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:7px;font-weight:600;font-size:13px;border:1px solid var(--line);background:#fff;text-decoration:none}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.g{background:var(--por);color:#fff;border-color:var(--por)}
+.day h4{font-size:13px;color:var(--mute);margin:18px 0 8px;text-transform:capitalize}
+.ap{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.ap time{font-weight:700;font-size:16px}
+.scrim{position:fixed;inset:0;background:rgba(20,16,12,.4);opacity:0;pointer-events:none;transition:.25s;z-index:20}.scrim.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg);z-index:30;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dr .h{padding:18px 22px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dr .h h2{font-size:19px;font-weight:600}
+.dr .h button{font-size:26px;line-height:1}
+.dr .b{padding:18px 22px 40px;overflow:auto;flex:1}
+.kv{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px 12px;font-size:13.5px;margin-bottom:16px}
+.kv span{color:var(--mute)}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.f label{flex:1;min-width:150px;font-size:12px;color:var(--mute)}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;font-size:14px}
+.notes li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.notes small{color:var(--mute);display:block}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:8px;opacity:0;transition:.25s;z-index:50;font-size:13.5px}.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--mute);padding:30px;text-align:center}
+.mtop{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .sd{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:40;transform:translateX(-100%);transition:.3s}.sd.on{transform:none}
+ .mtop{display:flex;justify-content:space-between;align-items:center;background:var(--side);color:#f3ead9;padding:12px 16px;position:sticky;top:0;z-index:10}
+ .mtop b{font:500 17px/1 "EB Garamond",serif;letter-spacing:.2em}
+ .main{padding:18px 14px 60px}
+ .kpis{gap:10px}.k b{font-size:22px}
+ .ads .g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .bars div{grid-template-columns:110px minmax(0,1fr) 28px}
+ .search{min-width:0;width:100%}
+ .kv{grid-template-columns:110px minmax(0,1fr)}
+ table.rsp thead{display:none} table.rsp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0} table.rsp td{display:block;border:0;padding:2px 6px}
+}
+</style>
+</head>
+<body>
+<div class="mtop"><button id="mb" style="color:#fff;font-size:22px" aria-label="Μενού">☰</button><b>RIGOPOULOS</b><span style="font-size:11px;color:var(--gold)">CRM</span></div>
+<div class="app">
+  <aside class="sd" id="sd">
+    <div class="brand"><b>RIGOPOULOS</b><small>Διαχείριση · 2 sites</small></div>
+    <nav id="nav"></nav>
+    <div class="sites"><a href="demo.html" target="_blank">↗ Κοσμήματα (site)</a><a href="../rigopoulos-ekklisiastika/demo.html" target="_blank">↗ Εκκλησιαστικά (site)</a><a href="#" id="reset">Επαναφορά δείγματος</a></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div><aside class="dr" id="dr"><div class="h"><div id="drH"></div><button id="drX" aria-label="Κλείσιμο">×</button></div><div class="b" id="drB"></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur=n=>(Math.round(n||0)).toLocaleString("el-GR")+" €";
+const D=864e5, now=Date.now();
+const SITE={jewel:["Κοσμήματα","t-j"],ekkl:["Εκκλησιαστικά","t-e"]};
+const ST=[["new","Νέο"],["contact","Σε επικοινωνία"],["offer","Προσφορά στάλθηκε"],["won","Κερδήθηκε"],["lost","Χάθηκε"]];
+const stName=k=>ST.find(s=>s[0]===k)[1];
+const ago=t=>{const m=Math.round((now-t)/6e4);return m<60?`πριν ${m}′`:m<1440?`πριν ${Math.round(m/60)} ώρ.`:`πριν ${Math.round(m/1440)} ημ.`};
+const dt=t=>new Date(t).toLocaleDateString("el-GR",{day:"numeric",month:"short"});
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)};
+
+/* δείγμα δεδομένων (μόνο την πρώτη φορά) */
+function seed(){
+  const d=(n,h=10)=>{const x=new Date(now-n*D);x.setHours(h,15,0,0);return x.getTime()};
+  const fut=(n,h)=>{const x=new Date(now+n*D);x.setHours(h,0,0,0);if(x.getDay()===0)x.setDate(x.getDate()+1);return x.getTime()};
+  const S=[
+   {ref:"ΕΚ-2391",site:"ekkl",src:"Google Ads",created:d(0,9),status:"new",type:"quote",who:"Ναός / ενορία",naos:"Ι.Ν. Αγίου Νικολάου",city:"Κιάτο",feast:"6 Δεκεμβρίου",what:"Επαργύρωση / επιχρύσωση",desc:"2 κανδήλια τέμπλου και 1 θυμιατό, μαυρισμένα. Θέλουμε να είναι έτοιμα για το Πάσχα.",deadline:"Πριν το Πάσχα",budget:"300–1.000 €",name:"π. Γεώργιος Αναστασίου",phone:"6944 210 337",pref:"Τηλέφωνο",invoice:true,items:[],value:0},
+   {ref:"ΕΚ-2390",site:"ekkl",src:"Google Ads",created:d(1,18),status:"contact",type:"quote",who:"Ναός / ενορία",naos:"Ι.Ν. Κοιμήσεως Θεοτόκου",city:"Πύργος",feast:"15 Αυγούστου",what:"Τα είδη της λίστας μου",desc:"Θέλουμε και χάραξη με το όνομα του ναού.",deadline:"Μέσα στον μήνα",budget:"1.000–3.000 €",name:"Δημήτρης Κωστόπουλος (επίτροπος)",phone:"6977 482 015",pref:"Τηλέφωνο",invoice:true,items:[{n:"Σετ Θείας Ευχαριστίας",q:1,mat:"Ασήμι 925",p:980},{n:"Κανδήλι ναού «Βυζαντινό»",q:2,mat:"Επάργυρο",p:380}],value:1740},
+   {ref:"ΕΚ-2389",site:"ekkl",src:"Google (οργανικά)",created:d(2,11),status:"offer",type:"quote",who:"Ιερά μονή",naos:"Ι.Μ. Αγίας Λαύρας (μετόχι)",city:"Καλάβρυτα",feast:"",what:"Νέα κατασκευή",desc:"Επένδυση Ευαγγελίου με την Ανάσταση και τους 4 Ευαγγελιστές, 25×35 cm.",deadline:"Δεν βιάζομαι",budget:"Πάνω από 3.000 €",name:"Μοναχός Νικόδημος",phone:"6932 118 904",pref:"Email",email:"",invoice:true,items:[],value:3200},
+   {ref:"ΕΚ-2388",site:"ekkl",src:"Google Ads",created:d(3,13),status:"won",type:"quote",who:"Ναός / ενορία",naos:"Ι.Ν. Αγίας Παρασκευής",city:"Αίγιο",feast:"26 Ιουλίου",what:"Επαργύρωση / επιχρύσωση",desc:"Μανουάλι και 4 κανδήλια.",deadline:"Πριν το Πάσχα",name:"Αθανασία Λαμπροπούλου",phone:"6945 330 271",pref:"Viber",invoice:true,items:[],value:420},
+   {ref:"ΕΚ-2387",site:"ekkl",src:"Google Ads",created:d(5,20),status:"won",type:"quote",who:"Ιερέας",what:"Τα είδη της λίστας μου",desc:"Δώρο για χειροτονία φίλου, με αφιέρωση.",deadline:"Συγκεκριμένη ημερομηνία",name:"π. Ανδρέας Μιχαλόπουλος",phone:"6973 551 820",pref:"Τηλέφωνο",items:[{n:"Σταυρός ευλογίας",q:1,mat:"Ασήμι 925",p:340}],value:390},
+   {ref:"ΕΚ-2386",site:"ekkl",src:"Instagram / Facebook",created:d(6,10),status:"lost",lost:"Τιμή",type:"quote",who:"Ιδιώτης",what:"Νέα κατασκευή",desc:"Κανδήλι για τάμα στην Παναγία Τρυπητή.",name:"Μαρία Σταθοπούλου",phone:"6984 002 117",pref:"Viber",items:[],value:160},
+   {ref:"ΕΚ-2385",site:"ekkl",src:"Google Ads",created:d(9,12),status:"offer",type:"quote",who:"Ναός / ενορία",naos:"Ι.Ν. Αγίου Δημητρίου",city:"Πάτρα",feast:"26 Οκτωβρίου",what:"Επισκευή",desc:"Σπασμένη αλυσίδα σε πολυκάντηλο, λείπουν 3 κουδουνάκια από θυμιατό.",name:"Παναγιώτης Ρήγας",phone:"6936 774 120",pref:"Τηλέφωνο",invoice:true,items:[],value:180},
+   {ref:"ΕΚ-2384",site:"ekkl",src:"Google Ads",created:d(12,9),status:"won",type:"quote",who:"Ναός / ενορία",naos:"Ι.Ν. Αγίου Ιωάννου Προδρόμου",city:"Ξυλόκαστρο",feast:"7 Ιανουαρίου",what:"Τα είδη της λίστας μου",desc:"",name:"Κωνσταντίνος Ζαφειρόπουλος",phone:"6942 905 663",pref:"Τηλέφωνο",invoice:true,items:[{n:"Μανουάλι ναού",q:2,mat:"Επάργυρο",p:690}],value:1380},
+   {ref:"ΡΒ-1509",site:"jewel",src:"Instagram / Facebook",created:d(0,12),status:"new",type:"appt",what:"Μονόπετρο / πρόταση γάμου",desc:"Το μονόπετρο που διαμορφώσατε: 18 καράτια, λευκό χρυσό · φυσικό διαμάντι Oval 0.70 ct · μέγεθος 52",name:"Νίκος Παπαδάκης",phone:"6987 113 402",appt:fut(2,18),value:0},
+   {ref:"ΡΒ-1508",site:"jewel",src:"Απευθείας",created:d(1,17),status:"contact",type:"appt",what:"Βάπτιση",desc:"Βάπτιση 14/2, κοριτσάκι.",name:"Ελένη Αλεξανδροπούλου",phone:"6948 220 761",appt:fut(1,11),value:650},
+   {ref:"ΡΒ-1507",site:"jewel",src:"Instagram / Facebook",created:d(2,21),status:"contact",type:"appt",what:"Βέρες",desc:"",name:"Γιάννης & Κατερίνα",phone:"6971 400 288",appt:fut(3,19),value:0},
+   {ref:"ΡΒ-1506",site:"jewel",src:"Google (οργανικά)",created:d(4,10),status:"won",type:"appt",what:"Μονόπετρο / πρόταση γάμου",desc:"Oval 1.56 ct IGI",name:"Στέλιος Μαυρίδης",phone:"6955 678 041",appt:d(2,12),value:2850},
+   {ref:"ΡΒ-1505",site:"jewel",src:"Απευθείας",created:d(8,13),status:"lost",lost:"Δεν απάντησε",type:"appt",what:"Επισκευή / αλλαγή μεγέθους",desc:"",name:"Βασιλική Ντάκου",phone:"6930 451 220",appt:d(6,11),value:0}
+  ].map((x,i)=>({id:"S"+i,notes:[],demo:true,...x}));
+  S[1].notes=[{t:now-20*36e5,x:"Μίλησα με τον επίτροπο. Θέλουν φωτογραφίες από σετ σε ασήμι και επάργυρο."}];
+  S[2].notes=[{t:now-30*36e5,x:"Στάλθηκε σχέδιο και προσφορά 3.200 € με email. Θα το δει το ηγουμενοσυμβούλιο."}];S[2].next=now+2*D;
+  S[6].next=now-D;
+  const real=LS.get("rg-leads",[]).filter(x=>!x.demo);
+  LS.set("rg-leads",[...real,...S].sort((a,b)=>b.created-a.created));
+  const E=LS.get("rg-events",[]).filter(x=>!x.demo);
+  const ev=[];[["ekkl","call","Google Ads",14],["ekkl","viber","Google Ads",5],["ekkl","call","Google (οργανικά)",4],["jewel","call","Instagram / Facebook",9],["jewel","call","Απευθείας",6],["jewel","viber","Instagram / Facebook",4]].forEach(([s,t,src,n])=>{for(let i=0;i<n;i++)ev.push({site:s,type:t,src,t:now-Math.random()*28*D,demo:true})});
+  LS.set("rg-events",[...E,...ev]);
+  if(LS.get("rg-ads",null)===null) LS.set("rg-ads",{spend:360});
+  LS.set("rg-seeded",1);
+}
+if(!LS.get("rg-seeded",0)) seed();
+$("#reset").onclick=e=>{e.preventDefault();LS.set("rg-leads",LS.get("rg-leads",[]).filter(x=>!x.demo));LS.set("rg-events",LS.get("rg-events",[]).filter(x=>!x.demo));seed();render();toast("Το δείγμα επανήλθε")};
+
+let view="home", site="all", q="";
+const leads=()=>LS.get("rg-leads",[]).filter(l=>site==="all"||l.site===site);
+const events=()=>LS.get("rg-events",[]).filter(l=>site==="all"||l.site===site);
+const save=L=>LS.set("rg-leads",L);
+const upd=(id,fn)=>{const L=LS.get("rg-leads",[]);const l=L.find(x=>x.id===id);fn(l);save(L);};
+const siteTag=l=>`<span class="tag ${SITE[l.site][1]}">${SITE[l.site][0]}</span>`;
+const srcTag=s=>s==="Google Ads"?`<span class="tag t-ads">Google Ads</span>`:`<span class="tag" style="background:#f1eee8;color:#6d655a">${esc(s)}</span>`;
+
+const NAVS=[["home","Επισκόπηση"],["pipe","Αιτήματα"],["appts","Ραντεβού"],["clients","Πελάτες"],["feasts","Εορτές ναών"]];
+function nav(){ const L=LS.get("rg-leads",[]); const nw=L.filter(l=>l.status==="new").length;
+  $("#nav").innerHTML=NAVS.map(([k,t])=>`<button class="${k===view?"on":""}" data-v="${k}">${t}${k==="pipe"&&nw?`<i>${nw}</i>`:""}</button>`).join("");
+  $$("#nav [data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;$("#sd").classList.remove("on");render();});
+}
+const top=(t,p,extra="")=>`<div class="top"><div><h1>${t}</h1><p>${p}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${extra}<div class="sw">${[["all","Όλα"],["jewel","Κοσμήματα"],["ekkl","Εκκλησιαστικά"]].map(([k,t])=>`<button class="${k===site?"on":""}" data-s="${k}">${t}</button>`).join("")}</div></div></div>`;
+
+/* επόμενη εορτή */
+const MON={"ιανουαρίου":0,"φεβρουαρίου":1,"μαρτίου":2,"απριλίου":3,"μαΐου":4,"μαίου":4,"ιουνίου":5,"ιουλίου":6,"αυγούστου":7,"σεπτεμβρίου":8,"οκτωβρίου":9,"νοεμβρίου":10,"δεκεμβρίου":11};
+const nextFeast=s=>{const m=String(s||"").toLowerCase().match(/(\d{1,2})\s+([α-ωάέήίόύώϊϋΐΰ]+)/);if(!m||MON[m[2]]===undefined)return null;const d=new Date();let x=new Date(d.getFullYear(),MON[m[2]],+m[1]);if(x<d)x=new Date(d.getFullYear()+1,MON[m[2]],+m[1]);return x.getTime();};
+
+function home(){
+  const L=leads(), E=events(), m30=now-30*D;
+  const nw=L.filter(l=>l.created>m30), won=L.filter(l=>l.status==="won"&&l.created>m30);
+  const ap=L.filter(l=>l.appt&&l.appt>now&&l.appt<now+7*D);
+  const open=L.filter(l=>l.status==="offer");
+  const ads=LS.get("rg-ads",{spend:360}), A=LS.get("rg-leads",[]).filter(l=>l.site==="ekkl"&&l.src==="Google Ads"&&l.created>m30);
+  const aCalls=LS.get("rg-events",[]).filter(e=>e.site==="ekkl"&&e.src==="Google Ads"&&e.t>m30).length;
+  const aWon=A.filter(l=>l.status==="won").reduce((s,l)=>s+(+l.value||0),0);
+  const conv=A.length+aCalls, cpl=conv?ads.spend/conv:0;
+  const srcs={}; L.filter(l=>l.created>m30).forEach(l=>srcs[l.src]=(srcs[l.src]||0)+1); E.filter(e=>e.t>m30).forEach(e=>srcs[e.src]=(srcs[e.src]||0)+1);
+  const mx=Math.max(1,...Object.values(srcs));
+  const todo=[...L.filter(l=>l.status==="new").map(l=>({c:"var(--bad)",t:l.created,x:`<b>Νέο αίτημα</b> · ${esc(l.name)}: ${esc(l.what)} ${siteTag(l)} <span style="color:var(--mute)">${ago(l.created)}</span>`,id:l.id})),
+    ...L.filter(l=>l.next&&l.next<now+D&&!["won","lost"].includes(l.status)).map(l=>({c:"var(--warn)",t:l.next,x:`<b>Υπενθύμιση</b> · ${esc(l.name)} (${l.ref}) ${l.next<now?"<span style='color:var(--bad)'>καθυστερεί</span>":"σήμερα"}`,id:l.id})),
+    ...LS.get("rg-leads",[]).filter(l=>(site==="all"||site==="ekkl")&&l.site==="ekkl"&&l.feast).map(l=>({l,f:nextFeast(l.feast)})).filter(o=>o.f&&o.f-now<50*D).map(o=>({c:"var(--gold)",t:o.f,x:`<b>Εορτή ναού σε ${Math.round((o.f-now)/D)} ημ.</b> · ${esc(o.l.naos)}: πρόταση για επαργύρωση/νέα σκεύη`,id:o.l.id}))].slice(0,7);
+  return top("Καλημέρα","Ό,τι έφεραν τα δύο sites τις τελευταίες 30 ημέρες")+`
+  <div class="kpis"><div class="k"><span>Νέα αιτήματα</span><b>${nw.length}</b><small>+ ${E.filter(e=>e.t>m30).length} κλήσεις / Viber από το site</small></div><div class="k"><span>Ραντεβού 7 ημερών</span><b>${ap.length}</b><small>στο κατάστημα</small></div><div class="k"><span>Προσφορές σε αναμονή</span><b>${open.length}</b><small>${eur(open.reduce((s,l)=>s+(+l.value||0),0))}</small></div><div class="k"><span>Πωλήσεις από το site</span><b>${eur(won.reduce((s,l)=>s+(+l.value||0),0))}</b><small>${won.length} κερδισμένα</small></div></div>
+  <div class="cols"><div>
+    <div class="card"><h3>Χρειάζονται ενέργεια <small>${todo.length}</small></h3><ul class="todo">${todo.length?todo.map(o=>`<li data-open="${o.id}"><span class="dot" style="background:${o.c}"></span><span>${o.x}</span></li>`).join(""):`<li style="cursor:default;color:var(--mute)">Όλα εντάξει.</li>`}</ul></div>
+    <div class="card"><h3>Από πού ήρθαν <small>αιτήματα + κλήσεις, 30 ημ.</small></h3><div class="bars">${Object.entries(srcs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><i class="${k==="Google Ads"?"ads":""}" style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join("")||"<p class='empty'>Καμία κίνηση ακόμα</p>"}</div></div>
+  </div><div>
+    ${site!=="jewel"?`<div class="card ads"><h3>Google Ads · Εκκλησιαστικά <small>30 ημέρες</small></h3>
+      <label>Έξοδα διαφήμισης μήνα <input id="spend" type="number" min="0" value="${ads.spend}"> €</label>
+      <div class="g"><div><span>Αιτήματα</span><b>${A.length}</b></div><div><span>Κλήσεις / Viber</span><b>${aCalls}</b></div><div><span>Κόστος / επαφή</span><b>${eur(cpl)}</b></div><div><span>Κερδισμένα</span><b>${A.filter(l=>l.status==="won").length}</b></div><div><span>Τζίρος από Ads</span><b>${eur(aWon)}</b></div><div><span>Απόδοση</span><b>${ads.spend?(aWon/ads.spend).toFixed(1)+"×":"—"}</b></div></div>
+      <p style="font-size:12.5px;color:var(--mute);margin-top:12px">Κάθε αίτημα και κάθε πάτημα στο τηλέφωνο από επισκέπτη της διαφήμισης σημαδεύεται αυτόματα «Google Ads». Έτσι ξέρετε τι φέρνει κάθε ευρώ.</p></div>`:""}
+    <div class="card"><h3>Επόμενα ραντεβού <small>Κοσμήματα</small></h3>${LS.get("rg-leads",[]).filter(l=>l.appt&&l.appt>now).sort((a,b)=>a.appt-b.appt).slice(0,4).map(l=>`<div class="ap" data-open="${l.id}" style="grid-template-columns:90px minmax(0,1fr)"><time style="font-size:13.5px">${new Date(l.appt).toLocaleDateString("el-GR",{weekday:"short",day:"numeric"})}<br>${new Date(l.appt).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"})}</time><div><b>${esc(l.name)}</b><br><span style="color:var(--mute);font-size:13px">${esc(l.what)}</span></div></div>`).join("")||"<p class='empty'>Κανένα</p>"}</div>
+  </div></div>`;
+}
+function pipe(){
+  let L=leads(); if(q) L=L.filter(l=>(l.name+l.naos+l.ref+l.what+l.desc+l.phone).toLowerCase().includes(q.toLowerCase()));
+  return top("Αιτήματα","Πατήστε μια κάρτα για λεπτομέρειες, σημειώσεις και αλλαγή κατάστασης",`<input class="search" id="q" placeholder="Αναζήτηση: όνομα, ναός, κωδικός…" value="${esc(q)}">`)+`
+  <div class="board">${ST.map(([k,t])=>{const C=L.filter(l=>l.status===k);return `<div class="colm"><h4><span>${t}</span><span>${C.length}${C.some(l=>l.value)?" · "+eur(C.reduce((s,l)=>s+(+l.value||0),0)):""}</span></h4>${C.map(l=>`<div class="lc" data-open="${l.id}"><div class="r1"><b>${esc(l.name)}</b><small style="color:var(--mute)">${ago(l.created)}</small></div><div style="font-size:13px">${esc(l.naos?l.naos+" · ":"")}${esc(l.what)}</div>${l.items&&l.items.length?`<p>${l.items.map(i=>i.q+"× "+esc(i.n)).join(", ")}</p>`:l.desc?`<p>${esc(l.desc.slice(0,80))}${l.desc.length>80?"…":""}</p>`:""}<div class="r3">${siteTag(l)}${srcTag(l.src)}${l.value?`<span class="tag" style="background:#eef5ef;color:var(--ok)">${eur(l.value)}</span>`:""}${l.demo?`<span class="tag t-demo">Δείγμα</span>`:""}</div></div>`).join("")}</div>`}).join("")}</div>`;
+}
+function appts(){
+  const L=LS.get("rg-leads",[]).filter(l=>l.appt&&l.appt>now-D).sort((a,b)=>a.appt-b.appt);
+  const g={}; L.forEach(l=>{const k=new Date(l.appt).toLocaleDateString("el-GR",{weekday:"long",day:"numeric",month:"long"});(g[k]=g[k]||[]).push(l)});
+  return top("Ραντεβού στο κατάστημα","Κλείνονται από το site των κοσμημάτων")+(Object.keys(g).length?Object.entries(g).map(([k,a])=>`<div class="day"><h4>${k}</h4>${a.map(l=>`<div class="ap" data-open="${l.id}"><time>${new Date(l.appt).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit"})}</time><div><b>${esc(l.name)}</b> · ${esc(l.what)}<br><span style="color:var(--mute);font-size:13px">${esc(l.phone)}${l.desc?" · "+esc(l.desc.slice(0,70)):""}</span></div><span>${srcTag(l.src)}</span></div>`).join("")}</div>`).join(""):`<div class="card empty">Δεν υπάρχουν προγραμματισμένα ραντεβού.</div>`);
+}
+function clients(){
+  const M={}; leads().forEach(l=>{const k=(l.phone||"").replace(/\D/g,"");if(!k)return;const c=M[k]=M[k]||{name:l.name,phone:l.phone,naos:"",type:"",sites:new Set(),n:0,won:0,last:0,feast:"",id:l.id};c.n++;c.sites.add(l.site);if(l.status==="won")c.won+=+l.value||0;if(l.created>c.last){c.last=l.created;c.id=l.id;}if(l.naos)c.naos=l.naos;if(l.who)c.type=l.who;if(l.feast)c.feast=l.feast;});
+  let C=Object.values(M).sort((a,b)=>b.last-a.last); if(q) C=C.filter(c=>(c.name+c.naos+c.phone).toLowerCase().includes(q.toLowerCase()));
+  return top("Πελάτες",`${C.length} επαφές από τα δύο sites`,`<input class="search" id="q" placeholder="Αναζήτηση…" value="${esc(q)}"><button class="btn" id="csv">Εξαγωγή CSV</button>`)+`<div class="card" style="padding:6px 10px"><table class="rsp"><thead><tr><th>Πελάτης</th><th>Τύπος</th><th>Site</th><th>Αιτήματα</th><th>Αγορές</th><th>Τελευταία επαφή</th></tr></thead><tbody>${C.map(c=>`<tr class="cl" data-open="${c.id}"><td><b>${esc(c.name)}</b>${c.naos?`<br><span style="color:var(--mute)">${esc(c.naos)}</span>`:""}<br><span style="color:var(--mute)">${esc(c.phone)}</span></td><td>${esc(c.type||"Πελάτης καταστήματος")}</td><td>${[...c.sites].map(s=>`<span class="tag ${SITE[s][1]}">${SITE[s][0]}</span>`).join(" ")}</td><td>${c.n}</td><td>${c.won?eur(c.won):"—"}</td><td>${dt(c.last)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function feasts(){
+  const F=LS.get("rg-leads",[]).filter(l=>l.site==="ekkl"&&l.feast).map(l=>({l,f:nextFeast(l.feast)})).filter(o=>o.f).sort((a,b)=>a.f-b.f);
+  const seen=new Set(), U=F.filter(o=>{const k=o.l.naos+"|"+(o.l.city||"");if(seen.has(k))return false;seen.add(k);return true});
+  return top("Εορτές ναών","Το CRM σας θυμίζει να επικοινωνήσετε 6 εβδομάδες πριν από τη γιορτή κάθε ναού-πελάτη: τότε θέλουν τα σκεύη λαμπερά")+`<div class="card" style="padding:6px 10px"><table class="rsp"><thead><tr><th>Ναός</th><th>Γιορτάζει</th><th>Σε</th><th>Υπεύθυνος</th><th></th></tr></thead><tbody>${U.map(({l,f})=>{const n=Math.round((f-now)/D);return `<tr><td><b>${esc(l.naos)}</b><br><span style="color:var(--mute)">${esc(l.city||"")}</span></td><td>${esc(l.feast)}</td><td>${n<=45?`<span class="tag" style="background:#fbefe0;color:var(--warn)">${n} ημέρες</span>`:`${n} ημέρες`}</td><td>${esc(l.name)}<br><span style="color:var(--mute)">${esc(l.phone)}</span></td><td style="text-align:right"><a class="btn" href="tel:${esc(l.phone.replace(/\s/g,""))}">Κλήση</a> <button class="btn" data-open="${l.id}">Καρτέλα</button></td></tr>`}).join("")||`<tr><td colspan="5" class="empty">Όταν ένας ναός γράφει την ημερομηνία εορτής στο αίτημα, εμφανίζεται εδώ.</td></tr>`}</tbody></table></div>`;
+}
+function openLead(id){
+  const l=LS.get("rg-leads",[]).find(x=>x.id===id); if(!l) return;
+  const tel=(l.phone||"").replace(/\s/g,""), first=(l.name||"").split(" ").slice(l.name.startsWith("π.")?1:0)[0];
+  const offerTxt=`Καλησπέρα σας${first?" κ. "+first:""},\nσας ευχαριστούμε για το αίτημά σας (${l.ref}).\n\n${l.items&&l.items.length?l.items.map(i=>`• ${i.q} × ${i.n} (${i.mat})`).join("\n"):"• "+l.what+(l.desc?": "+l.desc:"")}\n\nΤιμή: ${l.value?eur(l.value):"…"} με ΦΠΑ\nΧρόνος παράδοσης: … εβδομάδες\n\nΜε εκτίμηση,\nRigopoulos · ${l.site==="ekkl"?"Εκκλησιαστικά":"fine jewellery"} · 26910 61808`;
+  $("#drH").innerHTML=`<p style="font-size:12px;color:var(--mute)">${l.ref} · ${new Date(l.created).toLocaleString("el-GR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</p><h2>${esc(l.name)}</h2><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">${siteTag(l)}${srcTag(l.src)}${l.demo?`<span class="tag t-demo">Δείγμα</span>`:""}</div>`;
+  $("#drB").innerHTML=`<div class="acts"><a class="btn p" href="tel:${esc(tel)}">Κλήση</a><a class="btn" href="viber://chat?number=${encodeURIComponent("+30"+tel.replace(/^\+?30/,""))}">Viber</a>${l.email?`<a class="btn" href="mailto:${esc(l.email)}">Email</a>`:""}<button class="btn" id="cpy">Αντιγραφή κειμένου προσφοράς</button></div>
+  <div class="kv"><span>Τηλέφωνο</span><b>${esc(l.phone)}</b>${l.pref?`<span>Προτιμά</span><span>${esc(l.pref)}</span>`:""}${l.who?`<span>Πελάτης</span><span>${esc(l.who)}</span>`:""}${l.naos?`<span>Ναός / Μονή</span><span>${esc(l.naos)}${l.city?", "+esc(l.city):""}</span>`:""}${l.feast?`<span>Γιορτάζει</span><span>${esc(l.feast)}</span>`:""}<span>Θέμα</span><span>${esc(l.what)}</span>${l.desc?`<span>Περιγραφή</span><span>${esc(l.desc)}</span>`:""}${l.extra?`<span>Σημείωση</span><span style="white-space:pre-line">${esc(l.extra)}</span>`:""}${l.deadline?`<span>Προθεσμία</span><span>${esc(l.deadline)}</span>`:""}${l.budget&&l.budget!=="—"?`<span>Προϋπολογισμός</span><span>${esc(l.budget)}</span>`:""}${l.invoice?`<span>Παραστατικό</span><span>Τιμολόγιο</span>`:""}${l.files&&l.files.length?`<span>Φωτογραφίες</span><span>${l.files.map(esc).join(", ")}</span>`:""}${l.appt?`<span>Ραντεβού</span><b>${new Date(l.appt).toLocaleString("el-GR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</b>`:""}</div>
+  ${l.items&&l.items.length?`<div class="card" style="padding:12px 14px"><table><tr><th>Είδος</th><th>Υλικό</th><th>Τεμ.</th><th>Από</th></tr>${l.items.map(i=>`<tr><td>${esc(i.n)}${i.note?`<br><small style="color:var(--mute)">«${esc(i.note)}»</small>`:""}</td><td>${esc(i.mat)}</td><td>${i.q}</td><td>${i.p?eur(i.p*i.q):"—"}</td></tr>`).join("")}</table></div>`:""}
+  <div class="f"><label>Κατάσταση<select id="lSt">${ST.map(([k,t])=>`<option value="${k}" ${k===l.status?"selected":""}>${t}</option>`).join("")}</select></label><label>Αξία (€)<input id="lV" type="number" min="0" value="${l.value||""}"></label></div>
+  <div class="f"><label id="lostW" style="${l.status==="lost"?"":"display:none"}">Λόγος<select id="lL">${["Τιμή","Χρόνος παράδοσης","Δεν απάντησε","Αγόρασε αλλού","Άλλο"].map(o=>`<option ${l.lost===o?"selected":""}>${o}</option>`).join("")}</select></label><label>Υπενθύμιση<input id="lN" type="date" value="${l.next?new Date(l.next-new Date(l.next).getTimezoneOffset()*6e4).toISOString().slice(0,10):""}"></label></div>
+  <h3 style="font-size:14px;margin:18px 0 8px">Σημειώσεις</h3><ul class="notes">${(l.notes||[]).map(n=>`<li>${esc(n.x)}<small>${new Date(n.t).toLocaleString("el-GR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></li>`).join("")||`<li style="color:var(--mute)">Καμία σημείωση ακόμα.</li>`}</ul>
+  <div class="f"><label style="flex:1 1 100%"><textarea id="lNote" rows="2" placeholder="π.χ. Μίλησα με τον επίτροπο, θα απαντήσει την Παρασκευή"></textarea></label></div>
+  <button class="btn g" id="lSave">Αποθήκευση</button>`;
+  $("#lSt").onchange=e=>$("#lostW").style.display=e.target.value==="lost"?"":"none";
+  $("#cpy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(offerTxt);toast("Το κείμενο αντιγράφηκε")};
+  $("#lSave").onclick=()=>{upd(id,x=>{x.status=$("#lSt").value;x.value=+$("#lV").value||0;x.lost=x.status==="lost"?$("#lL").value:"";const n=$("#lN").value;x.next=n?new Date(n+"T09:00").getTime():0;const t=$("#lNote").value.trim();if(t)(x.notes=x.notes||[]).unshift({t:Date.now(),x:t});});toast("Αποθηκεύτηκε");close();render();};
+  $("#dr").classList.add("on");$("#scrim").classList.add("on");
+}
+const close=()=>{$("#dr").classList.remove("on");$("#scrim").classList.remove("on")};
+$("#drX").onclick=close;$("#scrim").onclick=close;addEventListener("keydown",e=>e.key==="Escape"&&close());
+$("#mb").onclick=()=>$("#sd").classList.toggle("on");
+
+function render(){
+  nav();
+  $("#main").innerHTML=({home,pipe,appts,clients,feasts})[view]();
+  $$("[data-s]").forEach(b=>b.onclick=()=>{site=b.dataset.s;render()});
+  $$("[data-open]").forEach(b=>b.onclick=()=>openLead(b.dataset.open));
+  const qi=$("#q"); if(qi){qi.oninput=e=>{q=e.target.value;const p=qi.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};}
+  const sp=$("#spend"); if(sp) sp.onchange=e=>{LS.set("rg-ads",{spend:+e.target.value||0});render()};
+  const cv=$("#csv"); if(cv) cv.onclick=()=>{const rows=[["Κωδικός","Site","Πηγή","Ημερομηνία","Όνομα","Τηλέφωνο","Ναός","Θέμα","Κατάσταση","Αξία"]].concat(leads().map(l=>[l.ref,SITE[l.site][0],l.src,new Date(l.created).toLocaleDateString("el-GR"),l.name,l.phone,l.naos||"",l.what,stName(l.status),l.value||0]));const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="rigopoulos-pelates.csv";a.click();};
+}
+render();
+addEventListener("storage",render);
+})();
+</script>
+</body>
+</html>

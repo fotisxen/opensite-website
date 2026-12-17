@@ -1,0 +1,314 @@
+/* Rigopoulos · Εκκλησιαστικά · OpenSite demo */
+:root{
+  --pa:#f5f0e6;--pa2:#ebe3d3;--ink:#1f1a15;--ink2:#4a4138;--mute:#857a6c;
+  --por:#5a1820;--por2:#74222c;--gold:#a8823f;--gold2:#c9a764;--night:#16120f;
+  --line:rgba(31,26,21,.13);--lineG:rgba(168,130,63,.35);
+  --arch:50% 50% 0 0 / 34% 34% 0 0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16.5px/1.7 "Commissioner",system-ui,sans-serif;color:var(--ink);background:var(--pa);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+h1,h2,h3,h4,.serif{font-family:"EB Garamond",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.005em}
+.kick{font:600 11px/1.3 "Commissioner";letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.orn{display:flex;align-items:center;gap:14px;color:var(--gold);margin:18px 0}
+.orn:before,.orn:after{content:"";height:1px;width:46px;background:currentColor;opacity:.6}
+.orn svg{width:14px;height:14px}
+.center .orn{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;font:600 12.5px/1 "Commissioner";letter-spacing:.14em;text-transform:uppercase;transition:.25s;border-radius:2px;white-space:nowrap}
+.btn-p{background:var(--por);color:#f7efe2}.btn-p:hover{background:var(--por2)}
+.btn-g{background:var(--gold);color:#fff}.btn-g:hover{background:#94722f}
+.btn-o{border:1px solid var(--ink);color:var(--ink)}.btn-o:hover{background:var(--ink);color:var(--pa)}
+.btn-l{border:1px solid rgba(245,240,230,.5);color:var(--pa)}.btn-l:hover{background:rgba(245,240,230,.1)}
+.lnk{font:600 12.5px/1 "Commissioner";letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:5px;color:var(--por)}
+
+/* bar + header */
+.bar{background:var(--por);color:#efe3cf;font-size:13px;letter-spacing:.02em}
+.bar .wrap{display:flex;justify-content:space-between;gap:20px;padding:9px 0}
+.bar a{border-bottom:1px solid rgba(239,227,207,.4)}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(245,240,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:34px;height:86px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1;flex:none}
+.logo svg{width:30px;height:38px;color:var(--por)}
+.logo b{display:block;font:500 21px/1 "EB Garamond",serif;letter-spacing:.3em}
+.logo small{display:block;font:600 9.5px/1 "Commissioner";letter-spacing:.32em;color:var(--gold);margin-top:7px;text-transform:uppercase}
+.hdr nav{display:flex;gap:26px;font-size:14px;margin-left:auto}
+.hdr nav a{padding:6px 0;border-bottom:1px solid transparent}
+.hdr nav a:hover,.hdr nav a.on{border-color:var(--gold);color:var(--por)}
+.hdr .r{display:flex;align-items:center;gap:14px}
+.ql{position:relative;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.ql svg{width:18px;height:18px}
+.ql i{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:var(--por);color:#fff;font:600 10.5px/19px "Commissioner";font-style:normal;text-align:center;padding:0 5px}
+.ql i:empty{display:none}
+.burger{display:none;flex-direction:column;gap:6px;width:28px}
+.burger span{height:1.5px;background:var(--ink)}
+.mmenu{position:fixed;inset:0;z-index:70;background:var(--pa);padding:84px 8vw 40px;transform:translateX(100%);transition:.35s;overflow:auto}
+.mmenu.on{transform:none}
+.mmenu a{display:block;font:400 30px/1.55 "EB Garamond",serif;border-bottom:1px solid var(--line)}
+.mmenu .x{position:absolute;right:18px;top:16px;font-size:34px;line-height:1}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:60px;align-items:center;padding:70px 0 90px}
+.hero h1{font-size:clamp(46px,6vw,88px);margin:20px 0 22px}
+.hero h1 i{color:var(--por)}
+.hero p.lead{font-size:19px;color:var(--ink2);max-width:540px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 38px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border-top:1px solid var(--line);padding-top:24px;max-width:600px}
+.trust b{display:block;font:500 25px/1 "EB Garamond",serif;color:var(--por);margin-bottom:6px}
+.trust span{font-size:13.5px;color:var(--mute);line-height:1.45;display:block}
+.archimg{position:relative}
+.archimg .a{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 10px var(--pa),0 0 0 11px var(--lineG)}
+.archimg .a img{width:100%;height:100%;object-fit:cover}
+.archimg .tag{position:absolute;left:-28px;bottom:46px;background:var(--pa);border:1px solid var(--lineG);padding:16px 20px;max-width:240px;font-size:13.5px;line-height:1.45}
+.archimg .tag b{display:block;font:500 19px/1.2 "EB Garamond",serif;margin-bottom:4px}
+
+/* sections */
+.sec{padding:110px 0}
+.sec.tight{padding:80px 0}
+.sh{max-width:720px;margin-bottom:54px}
+.sh.center{margin-left:auto;margin-right:auto;text-align:center}
+.sh h2{font-size:clamp(36px,4.4vw,60px);margin-top:14px}
+.sh p{color:var(--ink2);margin-top:16px;font-size:17.5px}
+.alt{background:var(--pa2)}
+.dark{background:var(--night);color:#efe6d6}
+.dark .sh p,.dark p{color:#c9bca8}
+
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.path{position:relative;display:block;border-radius:var(--arch);overflow:hidden;aspect-ratio:5/6;color:#fff}
+.path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.path:hover img{transform:scale(1.04)}
+.path:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(16,12,9,.85))}
+.path div{position:absolute;left:44px;right:44px;bottom:42px;z-index:2}
+.path h3{font-size:clamp(34px,3.4vw,50px);margin:10px 0 10px}
+.path p{color:#e6dccb;font-size:15.5px;max-width:420px}
+.path .kick{color:var(--gold2)}
+.path ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.path li{font-size:12.5px;border:1px solid rgba(255,255,255,.35);padding:5px 11px;border-radius:20px}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.svc article{background:var(--pa);border:1px solid var(--line)}
+.svc img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.svc .b{padding:28px 28px 32px}
+.svc h3{font-size:30px;margin-bottom:10px}
+.svc p{color:var(--ink2);font-size:15.5px;margin-bottom:20px}
+
+/* catalogue */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.chips button{border:1px solid var(--line);padding:9px 16px;border-radius:30px;font-size:14px;transition:.2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);color:var(--pa);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 30px}
+.card{display:flex;flex-direction:column}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--pa2);border-radius:var(--arch);cursor:pointer}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.card:hover .im img{transform:scale(1.05)}
+.card .badge{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;background:rgba(245,240,230,.94);font:600 10.5px/1 "Commissioner";letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;white-space:nowrap}
+.card .b{padding:20px 4px 0;text-align:center;display:flex;flex-direction:column;flex:1}
+.card small{font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.card h3{font-size:25px;margin:6px 0 6px;cursor:pointer}
+.card .pr{font-size:14.5px;color:var(--ink2)}
+.card .pr b{font-weight:600;color:var(--ink)}
+.card .add{margin-top:16px;align-self:center;font:600 11.5px/1 "Commissioner";letter-spacing:.14em;text-transform:uppercase;color:var(--por);border-bottom:1px solid var(--lineG);padding-bottom:5px}
+.card .add.in{color:var(--gold)}
+
+/* page head */
+.phead{padding:70px 0 50px;border-bottom:1px solid var(--line)}
+.phead .g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:end}
+.phead h1{font-size:clamp(44px,5.6vw,80px);margin:16px 0 16px}
+.phead p{font-size:18px;color:var(--ink2);max-width:620px}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:8px}
+.crumb a:hover{color:var(--por)}
+.phead .side{border-left:1px solid var(--lineG);padding-left:30px;font-size:15px;color:var(--ink2)}
+.phead .side b{display:block;font:500 22px/1.2 "EB Garamond",serif;color:var(--ink);margin-bottom:6px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--lineG)}
+.steps div{padding:30px 26px 0 0}
+.steps b{display:block;font:400 54px/1 "EB Garamond",serif;color:var(--gold);margin-bottom:14px}
+.steps h4{font-size:24px;margin-bottom:8px}
+.steps p{font-size:15px;color:var(--ink2)}
+.dark .steps p{color:#c9bca8}
+
+/* easter */
+.easter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.easter .im{border-radius:var(--arch);overflow:hidden;aspect-ratio:1/1.08}
+.easter .im img{width:100%;height:100%;object-fit:cover}
+.easter h2{font-size:clamp(38px,4.6vw,64px);margin:16px 0 18px}
+.cd{display:flex;gap:12px;margin:28px 0 30px}
+.cd div{border:1px solid rgba(201,167,100,.4);padding:14px 10px;min-width:82px;text-align:center}
+.cd b{display:block;font:400 40px/1 "EB Garamond",serif;color:var(--gold2)}
+.cd small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a89a85}
+
+/* engraving */
+.engr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center}
+.plate{position:relative;aspect-ratio:16/10;border-radius:6px;background:linear-gradient(135deg,#8d8f92,#e9eaec 22%,#b9bbbf 40%,#f5f5f6 55%,#9d9fa3 75%,#dcdde0);box-shadow:inset 0 0 0 10px rgba(255,255,255,.18),inset 0 0 0 11px rgba(0,0,0,.18),0 30px 60px -30px rgba(0,0,0,.45);display:grid;place-items:center;padding:30px;text-align:center}
+.plate.gold{background:linear-gradient(135deg,#8a6a2c,#f1d98f 22%,#b8913f 40%,#fbe7a9 55%,#9a7632 75%,#e2c27a)}
+.plate p{font:italic 400 clamp(20px,2.4vw,30px)/1.35 "EB Garamond",serif;color:rgba(40,36,30,.78);text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.25);white-space:pre-line;max-width:90%}
+.plate .cr{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:20px;color:rgba(40,36,30,.6)}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font:600 11px/1 "Commissioner";letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fffdf8;padding:13px 14px;border-radius:2px;font-size:15.5px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line);padding:10px 15px;font-size:14px;background:#fffdf8;border-radius:2px}
+.seg button.on{border-color:var(--por);background:var(--por);color:#fff}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:400 24px/1.3 "EB Garamond",serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-size:28px;line-height:1;transition:.2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{color:var(--ink2);margin-top:12px;max-width:740px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:stretch}
+.visit h2{font-size:clamp(36px,4vw,54px);margin:14px 0 14px}
+.visit ul{list-style:none;margin:24px 0 30px;border-top:1px solid var(--line)}
+.visit li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.visit iframe{width:100%;min-height:420px;border:0;filter:grayscale(.5) sepia(.15)}
+
+/* workshop split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.split .im{aspect-ratio:4/5;overflow:hidden}
+.split .im img{width:100%;height:100%;object-fit:cover}
+.split h2{font-size:clamp(36px,4.4vw,58px);margin:14px 0 18px}
+.split p{color:var(--ink2);margin-bottom:14px}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+.mats div{border:1px solid var(--line);padding:16px 18px;font-size:14px;color:var(--ink2)}
+.mats b{display:block;font:500 20px/1.2 "EB Garamond",serif;color:var(--ink);margin-bottom:4px}
+
+/* before/after */
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .bf{clip-path:inset(0 50% 0 0);filter:grayscale(.75) sepia(.55) brightness(.62) contrast(.85)}
+.ba .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.ba .hd:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba .lb{position:absolute;top:16px;font:600 11px/1 "Commissioner";letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:7px 10px}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px}
+.price{width:100%;border-collapse:collapse;margin:10px 0 0}
+.price td{padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.price td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.price small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+
+/* quote wizard */
+.wiz{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:50px;align-items:start;padding:60px 0 110px}
+.wbox{background:#fffdf8;border:1px solid var(--line);padding:40px}
+.prog{display:flex;gap:6px;margin-bottom:30px}
+.prog i{flex:1;height:3px;background:var(--line)}
+.prog i.on{background:var(--por)}
+.wbox h2{font-size:36px;margin-bottom:6px}
+.wbox .sub{color:var(--mute);margin-bottom:26px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.opts button{text-align:left;border:1px solid var(--line);padding:18px 18px;background:var(--pa);border-radius:2px;transition:.2s}
+.opts button b{display:block;font:500 21px/1.2 "EB Garamond",serif;margin-bottom:3px}
+.opts button span{font-size:13.5px;color:var(--mute)}
+.opts button.on{border-color:var(--por);box-shadow:inset 0 0 0 1px var(--por);background:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.err{color:#a3262f;font-size:14px;min-height:20px;margin-top:6px}
+.aside{position:sticky;top:110px;border:1px solid var(--lineG);padding:28px;background:var(--pa)}
+.aside h4{font-size:24px;margin-bottom:12px}
+.aside .it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.aside .it img{width:46px;height:56px;object-fit:cover;border-radius:23px 23px 0 0}
+.up{border:1px dashed var(--lineG);padding:22px;text-align:center;font-size:14px;color:var(--mute);cursor:pointer;background:var(--pa)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs span{font-size:12.5px;background:var(--pa2);padding:5px 9px}
+.done{text-align:center;padding:20px 0}
+.done h2{font-size:44px;margin:12px 0}
+.done .ref{display:inline-block;border:1px solid var(--lineG);padding:10px 18px;font:500 22px/1 "EB Garamond",serif;letter-spacing:.08em;margin:10px 0 18px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(22,18,15,.45);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:var(--pa);z-index:90;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-size:28px}
+.dr-h button{font-size:30px;line-height:1}
+.dr-b{padding:26px 28px 40px;overflow:auto;flex:1}
+.dr-b .hero-im{aspect-ratio:4/3;overflow:hidden;margin:-26px -28px 24px}
+.dr-b .hero-im img{width:100%;height:100%;object-fit:cover}
+.spec{list-style:none;margin:16px 0 22px;border-top:1px solid var(--line)}
+.spec li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.spec li span:first-child{color:var(--mute)}
+.qty{display:inline-flex;border:1px solid var(--line);background:#fffdf8}
+.qty button{width:40px;height:44px;font-size:18px}
+.qty input{width:48px;text-align:center;border:0;background:none;outline:none}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li img{width:64px;height:78px;object-fit:cover;border-radius:32px 32px 0 0}
+.li b{font:500 19px/1.2 "EB Garamond",serif;display:block}
+.li small{color:var(--mute);font-size:13px}
+.li .rm{font-size:12px;color:var(--mute);text-decoration:underline}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.note{background:var(--pa2);border-left:2px solid var(--gold);padding:12px 14px;font-size:14px;margin-bottom:18px}
+
+/* footer */
+.foot{background:var(--night);color:#cdbfa9;padding:80px 0 30px;font-size:14.5px}
+.foot .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot .logo b{color:#f1e7d6}
+.foot h4{font:600 11px/1 "Commissioner";letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:18px}
+.foot ul{list-style:none}
+.foot li{margin-bottom:9px}
+.foot a:hover{color:#fff}
+.foot .bt{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:60px;padding-top:24px;font-size:13px;color:#8f826f}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--ink);color:var(--pa);padding:13px 20px;font-size:14px;z-index:100;opacity:0;transition:.3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* demo notes */
+.ph{outline:1px dashed transparent}
+html.notes .ph{outline-color:rgba(168,130,63,.7);outline-offset:3px;position:relative}
+html.notes .ph:hover:after{content:attr(data-note);position:absolute;left:0;top:100%;margin-top:6px;background:#2a2219;color:#f3e9d7;font:500 12px/1.4 "Commissioner";letter-spacing:0;text-transform:none;padding:7px 9px;white-space:normal;width:max-content;max-width:280px;z-index:30;text-align:left}
+.ntog{position:fixed;left:16px;bottom:16px;z-index:60;background:#2a2219;color:#f3e9d7;font:600 11px/1 "Commissioner";letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border-radius:20px;opacity:.85}
+html.clean .ntog{display:none}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .hdr nav{display:none}.burger{display:flex}
+  .hdr .wrap{gap:16px}.hdr .r{margin-left:auto}
+  .hero,.easter,.engr,.visit,.split,.wiz,.phead .g{grid-template-columns:minmax(0,1fr);gap:44px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aside{position:static}
+  .foot .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .btn{white-space:normal;text-align:center;line-height:1.35}
+  .bar .wrap span:last-child{display:none}
+  .bar .wrap{justify-content:center;text-align:center;font-size:12.5px}
+  .hdr .wrap{height:70px}
+  .logo b{font-size:17px;letter-spacing:.22em}.logo small{font-size:8.5px;letter-spacing:.22em}
+  .logo svg{width:24px;height:30px}
+  .hdr .r .btn{display:none}
+  .hero{padding:40px 0 60px}
+  .trust{grid-template-columns:minmax(0,1fr);gap:14px}
+  .archimg .tag{left:12px;bottom:18px}
+  .sec{padding:76px 0}
+  .paths{grid-template-columns:minmax(0,1fr);gap:22px}
+  .path{aspect-ratio:4/5}
+  .path div{left:24px;right:24px;bottom:26px}
+  .path:after{background:linear-gradient(180deg,rgba(16,12,9,.05) 15%,rgba(16,12,9,.92) 72%)}
+  .path ul{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .card h3{font-size:19px}.card .pr{font-size:13px}.card .badge{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .cd div{min-width:0;flex:1}.cd b{font-size:30px}
+  .opts,.two,.mats{grid-template-columns:minmax(0,1fr)}
+  .wbox{padding:26px 20px}
+  .foot .g{grid-template-columns:minmax(0,1fr)}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--pa);border-top:1px solid var(--line);padding:9px 10px}
+  .mbar .btn{padding:14px 10px}
+  body{padding-bottom:66px}
+  .ntog{bottom:78px}
+  .toast{bottom:86px}
+}
