@@ -10,6 +10,7 @@ export const metadata = {
   title: "Insights",
   description:
     "Strategic insights on web development, SEO, e-commerce, and business growth.",
+  alternates: { canonical: "https://opensite.gr/insights/" },
 };
 
 export default async function InsightsPage() {
