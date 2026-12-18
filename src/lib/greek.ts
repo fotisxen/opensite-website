@@ -11,6 +11,16 @@ export const GREEK_NAV = [
   { href: "/el/epikoinonia/", label: "Επικοινωνία" },
 ] as const;
 
+// The ad landing pages, listed in the Greek footer so none of them is an
+// orphan (a page with no internal link is rarely indexed by Google).
+export const GREEK_LANDING_NAV = [
+  { href: `${LANDING_PATHS[0]}/`, label: "Κατασκευή ιστοσελίδων Θεσσαλονίκη" },
+  { href: `${LANDING_PATHS[1]}/`, label: "Κατασκευή eshop Θεσσαλονίκη" },
+  { href: `${LANDING_PATHS[3]}/`, label: "Κατασκευή ιστοσελίδων" },
+  { href: `${LANDING_PATHS[4]}/`, label: "Δημιουργία eshop" },
+  { href: `${LANDING_PATHS[2]}/`, label: "Ανακατασκευή ιστοσελίδας" },
+] as const;
+
 export interface GreekService {
   id: string;
   title: string;
@@ -18,6 +28,10 @@ export interface GreekService {
   points: string[];
   // Dedicated landing page (the ones the ads point to), if there is one.
   landing?: string;
+  // Nationwide version of that landing page. Linked from here so it is not an
+  // orphan: with no internal link, Google treats a page as unimportant and
+  // leaves it out of the index (18/12/2026: both were uncrawled).
+  landingGreece?: string;
   icon: string; // name in lib/icons.ts
   // A real project that shows this service, if there is one.
   image?: { src: string; width: number; height: number; alt: string };
@@ -50,6 +64,7 @@ export const greekServices: GreekService[] = [
       "Επιλέγουμε το εργαλείο που ταιριάζει στο έργο σας",
     ],
     landing: LANDING_PATHS[0],
+    landingGreece: LANDING_PATHS[3],
   },
   {
     id: "eshop",
@@ -63,6 +78,7 @@ export const greekServices: GreekService[] = [
       "Περνάτε προϊόντα και βλέπετε παραγγελίες μόνοι σας",
     ],
     landing: LANDING_PATHS[1],
+    landingGreece: LANDING_PATHS[4],
   },
   {
     id: "anakataskevi",

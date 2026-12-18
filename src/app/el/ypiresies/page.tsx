@@ -58,13 +58,24 @@ export default function GreekServices() {
                   <CheckList items={s.points} />
                 </div>
                 {s.landing && (
-                  <Link
-                    href={`${s.landing}/`}
-                    className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-container px-5 font-label-md text-label-md text-white transition-all hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                  >
-                    Δωρεάν δείγμα
-                    <Icon name="arrow_forward" className="text-[18px]" />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <Link
+                      href={`${s.landing}/`}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-container px-5 font-label-md text-label-md text-white transition-all hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]"
+                    >
+                      Δωρεάν δείγμα
+                      <Icon name="arrow_forward" className="text-[18px]" />
+                    </Link>
+                    {s.landingGreece && (
+                      <Link
+                        href={`${s.landingGreece}/`}
+                        className="inline-flex min-h-[44px] items-center gap-1 font-label-md text-label-md text-text-secondary underline underline-offset-4 transition-colors hover:text-primary"
+                      >
+                        Εκτός Θεσσαλονίκης
+                        <Icon name="arrow_forward" className="text-[16px]" />
+                      </Link>
+                    )}
+                  </div>
                 )}
               </div>
               <div className={i % 2 === 1 ? "lg:order-1" : ""}>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CookieSettingsLink from "@/components/CookieSettingsLink";
 import ContactButtons from "@/components/landing/ContactButtons";
-import { GREEK_NAV } from "@/lib/greek";
+import { GREEK_LANDING_NAV, GREEK_NAV } from "@/lib/greek";
 import { guides } from "@/lib/guides";
 import { hasCompanyIdentity } from "@/lib/legal";
 import { siteConfig } from "@/lib/site.config";
@@ -36,7 +36,7 @@ export default function GreekFrame({
       </main>
 
       <footer className="border-t border-surface-border bg-surface-container-lowest">
-        <div className="mx-auto grid max-w-container-max gap-8 px-4 py-10 md:grid-cols-3 md:px-margin-desktop">
+        <div className="mx-auto grid max-w-container-max gap-8 px-4 py-10 md:grid-cols-2 md:px-margin-desktop lg:grid-cols-4">
           <div>
             <p className="font-headline-sm text-headline-sm font-bold text-text-primary">OpenSite</p>
             <p className="mt-2 font-body-md text-body-md text-text-secondary">
@@ -57,6 +57,18 @@ export default function GreekFrame({
                 <li key={g.slug}>
                   <Link href={`/el/${g.slug}/`} className="inline-flex min-h-[32px] items-center hover:text-text-primary">
                     {g.navLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Υπηρεσίες">
+            <ul className="space-y-1 font-body-md text-body-md text-text-secondary">
+              {GREEK_LANDING_NAV.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-flex min-h-[32px] items-center hover:text-text-primary">
+                    {link.label}
                   </Link>
                 </li>
               ))}
