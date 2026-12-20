@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση studio · Calisthenics Xanthi</title>
+<meta name="description" content="Κρατήσεις, πληρότητα, συνδρομές και ενδιαφερόμενοι σε μία οθόνη.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='bold' text-anchor='middle' fill='%23f0b429'%3ECX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cx.css">
+</head>
+<body data-page="admin">
+<main>
+<section class="sec" style="padding-top:44px"><div class="wrap">
+  <p class="up">Διαχείριση studio</p>
+  <h1 style="font-size:clamp(30px,4.5vw,46px)">Τι βλέπετε εσείς.</h1>
+  <p class="lead" style="margin-top:12px">Αυτή η σελίδα δείχνει τι θα έχετε εσείς πίσω από το site: κρατήσεις, πληρότητα, συνδρομές που λήγουν και κόσμο που ζήτησε δοκιμαστικό. Στο demo τα νούμερα είναι ενδεικτικά.</p>
+  <div class="grid g4" id="kpi" style="margin-top:26px"></div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+  <h2>Κρατήσεις της εβδομάδας</h2>
+  <div style="margin-top:16px" id="today"></div>
+</div></section>
+
+<section class="sec tight"><div class="wrap">
+  <div class="grid g2">
+    <div><h2>Ζήτησαν πληροφορίες</h2><div style="margin-top:16px" id="leads"></div>
+      <p class="small" style="margin-top:12px">Κάθε φόρμα του site καταλήγει εδώ και σας έρχεται και email. Κανένα μήνυμα δεν χάνεται στα DM.</p></div>
+    <div><h2>Συνδρομές που λήγουν</h2><div style="margin-top:16px" id="exp"></div>
+      <p class="small" style="margin-top:12px">Το site μπορεί να στέλνει αυτόματα υπενθύμιση ανανέωσης με SMS ή email, τρεις μέρες πριν.</p></div>
+  </div>
+</div></section>
+</main>
+<script src="cx.js"></script>
+</body>
+</html>
