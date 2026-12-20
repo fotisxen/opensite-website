@@ -8,8 +8,6 @@ import { AltContactLine } from "@/components/landing/ContactButtons";
 import Reveal from "@/components/landing/Reveal";
 import Testimonials, { ReviewsLine } from "@/components/landing/Testimonials";
 import { greekCases, greekServices, greekSteps, greekWhy } from "@/lib/greek";
-import { BASE_URL } from "@/lib/landing";
-import { siteConfig } from "@/lib/site.config";
 
 export const metadata = greekMetadata({
   title: "OpenSite | Κατασκευή ιστοσελίδων και e-shop στη Θεσσαλονίκη",
@@ -24,21 +22,8 @@ const featured = ["gkonias", "archontiko", "platterie-box"].map((slug) =>
 );
 
 export default function GreekHome() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "OpenSite",
-    url: `${BASE_URL}/el/`,
-    telephone: siteConfig.phone.e164,
-    email: siteConfig.email,
-    areaServed: { "@type": "City", name: "Θεσσαλονίκη" },
-    address: { "@type": "PostalAddress", addressLocality: "Θεσσαλονίκη", addressCountry: "GR" },
-  };
-
   return (
     <GreekFrame>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
       {/* First screen: the text is visible from the start (it only slides a
           little); the 3D scene loads after first paint. */}
       <section className={`relative isolate ${SECTION} grid items-center gap-8 pb-20 pt-10 lg:grid-cols-2 lg:pb-28 lg:pt-16`}>

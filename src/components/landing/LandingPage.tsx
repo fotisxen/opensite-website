@@ -13,6 +13,7 @@ import {
 } from "@/lib/landing";
 import GreekFrame from "@/components/greek/GreekFrame";
 import { siteConfig } from "@/lib/site.config";
+import { ORG_ID } from "@/lib/schema";
 import ContactButtons, { AltContactLine } from "./ContactButtons";
 import FocusFormButton from "./FocusFormButton";
 import LandingStickyBar from "./LandingStickyBar";
@@ -83,15 +84,19 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
   const work = getWorkCards();
   const showWork = work.length >= 2;
 
+  // The business itself is described once, in the root layout (lib/schema.ts).
+  // Here we only say what THIS page offers and point back to that same entity,
+  // so Google reads one business with several services, not several businesses.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "OpenSite",
+    "@type": "Service",
+    name: c.h1,
+    description: c.description,
     url,
-    telephone: siteConfig.phone.e164,
-    email: siteConfig.email,
+    serviceType: c.h1,
+    provider: { "@id": ORG_ID },
     areaServed: c.local ? { "@type": "City", name: "Θεσσαλονίκη" } : { "@type": "Country", name: "Ελλάδα" },
-    address: { "@type": "PostalAddress", addressLocality: "Θεσσαλονίκη", addressCountry: "GR" },
+    availableLanguage: "el",
   };
 
   return (

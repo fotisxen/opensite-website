@@ -3,6 +3,7 @@ import HeroGlow from "@/components/greek/HeroGlow";
 import { getCaseStudy } from "@/lib/case-studies";
 import { BASE_URL, googleReviews, testimonial } from "@/lib/landing";
 import { phoneHref, siteConfig, viberHref, whatsappEnquiryHref, whatsappHref } from "@/lib/site.config";
+import { ORG_ID } from "@/lib/schema";
 import LeadForm from "./LeadForm";
 import ProofStrip from "./ProofStrip";
 import EnglishLandingFrame from "./EnglishLandingFrame";
@@ -131,15 +132,17 @@ export default function CyprusLanding() {
     return { ...w, image: cs?.image ?? null, url: cs?.liveUrl ?? null };
   });
 
+  // Same rule as the Greek landing pages: one business (root layout), many
+  // services. See lib/schema.ts.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "OpenSite",
+    "@type": "Service",
+    name: "Web design for businesses in Cyprus",
     url: `${BASE_URL}${CYPRUS_PATH}`,
-    telephone: siteConfig.phone.e164,
-    email: siteConfig.email,
+    serviceType: "Web design",
+    provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Cyprus" },
-    address: { "@type": "PostalAddress", addressLocality: "Thessaloniki", addressCountry: "GR" },
+    availableLanguage: "en",
   };
 
   return (

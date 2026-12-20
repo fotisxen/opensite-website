@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import TrackingProvider from "@/components/TrackingProvider";
 import { GREEK_PATH_RE_SRC } from "@/lib/routes";
+import { jsonLdScript, siteGraph } from "@/lib/schema";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -42,6 +43,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `if(/${GREEK_PATH_RE_SRC}/.test(location.pathname))document.documentElement.lang="el"`,
           }}
+        />
+        {/* Who the business is and what it sells, on every page. See lib/schema.ts. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(siteGraph()) }}
         />
       </head>
       <body className={`${sora.variable} ${inter.variable} overflow-x-hidden`}>
