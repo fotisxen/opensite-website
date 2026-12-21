@@ -99,7 +99,7 @@ export const siteConfig: SiteConfig = {
     chatLabel: "0-lrCNzjgJodEJ_B7dlE",
     metaPixelId: "2111724882722505",
     clarityId: "zeztobbie1",
-    consentMode: "basic",
+    consentMode: "advanced",
   },
   testimonial: {
     el: "Από τον σχεδιασμό μέχρι την παράδοση, το OpenSite δημιούργησε μια ιστοσελίδα που αποτυπώνει την κομψότητα των ιστιοπλοϊκών μας εμπειριών και δίνει στους πελάτες μας μια διαδικασία κράτησης χωρίς εμπόδια.",
@@ -114,8 +114,8 @@ export const siteConfig: SiteConfig = {
     gemi: null,
   },
   legal: {
-    updatedEl: "3 Νοεμβρίου 2026",
-    updatedEn: "3 November 2026",
+    updatedEl: "21 Δεκεμβρίου 2026",
+    updatedEn: "21 December 2026",
     serverCountry: null,
     emailProvider: "Zoho Mail (Zoho Corporation)",
     supabaseRegion: null,

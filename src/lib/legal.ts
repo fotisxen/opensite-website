@@ -231,13 +231,13 @@ function privacyEl(): LegalDoc {
         blocks: [
           {
             t: "p",
-            text: `Αν δεν πατήσετε «Αποδοχή», το site δεν βάζει cookies διαφήμισης ή μέτρησης και δεν φορτώνει κώδικα της Google ή της Meta. Το μόνο που αποθηκεύεται στον browser σας είναι η επιλογή σας στο banner και η ημερομηνία της, για να μη σας ρωτάμε σε κάθε σελίδα. Σας ξαναρωτάμε μετά από 180 ημέρες, είτε δεχτήκατε είτε αρνηθήκατε.`,
+            text: `Αν δεν πατήσετε «Αποδοχή», το site δεν βάζει κανένα cookie διαφήμισης ή μέτρησης και δεν φορτώνει κώδικα της Meta. Η ετικέτα της Google φορτώνει, αλλά σε ανώνυμη λειτουργία: δεν βάζει cookies, δεν αποθηκεύει και δεν διαβάζει αναγνωριστικά, και στέλνει μόνο ένα ανώνυμο σήμα ότι συνέβη κάτι στη σελίδα, χωρίς να μπορεί να συνδεθεί με εσάς ή με άλλη επίσκεψή σας. Το μόνο που αποθηκεύεται στον browser σας είναι η επιλογή σας στο banner και η ημερομηνία της, για να μη σας ρωτάμε σε κάθε σελίδα. Σας ξαναρωτάμε μετά από 180 ημέρες, είτε δεχτήκατε είτε αρνηθήκατε.`,
           },
           ...(siteConfig.tracking.clarityId
             ? ([
                 {
                   t: "p",
-                  text: "Μία εξαίρεση: το Microsoft Clarity τρέχει από την πρώτη στιγμή, χωρίς cookies. Καταγράφει ανώνυμα πού κινείται ο δείκτης σας, πόσο κατεβαίνετε τη σελίδα και πού πατάτε, ώστε να βλέπουμε πού δυσκολεύεται ο κόσμος. Δεν βάζει cookies, δεν σας αναγνωρίζει από επίσκεψη σε επίσκεψη, και τα πεδία των φορμών είναι καλυμμένα: ό,τι πληκτρολογείτε δεν καταγράφεται ποτέ.",
+                  text: "Το ίδιο ισχύει και για το Microsoft Clarity, που τρέχει από την πρώτη στιγμή, χωρίς cookies. Καταγράφει ανώνυμα πού κινείται ο δείκτης σας, πόσο κατεβαίνετε τη σελίδα και πού πατάτε, ώστε να βλέπουμε πού δυσκολεύεται ο κόσμος. Δεν βάζει cookies, δεν σας αναγνωρίζει από επίσκεψη σε επίσκεψη, και τα πεδία των φορμών είναι καλυμμένα: ό,τι πληκτρολογείτε δεν καταγράφεται ποτέ.",
                 },
               ] as Block[])
             : []),
@@ -489,13 +489,13 @@ function privacyEn(): LegalDoc {
         blocks: [
           {
             t: "p",
-            text: `Unless you press "Accept", the site sets no advertising or measurement cookies and loads no Google or Meta code. The only thing stored in your browser is your banner choice and its date, so we do not ask on every page. We ask again after 180 days, whether you accepted or declined.`,
+            text: `Unless you press "Accept", the site sets no advertising or measurement cookies and loads no Meta code. The Google tag does load, but in an anonymous mode: it sets no cookies, stores and reads no identifiers, and sends only an anonymous signal that something happened on the page, which cannot be linked to you or to another visit. The only thing stored in your browser is your banner choice and its date, so we do not ask on every page. We ask again after 180 days, whether you accepted or declined.`,
           },
           ...(siteConfig.tracking.clarityId
             ? ([
                 {
                   t: "p",
-                  text: "One exception: Microsoft Clarity runs from the first moment, without cookies. It records anonymously where your pointer moves, how far you scroll and what you click, so we can see where visitors struggle. It sets no cookies, does not recognise you from one visit to the next, and form fields are masked: what you type is never recorded.",
+                  text: "The same goes for Microsoft Clarity, which runs from the first moment, without cookies. It records anonymously where your pointer moves, how far you scroll and what you click, so we can see where visitors struggle. It sets no cookies, does not recognise you from one visit to the next, and form fields are masked: what you type is never recorded.",
                 },
               ] as Block[])
             : []),

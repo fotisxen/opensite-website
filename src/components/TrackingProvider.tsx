@@ -21,11 +21,11 @@ import {
 const COPY = {
   el: {
     text: siteConfig.tracking.clarityId
-      ? "Με τη συγκατάθεσή σας, η Google, η Meta και η Microsoft βάζουν cookies για τη μέτρηση των διαφημίσεών μας και για το πώς χρησιμοποιείται η σελίδα."
-      : "Με τη συγκατάθεσή σας, η Google και η Meta βάζουν cookies για τη μέτρηση και την προβολή των διαφημίσεών μας.",
+      ? "Μετράμε τις διαφημίσεις μας ανώνυμα, χωρίς cookies. Με τη συγκατάθεσή σας, η Google, η Meta και η Microsoft βάζουν cookies για πληρέστερη μέτρηση και για το πώς χρησιμοποιείται η σελίδα."
+      : "Μετράμε τις διαφημίσεις μας ανώνυμα, χωρίς cookies. Με τη συγκατάθεσή σας, η Google και η Meta βάζουν cookies για πληρέστερη μέτρηση και για την προβολή των διαφημίσεών μας.",
     // Short form for phones: the full sentence took three lines and the banner
     // then covered the form's own button. Same meaning, same link.
-    textShort: "Cookies για τις διαφημίσεις μας.",
+    textShort: "Χωρίς cookies μετράμε ανώνυμα.",
     accept: "Αποδοχή",
     decline: "Απόρριψη",
     policy: "Λεπτομέρειες",
@@ -33,9 +33,9 @@ const COPY = {
   },
   en: {
     text: siteConfig.tracking.clarityId
-      ? "With your consent, Google, Meta and Microsoft set cookies to measure our ads and how this page is used."
-      : "With your consent, Google and Meta set cookies to measure and show our ads.",
-    textShort: "Cookies to measure our ads.",
+      ? "We measure our ads anonymously, without cookies. With your consent, Google, Meta and Microsoft set cookies for fuller measurement and for how this page is used."
+      : "We measure our ads anonymously, without cookies. With your consent, Google and Meta set cookies for fuller measurement and to show our ads.",
+    textShort: "Anonymous measurement, no cookies.",
     accept: "Accept",
     decline: "Decline",
     policy: "Details",
