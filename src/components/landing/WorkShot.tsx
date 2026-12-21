@@ -1,12 +1,18 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
-// Screenshot that is only requested once it is about to scroll into view.
-// Browsers start native lazy images far before the viewport on phones, which
-// made the four work screenshots compete with the fonts at page load. The box
-// keeps the image's aspect ratio, so nothing shifts when it appears.
+// Screenshot of a real project, rendered server side.
+//
+// This used to be a client component that kept the image out of the markup
+// until an IntersectionObserver said it was near the viewport. That saved a
+// little bandwidth on phones but cost far more than it saved: the rendered
+// HTML of almost every Greek page contained no <img> at all, so neither the
+// alt text nor the file was in the page a crawler is served. Google can run
+// the JavaScript, but images that appear only after it runs are regularly
+// left out of Google Images, and the delay pushes back the largest paint.
+//
+// Native loading="lazy" does the same job inside the browser, and the <img>
+// is in the HTML from the start. The box keeps the aspect ratio so nothing
+// shifts while the file arrives.
 export default function WorkShot({
   src,
   alt,
@@ -18,40 +24,17 @@ export default function WorkShot({
   width: number;
   height: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // A jump (anchor link, fast scroll) can carry the box past the screen
-    // without the observer seeing it cross, which left the screenshot empty.
-    // The scroll check loads anything already within reach or above.
-    const load = () => {
-      setShow(true);
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-    const onScroll = () => {
-      if (el.getBoundingClientRect().top < window.innerHeight + 200) load();
-    };
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) load();
-      },
-      { rootMargin: "200px" },
-    );
-    io.observe(el);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
   return (
-    <div ref={ref} style={{ aspectRatio: `${width} / ${height}` }} className="bg-surface-container">
-      {show && <Image src={src} alt={alt} width={width} height={height} className="h-auto w-full" />}
+    <div style={{ aspectRatio: `${width} / ${height}` }} className="bg-surface-container">
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full"
+      />
     </div>
   );
 }
