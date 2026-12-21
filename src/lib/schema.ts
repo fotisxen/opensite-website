@@ -38,6 +38,7 @@ const SERVICES = [
   { el: "Intranet και SharePoint", en: "Intranet and SharePoint" },
   { el: "Εφαρμογές desktop και mobile", en: "Desktop and mobile applications" },
   { el: "SEO", en: "SEO" },
+  { el: "Διαφημίσεις Google Ads και Meta", en: "Google Ads and Meta advertising" },
 ];
 
 export function siteGraph() {
@@ -53,7 +54,7 @@ export function siteGraph() {
     logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.jpg`, width: 180, height: 180 },
     image: `${BASE_URL}/logo.jpg`,
     description:
-      "Στούντιο ανάπτυξης ιστοσελίδων στη Θεσσαλονίκη. Ιστοσελίδες, e-shop, ανακατασκευές, CRM, intranet και εφαρμογές.",
+      "Στούντιο ανάπτυξης ιστοσελίδων στη Θεσσαλονίκη. Ιστοσελίδες, e-shop, ανακατασκευές, CRM, intranet και εφαρμογές, SEO και διαφημίσεις σε Google Ads και Meta.",
     telephone: phone.e164,
     email: siteConfig.email,
     // City and region only, no street. OpenSite is a service-area business and

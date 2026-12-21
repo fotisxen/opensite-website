@@ -146,6 +146,20 @@ export function ServicesPage() {
               </div>
             </StaggerItem>
 
+            <StaggerItem className="glass-card rounded-2xl p-stack-lg transition-all hover:border-primary md:col-span-12">
+              <Icon name="monitoring" filled className="mb-stack-md text-5xl text-primary" />
+              <h3 className="mb-stack-md font-headline-md text-headline-md text-text-primary">
+                Google &amp; Meta Ads
+              </h3>
+              <p className="font-body-md text-text-secondary">
+                Search campaigns on Google and social campaigns on Facebook and
+                Instagram, with conversion tracking wired up properly, so you
+                know what an enquiry costs you rather than only how many clicks
+                you bought. Monthly management, and a report in plain language
+                that says where the budget is worth spending.
+              </p>
+            </StaggerItem>
+
             <StaggerItem className="glass-card rounded-2xl p-stack-lg transition-all hover:border-primary md:col-span-4">
               <Icon name="shopping_bag" filled className="mb-stack-md text-5xl text-secondary" />
               <h3 className="mb-stack-md font-headline-md text-headline-md text-text-primary">
