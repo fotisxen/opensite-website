@@ -336,7 +336,7 @@ export const proofClients = [
 // the missing spaces after punctuation added. Update by hand.
 export const googleReviews = {
   rating: "4,9",
-  count: 14,
+  count: 15,
   quotes: [
     {
       text: "Εξαιρετικοί επαγγελματίες! Κατανόησαν πλήρως τις ανάγκες μου και έδωσαν έμφαση σε κάθε λεπτομέρεια. Έγιναν όλα άψογα και στον συμφωνηθέντα χρόνο.",

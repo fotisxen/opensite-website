@@ -22,9 +22,11 @@ export const SITE_ID = `${BASE_URL}/#website`;
 // Only real, confirmed profiles. A wrong sameAs is worse than none: it tells
 // Google the business is something it is not. LinkedIn stays out until the
 // link is confirmed (see site.config.ts).
-const sameAs = [siteConfig.social.instagram, siteConfig.social.facebook].filter(
-  (x): x is string => Boolean(x),
-);
+const sameAs = [
+  siteConfig.social.instagram,
+  siteConfig.social.facebook,
+  siteConfig.social.googleBusiness,
+].filter((x): x is string => Boolean(x));
 
 // What we actually deliver. These map to the services on /el/ypiresies/ and
 // /services/ — no invented offerings.
@@ -68,6 +70,9 @@ export function siteGraph() {
       { "@type": "Country", name: "Ελλάδα" },
     ],
     knowsLanguage: ["el", "en"],
+    // Ties this entity to the verified Google Business Profile, so the site
+    // and the Maps listing are read as one business rather than two.
+    hasMap: siteConfig.social.googleBusiness ?? undefined,
     sameAs: sameAs.length ? sameAs : undefined,
     contactPoint: {
       "@type": "ContactPoint",

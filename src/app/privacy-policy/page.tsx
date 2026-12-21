@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://opensite.gr/privacy-policy/",
       el: "https://opensite.gr/el/politiki-aporritou/",
+      "x-default": "https://opensite.gr/privacy-policy/",
     },
   },
 };

@@ -28,6 +28,7 @@ export async function generateMetadata({
       languages: {
         en: `https://opensite.gr/case-studies/${slug}/`,
         el: `https://opensite.gr/el/ergasies/${slug}/`,
+        "x-default": `https://opensite.gr/case-studies/${slug}/`,
       },
     },
     openGraph: {

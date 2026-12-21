@@ -15,6 +15,7 @@ export interface SiteConfig {
     instagram: string | null;
     facebook: string | null;
     linkedin: string | null;
+    googleBusiness: string | null;
   };
   pricing: {
     websiteFrom: number | null; // euros, e.g. 900
@@ -82,6 +83,9 @@ export const siteConfig: SiteConfig = {
     instagram: "https://www.instagram.com/open_site_/",
     facebook: "https://www.facebook.com/profile.php?id=61586307389215",
     linkedin: null, // the previous link was never confirmed
+    // Google Business Profile, verified 21/12/2026. The cid is the listing's
+    // own id, so this link survives a name or address change.
+    googleBusiness: "https://maps.google.com/?cid=5676282590435144747",
   },
   pricing: {
     websiteFrom: 1000,

@@ -26,7 +26,7 @@ export function greekMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: { el: url, en: `${BASE_URL}${enPath}` },
+      languages: { el: url, en: `${BASE_URL}${enPath}`, "x-default": `${BASE_URL}${enPath}` },
     },
     openGraph: { type: "website", locale: "el_GR", url, title, description, siteName: "OpenSite" },
   };

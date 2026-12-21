@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://opensite.gr/terms-of-service/",
       el: "https://opensite.gr/el/oroi-chrisis/",
+      "x-default": "https://opensite.gr/terms-of-service/",
     },
   },
 };
