@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ServiceProof from "@/components/ServiceProof";
 import Link from "next/link";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/FadeIn";
 import { fbq } from "@/lib/pixel";
@@ -169,6 +170,16 @@ export function UiUxDesignPage() {
       </section>
 
       {/* CTA */}
+      <ServiceProof
+        eyebrow="Shipped work"
+        title="The Platterie Box"
+        text="A grazing table and charcuterie business whose whole appeal is how the food looks and where it comes from. The site tells that story in chapters as you scroll, names every producer, and pairs each cheese with a wine, rather than listing products in a grid."
+        src="/work/platterie-box.webp"
+        alt="The Platterie Box website built by OpenSite"
+        href="/case-studies/platterie-box/"
+        linkLabel="Read the case study"
+      />
+
       <section className="mx-auto max-w-container-max px-margin-mobile pb-12 md:px-margin-desktop">
         <FadeIn>
           <div className="relative overflow-hidden rounded-3xl border border-surface-border/50 bg-surface-container p-stack-lg text-center md:p-20">

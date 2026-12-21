@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ServiceProof from "@/components/ServiceProof";
 import { motion } from "framer-motion";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/FadeIn";
 import { useEffect, useState } from "react";
@@ -216,6 +217,16 @@ export default function WebDevelopmentPage() {
       </section>
 
       {/* CTA */}
+      <ServiceProof
+        eyebrow="Shipped work"
+        title="Gkonias Trofodosies"
+        text="A wholesale food supplier near Lamia, trading since 1993. We rebuilt the shop and wired it to the SoftOne ERP the company already ran on, so products, prices, units and minimum order quantities come straight from the system instead of being retyped. The old product and category URLs were kept, so the rankings survived the move."
+        src="/work/gkonias.webp"
+        alt="The Gkonias Trofodosies online shop built by OpenSite"
+        href="/case-studies/gkonias/"
+        linkLabel="Read the case study"
+      />
+
       <section className="py-24">
         <div className="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
           <FadeIn>

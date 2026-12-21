@@ -279,6 +279,12 @@ export const guides: Guide[] = [
   {
     slug: "istoselida-ike",
     demoHref: "/demos/ike-gemi/",
+    image: {
+      src: "/work/istoselida-ike.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Σελίδα εταιρικών στοιχείων ΙΚΕ, με κάθε πεδίο σημειωμένο αν ήρθε από το ΓΕΜΗ ή από το καταστατικό, και τα σημεία του άρθρου 47",
+    },
     navLabel: "Ιστοσελίδα ΙΚΕ (άρθρο 47)",
     title: "Ιστοσελίδα ΙΚΕ με στοιχεία από το ΓΕΜΗ (άρθρο 47 ν. 4072/2012) | OpenSite",
     description:

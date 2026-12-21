@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ServiceProof from "@/components/ServiceProof";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/FadeIn";
 import { fbq } from "@/lib/pixel";
 import { useEffect } from "react";
@@ -208,6 +209,16 @@ export function SeoStrategyPage() {
       </section>
 
       {/* CTA */}
+      <ServiceProof
+        eyebrow="Shipped work"
+        title="DF Real Estate"
+        text="Every listing gets its own page, its own address and its own structured data, so each property can rank on its own terms instead of hiding behind a search filter. New listings are reported to Google the moment they go up."
+        src="/work/df-real-estate.webp"
+        alt="The DF Real Estate website built by OpenSite"
+        href="/case-studies/df-real-estate/"
+        linkLabel="Read the case study"
+      />
+
       <section className="mx-auto max-w-container-max px-margin-mobile pb-12 md:px-margin-desktop">
         <FadeIn>
           <div className="relative overflow-hidden rounded-3xl border border-surface-border/50 bg-surface-container p-stack-lg text-center md:p-20">
