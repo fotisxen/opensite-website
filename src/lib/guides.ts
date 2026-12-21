@@ -14,6 +14,9 @@ export interface Guide {
   slug: string; // served at /el/<slug>/
   caseSlug?: string; // the /el/ergasies/<slug>/ case used as proof
   demoHref?: string; // live demo used as proof when there is no client case yet
+  // Illustration for guides with no client case to show. Guides that have a
+  // caseSlug take the screenshot from the case instead.
+  image?: { src: string; width: number; height: number; alt: string };
   navLabel: string; // short label for footer and case-page links
   title: string; // <title>
   description: string;
@@ -32,6 +35,12 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: "diafimiseis-google-ads",
+    image: {
+      src: "/work/diafimiseis-google-ads.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Διαφήμιση στην κορυφή της αναζήτησης Google, καταχώριση στον χάρτη και γράφημα μετρήσιμων επικοινωνιών",
+    },
     navLabel: "Διαφημίσεις Google & Meta",
     title: "Διαφημίσεις Google Ads και Meta για μικρές επιχειρήσεις | OpenSite",
     description:

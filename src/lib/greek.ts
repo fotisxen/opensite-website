@@ -144,6 +144,12 @@ export const greekServices: GreekService[] = [
   {
     id: "diafimisi",
     icon: "trending_up",
+    image: {
+      src: "/work/diafimiseis-google-ads.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Διαφήμιση στην κορυφή της αναζήτησης Google και γράφημα μετρήσιμων επικοινωνιών",
+    },
     title: "Google Ads και Meta",
     summary:
       "Διαφημίσεις που φέρνουν τηλέφωνα και μηνύματα, με καθαρή μέτρηση του τι απέδωσε και τι όχι.",

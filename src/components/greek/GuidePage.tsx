@@ -22,6 +22,8 @@ export function guideMetadata(g: Guide): Metadata {
 
 export default function GuidePage({ guide: g }: { guide: Guide }) {
   const c = g.caseSlug ? getGreekCase(g.caseSlug) : undefined;
+  // A guide without a client case can still carry its own illustration.
+  const shot = c?.image ?? g.image;
   const url = `${BASE_URL}/el/${g.slug}/`;
 
   const jsonLd = [
@@ -129,13 +131,13 @@ export default function GuidePage({ guide: g }: { guide: Guide }) {
               )}
             </div>
           </div>
-          {c?.image && (
+          {shot && (
             <div className="overflow-hidden rounded-2xl border border-surface-border shadow-2xl shadow-primary-container/10">
               <WorkShot
-                src={c.image.src}
-                alt={c.image.alt ?? `Screenshot: ${c.name}`}
-                width={c.image.width}
-                height={c.image.height}
+                src={shot.src}
+                alt={shot.alt ?? `Screenshot: ${c?.name}`}
+                width={shot.width}
+                height={shot.height}
               />
             </div>
           )}
