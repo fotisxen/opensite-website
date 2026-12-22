@@ -245,7 +245,7 @@ body.crm{background:#f3f2ef;color:#15151a;font-size:14.5px}
 .crm-top .who a{color:var(--gold);text-decoration:none}
 .tabs{background:#fff;border-bottom:1px solid #e2e0dc;position:sticky;top:0;z-index:30;overflow-x:auto}
 .tabs .wrap{display:flex;gap:2px}
-.tabs button{background:none;border:0;padding:15px 15px;font-size:12.5px;font-weight:600;cursor:pointer;color:#6b6b74;
+.tabs button{background:none;border:0;padding:15px 11px;font-size:12.5px;font-weight:600;cursor:pointer;color:#6b6b74;
   border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button.on{color:#15151a;border-color:var(--gold)}
 .pane{display:none;padding:30px 0 70px}
@@ -253,7 +253,7 @@ body.crm{background:#f3f2ef;color:#15151a;font-size:14.5px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:#fff;border:1px solid #e2e0dc;padding:18px}
-.kpi .n{font-family:var(--serif);font-size:34px;line-height:1}
+.kpi .n{font-family:var(--sans);font-weight:600;font-size:30px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
 .kpi .l{font:600 9.5px/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#80808a;margin-top:8px}
 .kpi .d{font-size:11.5px;color:#80808a;margin-top:7px}
 .panel{background:#fff;border:1px solid #e2e0dc;margin-bottom:20px}

@@ -380,9 +380,9 @@ if (PAGE === "contact") {
 /* ============================ CRM ============================ */
 if (PAGE === "admin") {
   const TABS = [
-    ["ov", "Overview"], ["pages", "Pages & sections"], ["works", "Works"], ["ongoing", "Ongoing"],
-    ["fest", "Festival tracker"], ["ex", "Exhibitions"], ["press", "Press"], ["enq", "Enquiries"],
-    ["list", "Mailing list"], ["media", "Media"], ["seo", "SEO & redirects"]
+    ["ov", "Επισκόπηση"], ["pages", "Σελίδες & ενότητες"], ["works", "Έργα"], ["ongoing", "Σε εξέλιξη"],
+    ["fest", "Φεστιβάλ"], ["ex", "Εκθέσεις"], ["press", "Δημοσιεύματα"], ["enq", "Αιτήματα"],
+    ["list", "Λίστα παραληπτών"], ["media", "Αρχεία"], ["seo", "Google & ανακατευθύνσεις"]
   ];
   const root = $("#crm");
   root.innerHTML = `
@@ -396,40 +396,46 @@ if (PAGE === "admin") {
   });
   const P = k => $("#p-" + k, root);
   const kpi = (n, l, d) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+  const DN = { films: "Ταινίες", "video-art": "Video art", animation: "Animation",
+    "visual-arts": "Εικαστικά", photography: "Φωτογραφία" };
+  const SEC_EL = { about: "Βιογραφικό", films: "Ταινίες", "video-art": "Video art", animation: "Animation",
+    "visual-arts": "Εικαστικά", photography: "Φωτογραφία", exhibitions: "Εκθέσεις & εκδηλώσεις",
+    awards: "Βραβεία & διακρίσεις", press: "Δημοσιεύματα", ongoing: "Έργα σε εξέλιξη", contact: "Επικοινωνία" };
 
-  /* --- Overview --- */
+  /* --- Επισκόπηση --- */
   const enq = store.get("enq", []);
   P("ov").innerHTML = `
-    <div class="hint"><b>Studio desk.</b> Everything on the site is edited from here — texts, images, videos, the order of
-    the sections, even brand-new sections. Nothing needs a developer. This demo keeps your changes in this browser only.</div>
+    <div class="hint"><b>Το γραφείο σας.</b> Ό,τι βλέπει ο επισκέπτης το αλλάζετε από εδώ — κείμενα, φωτογραφίες,
+    βίντεο, τη σειρά των ενοτήτων, ακόμη και καινούργιες ενότητες. Δεν χρειάζεται προγραμματιστής για τίποτα.
+    Σε αυτό το δείγμα οι αλλαγές μένουν μόνο σε αυτόν τον υπολογιστή.</div>
     <div class="kpis">
-      ${kpi(SECTIONS.length, "Live sections", "11 of 11 published")}
-      ${kpi(WORKS.length, "Works online", "across 5 disciplines")}
-      ${kpi(AWARDS.length, "Festival entries", "17 awards · 40+ nominations")}
-      ${kpi(enq.length + 6, "Enquiries", "festivals, curators, press")}
+      ${kpi(SECTIONS.length, "Ενότητες online", "11 από 11 δημοσιευμένες")}
+      ${kpi(WORKS.length, "Έργα στο site", "σε 5 κατηγορίες")}
+      ${kpi(AWARDS.length, "Συμμετοχές σε φεστιβάλ", "17 βραβεία · 40+ υποψηφιότητες")}
+      ${kpi(enq.length + 6, "Αιτήματα", "φεστιβάλ, curators, Τύπος")}
     </div>
     <div class="two">
-      <div class="panel"><h3>Next deadlines</h3><div class="in"><table><tbody>
-        <tr><td><b>Clermont-Ferrand</b><div class="small">Minor We · entry fee €35</div></td><td style="text-align:right"><span class="b wa">in 9 days</span></td></tr>
-        <tr><td><b>Rotterdam · IFFR</b><div class="small">The Mirror That Thinks · work in progress</div></td><td style="text-align:right"><span class="b wa">in 24 days</span></td></tr>
-        <tr><td><b>Greek Film Centre</b><div class="small">Fairy Teller · development funding</div></td><td style="text-align:right"><span class="b in">in 2 months</span></td></tr>
+      <div class="panel"><h3>Επόμενες προθεσμίες</h3><div class="in"><table><tbody>
+        <tr><td><b>Clermont-Ferrand</b><div class="small">Minor We · παράβολο 35 €</div></td><td style="text-align:right"><span class="b wa">σε 9 ημέρες</span></td></tr>
+        <tr><td><b>Rotterdam · IFFR</b><div class="small">The Mirror That Thinks · work in progress</div></td><td style="text-align:right"><span class="b wa">σε 24 ημέρες</span></td></tr>
+        <tr><td><b>Ελληνικό Κέντρο Κινηματογράφου</b><div class="small">Fairy Teller · χρηματοδότηση ανάπτυξης</div></td><td style="text-align:right"><span class="b in">σε 2 μήνες</span></td></tr>
       </tbody></table></div></div>
-      <div class="panel"><h3>What changed lately</h3><div class="in"><table><tbody>
-        <tr><td>Ongoing Projects — “Presence” added</td><td style="text-align:right"><span class="small">today</span></td></tr>
-        <tr><td>Awards — 8 selections of Alina HATSon</td><td style="text-align:right"><span class="small">2 days ago</span></td></tr>
-        <tr><td>Photography — 6 stills from Delhi</td><td style="text-align:right"><span class="small">5 days ago</span></td></tr>
+      <div class="panel"><h3>Τι άλλαξε τελευταία</h3><div class="in"><table><tbody>
+        <tr><td>Έργα σε εξέλιξη — προστέθηκε το «Presence»</td><td style="text-align:right"><span class="small">σήμερα</span></td></tr>
+        <tr><td>Βραβεία — 8 επιλογές του Alina HATSon</td><td style="text-align:right"><span class="small">πριν 2 ημέρες</span></td></tr>
+        <tr><td>Φωτογραφία — 6 καρέ από το Δελχί</td><td style="text-align:right"><span class="small">πριν 5 ημέρες</span></td></tr>
       </tbody></table></div></div>
     </div>`;
 
-  /* --- Pages & sections --- */
-  const secState = store.get("secs", SECTIONS.map(s => ({ id: s.id, t: s.t, live: true })));
+  /* --- Σελίδες & ενότητες --- */
+  const secState = store.get("secs", SECTIONS.map(s => ({ id: s.id, t: SEC_EL[s.id] || s.t, live: true })));
   const drawSecs = () => {
     P("pages").innerHTML = `
-      <div class="hint">Drag to reorder, rename, hide, or add a brand-new section — the menu, the home index and the
-      sitemap follow on their own. This is what makes the site grow with you.</div>
-      <div class="panel"><h3>Sections of the site
-        <span class="r"><button class="bt g sm" id="addSec">+ New section</button></span></h3>
-        <table><thead><tr><th style="width:34px"></th><th>Section</th><th>Address</th><th>Items</th><th>Visible</th><th></th></tr></thead>
+      <div class="hint">Σύρετε για να αλλάξετε σειρά, μετονομάστε, κρύψτε ή φτιάξτε ολοκαίνουργια ενότητα — το μενού,
+      η αρχική σελίδα και ο χάρτης του site ακολουθούν μόνα τους. Έτσι το site μεγαλώνει μαζί σας.</div>
+      <div class="panel"><h3>Οι ενότητες του site
+        <span class="r"><button class="bt g sm" id="addSec">+ Νέα ενότητα</button></span></h3>
+        <table><thead><tr><th style="width:34px"></th><th>Ενότητα</th><th>Διεύθυνση</th><th>Αντικείμενα</th><th>Ορατή</th><th></th></tr></thead>
         <tbody id="secBody">${secState.map((s, i) => {
           const def = SECTIONS.find(x => x.id === s.id) || {};
           const cnt = s.id === "awards" ? AWARDS.length : s.id === "press" ? PRESS.length
@@ -439,19 +445,19 @@ if (PAGE === "admin") {
             <td><input class="ib" value="${esc(s.t)}" data-ren="${i}"></td>
             <td class="small">/${esc(s.id)}/</td><td>${cnt}</td>
             <td><label class="sw"><input type="checkbox" data-live="${i}" ${s.live ? "checked" : ""}></label></td>
-            <td style="text-align:right"><a class="bt o sm" href="${def.page || "#"}">Open</a></td></tr>`;
+            <td style="text-align:right"><a class="bt o sm" href="${def.page || "#"}">Άνοιγμα</a></td></tr>`;
         }).join("")}</tbody></table></div>
-      <div class="panel"><h3>Texts of the home page</h3><div class="in">
-        <label class="fld" style="margin-bottom:14px"><span>Headline</span>
+      <div class="panel"><h3>Κείμενα της αρχικής σελίδας</h3><div class="in">
+        <label class="fld" style="margin-bottom:14px"><span>Τίτλος</span>
           <input class="ib" value="Image, emotion, presence."></label>
-        <label class="fld" style="margin-bottom:14px"><span>Introduction</span>
+        <label class="fld" style="margin-bottom:14px"><span>Εισαγωγή</span>
           <textarea class="ib" rows="3">Greek visual artist, filmmaker and visual storyteller. Seventeen international awards, more than forty nominations, work shown from the Walt Disney Hall to the United Nations.</textarea></label>
-        <button class="bt g">Save and publish</button>
-        <span class="small" style="margin-left:12px">Published straight away — no waiting, no developer.</span>
+        <button class="bt g">Αποθήκευση και δημοσίευση</button>
+        <span class="small" style="margin-left:12px">Δημοσιεύεται αμέσως — χωρίς αναμονή, χωρίς προγραμματιστή.</span>
       </div></div>`;
     $("#addSec").onclick = () => {
-      const t = prompt("Name of the new section (e.g. “Installations”)"); if (!t) return;
-      secState.push({ id: t.toLowerCase().replace(/[^a-z0-9]+/g, "-"), t, live: false });
+      const t = prompt("Όνομα της νέας ενότητας (π.χ. «Εγκαταστάσεις»)"); if (!t) return;
+      secState.push({ id: t.toLowerCase().replace(/[^a-z0-9α-ωά-ώ]+/g, "-"), t, live: false });
       store.set("secs", secState); drawSecs();
     };
     $$("[data-live]", root).forEach(c => c.onchange = () => { secState[+c.dataset.live].live = c.checked; store.set("secs", secState); });
@@ -459,127 +465,143 @@ if (PAGE === "admin") {
   };
   drawSecs();
 
-  /* --- Works --- */
+  /* --- Έργα --- */
   P("works").innerHTML = `
-    <div class="bar"><input class="ib" id="wq" placeholder="Search works…">
-      <select class="ib" id="wd" style="width:auto"><option value="">All disciplines</option>
-        ${DISCIPLINES.map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
-      <button class="bt g" style="margin-left:auto">+ New work</button></div>
-    <div class="panel"><table><thead><tr><th></th><th>Title</th><th>Year</th><th>Discipline</th><th>Images</th><th>State</th><th></th></tr></thead>
+    <div class="bar"><input class="ib" id="wq" placeholder="Αναζήτηση έργου…">
+      <select class="ib" id="wd" style="width:auto"><option value="">Όλες οι κατηγορίες</option>
+        ${DISCIPLINES.map(([k]) => `<option value="${k}">${DN[k]}</option>`).join("")}</select>
+      <button class="bt g" style="margin-left:auto">+ Νέο έργο</button></div>
+    <div class="panel"><table><thead><tr><th></th><th>Τίτλος</th><th>Έτος</th><th>Κατηγορία</th><th>Εικόνες</th><th>Κατάσταση</th><th></th></tr></thead>
       <tbody id="wBody"></tbody></table></div>`;
   const drawWorks = () => {
     const q = ($("#wq").value || "").toLowerCase(), d = $("#wd").value;
     $("#wBody").innerHTML = WORKS.filter(w => (!d || w.d === d) && (!q || w.t.toLowerCase().includes(q))).map(w => `
       <tr><td style="width:66px"><img src="${img(w.cover)}" style="width:52px;height:40px;object-fit:cover" alt=""></td>
         <td><b>${esc(w.t)}</b><div class="small">${esc(w.sum.slice(0, 64))}…</div></td>
-        <td>${w.y}</td><td>${esc((DISCIPLINES.find(x => x[0] === w.d) || [, ""])[1])}</td>
-        <td>${w.shots.length}</td><td><span class="b go">Live</span></td>
-        <td style="text-align:right"><button class="bt o sm">Edit</button></td></tr>`).join("");
+        <td>${w.y}</td><td>${esc(DN[w.d] || w.d)}</td>
+        <td>${w.shots.length}</td><td><span class="b go">Online</span></td>
+        <td style="text-align:right"><button class="bt o sm">Επεξεργασία</button></td></tr>`).join("");
   };
   $("#wq").oninput = drawWorks; $("#wd").onchange = drawWorks; drawWorks();
 
-  /* --- Ongoing --- */
-  P("ongoing").innerHTML = `
-    <div class="hint">The section you care most about. Each project has its own state, its own percentage and its own
-    dossier — and only the people you choose can ask for it.</div>
-    ${ONGOING.map(o => `
-      <div class="panel"><h3>${esc(o.t)} <span class="r"><span class="b in">${esc(o.st)}</span>
-        <button class="bt o sm">Edit</button></span></h3><div class="in">
-        <p class="small" style="margin-bottom:12px">${esc(o.p)}</p>
-        <div class="bar" style="margin:0"><span class="small">Progress</span>
-          <input type="range" value="${o.pc}" style="flex:1;max-width:260px"><b>${o.pc}%</b>
-          <span style="margin-left:auto" class="small">Dossier requests: ${1 + (o.pc % 7)}</span></div>
-      </div></div>`).join("")}
-    <button class="bt g">+ New ongoing project</button>`;
-
-  /* --- Festival tracker --- */
-  const FEST = [
-    { f: "Clermont-Ferrand ISFF", w: "Minor We", d: "2027-01-05", fee: "€35", st: "To submit" },
-    { f: "IFFR Rotterdam", w: "The Mirror That Thinks", d: "2027-01-20", fee: "€55", st: "To submit" },
-    { f: "Thessaloniki Doc Festival", w: "Minor We", d: "2027-02-10", fee: "free", st: "Submitted" },
-    { f: "Ann Arbor Film Festival", w: "This Window", d: "2026-12-30", fee: "$45", st: "Submitted" },
-    { f: "Sarasota Film Festival", w: "Alina HATSon", d: "2014-02-01", fee: "$40", st: "Selected" },
-    { f: "Canada International FF", w: "Counting Happiness", d: "2013-03-01", fee: "$50", st: "Award" },
-    { f: "Flying Broom, Ankara", w: "Alina HATSon", d: "2014-03-01", fee: "free", st: "Selected" },
-    { f: "Locarno · Pardi di domani", w: "Minor We", d: "2027-03-15", fee: "€60", st: "Declined" }
+  /* --- Έργα σε εξέλιξη --- */
+  const OG_EL = [
+    ["Σε ανάπτυξη · 2026–2027", "Εγκατάσταση βίντεο", "Τρία κανάλια", "Τεχνητή νοημοσύνη"],
+    ["Έρευνα · 2026", "Immersive", "Φιλοσοφία της παρουσίας", "Ήχος"],
+    ["Γραφή · 2027", "Μεγάλου μήκους", "Δοκιμιακή ταινία", "Αναζητείται συμπαραγωγή"]
   ];
-  const SB = { "To submit": "wa", Submitted: "in", Selected: "go", Award: "go", Declined: "no" };
+  P("ongoing").innerHTML = `
+    <div class="hint">Η ενότητα που σας ενδιαφέρει περισσότερο. Κάθε έργο έχει τη δική του κατάσταση, το δικό του
+    ποσοστό και τον δικό του φάκελο — και μόνο όποιος εσείς εγκρίνετε μπορεί να τον ζητήσει.</div>
+    ${ONGOING.map((o, i) => `
+      <div class="panel"><h3>${esc(o.t)} <span class="r"><span class="b in">${esc(OG_EL[i][0])}</span>
+        <button class="bt o sm">Επεξεργασία</button></span></h3><div class="in">
+        <p class="small" style="margin-bottom:12px">${esc(o.p)}</p>
+        <div class="bar" style="margin:0"><span class="small">Πορεία</span>
+          <input type="range" value="${o.pc}" style="flex:1;max-width:260px"><b>${o.pc}%</b>
+          <span style="margin-left:auto" class="small">Αιτήματα για τον φάκελο: ${1 + (o.pc % 7)}</span></div>
+        <p class="small" style="margin:10px 0 0">${OG_EL[i].slice(1).map(esc).join(" · ")}</p>
+      </div></div>`).join("")}
+    <button class="bt g">+ Νέο έργο σε εξέλιξη</button>`;
+
+  /* --- Φεστιβάλ --- */
+  const FEST = [
+    { f: "Clermont-Ferrand ISFF", w: "Minor We", d: "05/01/2027", fee: "35 €", st: "Για υποβολή" },
+    { f: "IFFR Rotterdam", w: "The Mirror That Thinks", d: "20/01/2027", fee: "55 €", st: "Για υποβολή" },
+    { f: "Φεστιβάλ Ντοκιμαντέρ Θεσσαλονίκης", w: "Minor We", d: "10/02/2027", fee: "χωρίς", st: "Υποβλήθηκε" },
+    { f: "Ann Arbor Film Festival", w: "This Window", d: "30/12/2026", fee: "45 $", st: "Υποβλήθηκε" },
+    { f: "Sarasota Film Festival", w: "Alina HATSon", d: "01/02/2014", fee: "40 $", st: "Επιλέχθηκε" },
+    { f: "Canada International FF", w: "Counting Happiness", d: "01/03/2013", fee: "50 $", st: "Βραβείο" },
+    { f: "Flying Broom, Άγκυρα", w: "Alina HATSon", d: "01/03/2014", fee: "χωρίς", st: "Επιλέχθηκε" },
+    { f: "Locarno · Pardi di domani", w: "Minor We", d: "15/03/2027", fee: "60 €", st: "Απορρίφθηκε" }
+  ];
+  const SB = { "Για υποβολή": "wa", "Υποβλήθηκε": "in", "Επιλέχθηκε": "go", "Βραβείο": "go", "Απορρίφθηκε": "no" };
+  const dsort = s => s.slice(6) + s.slice(3, 5) + s.slice(0, 2);
   P("fest").innerHTML = `
-    <div class="kpis">${kpi(FEST.filter(f => f.st === "To submit").length, "To submit", "deadlines coming")}
-      ${kpi(FEST.filter(f => f.st === "Submitted").length, "Awaiting answer")}
-      ${kpi(FEST.filter(f => f.st === "Selected" || f.st === "Award").length, "Selected")}
-      ${kpi("€190", "Entry fees this season")}</div>
-    <div class="bar"><input class="ib" id="fq" placeholder="Search festivals…">
-      <button class="bt g" style="margin-left:auto">+ Add festival</button></div>
-    <div class="panel"><table><thead><tr><th>Festival</th><th>Work</th><th>Deadline</th><th>Fee</th><th>State</th><th></th></tr></thead>
+    <div class="kpis">${kpi(FEST.filter(f => f.st === "Για υποβολή").length, "Για υποβολή", "πλησιάζουν προθεσμίες")}
+      ${kpi(FEST.filter(f => f.st === "Υποβλήθηκε").length, "Περιμένουν απάντηση")}
+      ${kpi(FEST.filter(f => f.st === "Επιλέχθηκε" || f.st === "Βραβείο").length, "Επιλέχθηκαν")}
+      ${kpi("190 €", "Παράβολα της σεζόν")}</div>
+    <div class="bar"><input class="ib" id="fq" placeholder="Αναζήτηση φεστιβάλ…">
+      <button class="bt g" style="margin-left:auto">+ Προσθήκη φεστιβάλ</button></div>
+    <div class="panel"><table><thead><tr><th>Φεστιβάλ</th><th>Έργο</th><th>Προθεσμία</th><th>Παράβολο</th><th>Κατάσταση</th><th></th></tr></thead>
       <tbody id="fBody"></tbody></table></div>`;
   const drawFest = () => {
     const q = ($("#fq").value || "").toLowerCase();
     $("#fBody").innerHTML = FEST.filter(f => !q || (f.f + f.w).toLowerCase().includes(q))
-      .sort((a, b) => a.d < b.d ? 1 : -1).map(f => `
+      .sort((a, b) => dsort(a.d) < dsort(b.d) ? 1 : -1).map(f => `
       <tr><td><b>${esc(f.f)}</b></td><td>${esc(f.w)}</td><td>${esc(f.d)}</td><td>${esc(f.fee)}</td>
         <td><span class="b ${SB[f.st]}">${esc(f.st)}</span></td>
-        <td style="text-align:right"><button class="bt o sm">Open</button></td></tr>`).join("");
+        <td style="text-align:right"><button class="bt o sm">Άνοιγμα</button></td></tr>`).join("");
   };
   $("#fq").oninput = drawFest; drawFest();
 
-  /* --- Exhibitions / Press --- */
-  P("ex").innerHTML = `<div class="bar"><button class="bt g" style="margin-left:auto">+ Add event</button></div>
-    <div class="panel"><table><thead><tr><th>Year</th><th>Title</th><th>Kind</th><th></th></tr></thead><tbody>
+  /* --- Εκθέσεις / Δημοσιεύματα --- */
+  const KEX = { Exhibition: "Έκθεση", Performance: "Παράσταση", Programme: "Πρόγραμμα", Milestone: "Ορόσημο" };
+  const KPR = { Magazine: "Περιοδικό", Interview: "Συνέντευξη", Review: "Κριτική", Radio: "Ραδιόφωνο",
+    Blog: "Blog", Press: "Τύπος", Newspaper: "Εφημερίδα" };
+  P("ex").innerHTML = `<div class="bar"><button class="bt g" style="margin-left:auto">+ Προσθήκη εκδήλωσης</button></div>
+    <div class="panel"><table><thead><tr><th>Έτος</th><th>Τίτλος</th><th>Είδος</th><th></th></tr></thead><tbody>
       ${EXHIBITIONS.map(x => `<tr><td>${x.y}</td><td><b>${esc(x.t)}</b><div class="small">${esc(x.s)}</div></td>
-        <td><span class="b">${esc(x.k)}</span></td>
-        <td style="text-align:right"><button class="bt o sm">Edit</button></td></tr>`).join("")}
+        <td><span class="b">${esc(KEX[x.k] || x.k)}</span></td>
+        <td style="text-align:right"><button class="bt o sm">Επεξεργασία</button></td></tr>`).join("")}
     </tbody></table></div>`;
-  P("press").innerHTML = `<div class="bar"><button class="bt g" style="margin-left:auto">+ Add coverage</button></div>
-    <div class="panel"><table><thead><tr><th>Year</th><th>Outlet</th><th>Work</th><th>Kind</th><th></th></tr></thead><tbody>
+  P("press").innerHTML = `<div class="bar"><button class="bt g" style="margin-left:auto">+ Προσθήκη δημοσιεύματος</button></div>
+    <div class="panel"><table><thead><tr><th>Έτος</th><th>Μέσο</th><th>Έργο</th><th>Είδος</th><th></th></tr></thead><tbody>
       ${PRESS.map(p => `<tr><td>${p.y}</td><td><b>${esc(p.t)}</b><div class="small">${esc(p.s)}</div></td>
-        <td>${esc(p.f)}</td><td><span class="b">${esc(p.k)}</span></td>
-        <td style="text-align:right"><button class="bt o sm">Edit</button></td></tr>`).join("")}
+        <td>${esc(p.f)}</td><td><span class="b">${esc(KPR[p.k] || p.k)}</span></td>
+        <td style="text-align:right"><button class="bt o sm">Επεξεργασία</button></td></tr>`).join("")}
     </tbody></table></div>`;
 
-  /* --- Enquiries --- */
+  /* --- Αιτήματα --- */
+  const WHO = { "Festival programmer": "Φεστιβάλ", Curator: "Curator", "Producer / co-producer": "Παραγωγός",
+    "Funding body": "Φορέας χρηματοδότησης", Sponsor: "Χορηγός", Press: "Τύπος", Other: "Άλλο", Website: "Από το site" };
   const SEED = [
-    { name: "Marta Kowalski", org: "Short Waves Festival", who: "Festival programmer", msg: "We would like to consider Minor We for our 2027 international competition.", at: "2026-12-18" },
-    { name: "Daniel Oyelaran", org: "Tate Exchange", who: "Curator", msg: "Interested in the Presence installation for a spring programme.", at: "2026-12-14" },
-    { name: "Chloé Mercier", org: "ARTE", who: "Press", msg: "Requesting high resolution images of Counting Happiness.", at: "2026-12-11" },
-    { name: "S. Papadaki", org: "Onassis Foundation", who: "Funding body", msg: "Could you send the dossier for The Mirror That Thinks?", at: "2026-12-05" },
-    { name: "Ivan Petrov", org: "Private", who: "Sponsor", msg: "I saw Alina HATSon in Beirut and would like to support the next film.", at: "2026-11-29" },
-    { name: "Leila Haddad", org: "Beirut Art Center", who: "Curator", msg: "Proposing a screening of the video art works.", at: "2026-11-21" }
+    { name: "Marta Kowalski", org: "Short Waves Festival", who: "Φεστιβάλ", msg: "Θα θέλαμε να εξετάσουμε το Minor We για το διεθνές διαγωνιστικό του 2027.", at: "18/12/2026" },
+    { name: "Daniel Oyelaran", org: "Tate Exchange", who: "Curator", msg: "Ενδιαφέρομαι για την εγκατάσταση Presence σε ανοιξιάτικο πρόγραμμα.", at: "14/12/2026" },
+    { name: "Chloé Mercier", org: "ARTE", who: "Τύπος", msg: "Ζητώ φωτογραφίες υψηλής ανάλυσης από το Counting Happiness.", at: "11/12/2026" },
+    { name: "Σ. Παπαδάκη", org: "Ίδρυμα Ωνάση", who: "Φορέας χρηματοδότησης", msg: "Μπορείτε να μου στείλετε τον φάκελο του The Mirror That Thinks;", at: "05/12/2026" },
+    { name: "Ivan Petrov", org: "Ιδιώτης", who: "Χορηγός", msg: "Είδα το Alina HATSon στη Βηρυτό και θα ήθελα να στηρίξω την επόμενη ταινία.", at: "29/11/2026" },
+    { name: "Leila Haddad", org: "Beirut Art Center", who: "Curator", msg: "Προτείνω προβολή των έργων video art.", at: "21/11/2026" }
   ];
-  const all = [...store.get("enq", []).map(e => ({ name: e.name || "—", org: e.org || "—", who: e.who || "Website", msg: e.msg || "", at: (e.at || "").slice(0, 10) })), ...SEED];
+  const mine = store.get("enq", []).map(e => ({ name: e.name || "—", org: e.org || "—",
+    who: WHO[e.who] || "Από το site", msg: e.msg || "", at: (e.at || "").slice(0, 10).split("-").reverse().join("/") }));
+  const all = [...mine, ...SEED];
   P("enq").innerHTML = `
-    <div class="kpis">${kpi(all.length, "Total")}${kpi(all.filter(a => a.who === "Festival programmer" || a.who === "Curator").length, "Festivals & curators")}
-      ${kpi(all.filter(a => a.who === "Press").length, "Press")}${kpi("24h", "Promised answer")}</div>
-    <div class="panel"><table><thead><tr><th>Date</th><th>From</th><th>Who</th><th>Message</th><th></th></tr></thead><tbody>
+    <div class="kpis">${kpi(all.length, "Σύνολο")}
+      ${kpi(all.filter(a => a.who === "Φεστιβάλ" || a.who === "Curator").length, "Φεστιβάλ & curators")}
+      ${kpi(all.filter(a => a.who === "Τύπος").length, "Τύπος")}${kpi("24 ώρες", "Υπόσχεση απάντησης")}</div>
+    <div class="panel"><table><thead><tr><th>Ημερομηνία</th><th>Από</th><th>Ιδιότητα</th><th>Μήνυμα</th><th></th></tr></thead><tbody>
       ${all.map(a => `<tr><td class="small">${esc(a.at)}</td>
         <td><b>${esc(a.name)}</b><div class="small">${esc(a.org)}</div></td>
         <td><span class="b in">${esc(a.who)}</span></td><td class="small">${esc(a.msg)}</td>
-        <td style="text-align:right"><button class="bt o sm">Reply</button></td></tr>`).join("")}
+        <td style="text-align:right"><button class="bt o sm">Απάντηση</button></td></tr>`).join("")}
     </tbody></table></div>`;
 
-  /* --- Mailing list --- */
+  /* --- Λίστα παραληπτών --- */
   P("list").innerHTML = `
-    <div class="hint">One list, four audiences. You write once and choose who hears it — the people who programme
-    festivals do not need the same email as the people who buy a painting.</div>
-    <div class="kpis">${kpi(412, "Festivals & curators")}${kpi(268, "Press")}${kpi(1340, "Audience")}${kpi(37, "Sponsors & funds")}</div>
-    <div class="panel"><h3>New announcement</h3><div class="in">
-      <label class="fld" style="margin-bottom:14px"><span>Subject</span><input class="ib" value="Minor We — first screenings"></label>
-      <label class="fld" style="margin-bottom:14px"><span>Send to</span>
-        <select class="ib"><option>Festivals &amp; curators</option><option>Press</option><option>Audience</option><option>Sponsors &amp; funds</option><option>Everyone</option></select></label>
-      <button class="bt g">Send</button> <button class="bt o">Save draft</button>
+    <div class="hint">Μία λίστα, τέσσερα κοινά. Γράφετε μία φορά και διαλέγετε ποιος θα το λάβει — όποιος
+    προγραμματίζει φεστιβάλ δεν χρειάζεται το ίδιο email με όποιον αγοράζει έναν πίνακα.</div>
+    <div class="kpis">${kpi(412, "Φεστιβάλ & curators")}${kpi(268, "Τύπος")}${kpi(1340, "Κοινό")}${kpi(37, "Χορηγοί & φορείς")}</div>
+    <div class="panel"><h3>Νέα ανακοίνωση</h3><div class="in">
+      <label class="fld" style="margin-bottom:14px"><span>Θέμα</span><input class="ib" value="Minor We — πρώτες προβολές"></label>
+      <label class="fld" style="margin-bottom:14px"><span>Αποστολή σε</span>
+        <select class="ib"><option>Φεστιβάλ &amp; curators</option><option>Τύπος</option><option>Κοινό</option><option>Χορηγοί &amp; φορείς</option><option>Όλους</option></select></label>
+      <button class="bt g">Αποστολή</button> <button class="bt o">Αποθήκευση πρόχειρου</button>
     </div></div>`;
 
-  /* --- Media --- */
+  /* --- Αρχεία --- */
   P("media").innerHTML = `
-    <div class="hint">Everything you upload is resized and compressed on its own, in several sizes. That is how a site
-    this heavy with images still opens fast on a phone.</div>
-    <div class="kpis">${kpi(41, "Images")}${kpi(6, "Videos", "hosted on Vimeo")}${kpi("7.3 MB", "After compression", "was 42 MB")}${kpi("0.9 s", "Opens in", "on 4G, mobile")}</div>
-    <div class="panel"><h3>Media library <span class="r"><button class="bt g sm">Upload</button></span></h3><div class="in">
+    <div class="hint">Ό,τι ανεβάζετε σμικρύνεται και συμπιέζεται μόνο του, σε πολλά μεγέθη. Έτσι ένα site τόσο
+    βαρύ σε εικόνες ανοίγει γρήγορα και στο κινητό.</div>
+    <div class="kpis">${kpi(41, "Φωτογραφίες")}${kpi(6, "Βίντεο", "φιλοξενούνται στο Vimeo")}
+      ${kpi("7,3 MB", "Μετά τη συμπίεση", "ήταν 42 MB")}${kpi("0,9 δευτ.", "Χρόνος ανοίγματος", "σε 4G, κινητό")}</div>
+    <div class="panel"><h3>Βιβλιοθήκη αρχείων <span class="r"><button class="bt g sm">Ανέβασμα</button></span></h3><div class="in">
       <div class="thumbs">${[0, 2, 13, 17, 30, 24, 29, 21, 39, 40, 9, 19].map(n =>
         `<figure><img src="${img(n)}" alt="" loading="lazy"><figcaption><span>a${String(n).padStart(2, "0")}</span><span>jpg</span></figcaption></figure>`).join("")}</div>
     </div></div>`;
 
-  /* --- SEO & redirects --- */
+  /* --- Google & ανακατευθύνσεις --- */
   const REDIR = [
     ["/about", "/about/"], ["/film-minor-we", "/work/minor-we/"], ["/counting-happiness", "/work/counting-happiness/"],
     ["/synopsis-team-cov7", "/work/counting-happiness/#team"], ["/press-c1d3q", "/press/"],
@@ -590,18 +612,20 @@ if (PAGE === "admin") {
     ["/contact", "/contact/"]
   ];
   P("seo").innerHTML = `
-    <div class="hint"><b>Nothing of what Google already knows is lost.</b> Every address of the current site is
-    redirected to the matching new page, so the links in articles, festival catalogues and old emails keep working.</div>
-    <div class="kpis">${kpi(REDIR.length, "Redirects ready", "from the Wix addresses")}${kpi("100%", "Pages covered")}
-      ${kpi("—", "Broken links", "checked weekly")}${kpi("EN", "Language", "Greek can be added")}</div>
-    <div class="panel"><h3>Old address → new address</h3><table><thead><tr><th>Current site</th><th>New site</th><th>Type</th></tr></thead><tbody>
-      ${REDIR.map(([a, b]) => `<tr><td class="small">${esc(a)}</td><td><b>${esc(b)}</b></td><td><span class="b go">301 permanent</span></td></tr>`).join("")}
+    <div class="hint"><b>Δεν χάνεται τίποτα από όσα ξέρει ήδη το Google.</b> Κάθε διεύθυνση του σημερινού site
+    ανακατευθύνεται στην αντίστοιχη καινούργια σελίδα, ώστε οι σύνδεσμοι σε άρθρα, σε καταλόγους φεστιβάλ και σε
+    παλιά email να συνεχίσουν να δουλεύουν.</div>
+    <div class="kpis">${kpi(REDIR.length, "Έτοιμες ανακατευθύνσεις", "από τις διευθύνσεις του Wix")}
+      ${kpi("100%", "Κάλυψη σελίδων")}${kpi("—", "Σπασμένοι σύνδεσμοι", "έλεγχος κάθε εβδομάδα")}
+      ${kpi("EN", "Γλώσσα", "μπορεί να προστεθεί και ελληνικά")}</div>
+    <div class="panel"><h3>Παλιά διεύθυνση → νέα διεύθυνση</h3><table><thead><tr><th>Σημερινό site</th><th>Νέο site</th><th>Είδος</th></tr></thead><tbody>
+      ${REDIR.map(([a, b]) => `<tr><td class="small">${esc(a)}</td><td><b>${esc(b)}</b></td><td><span class="b go">301 μόνιμη</span></td></tr>`).join("")}
     </tbody></table></div>
-    <div class="panel"><h3>Page details</h3><div class="in">
-      <label class="fld" style="margin-bottom:14px"><span>Title on Google</span>
+    <div class="panel"><h3>Στοιχεία σελίδας</h3><div class="in">
+      <label class="fld" style="margin-bottom:14px"><span>Τίτλος στο Google</span>
         <input class="ib" value="Venetia Evripiotou — Visual artist & filmmaker, Athens"></label>
-      <label class="fld" style="margin-bottom:14px"><span>Description</span>
+      <label class="fld" style="margin-bottom:14px"><span>Περιγραφή</span>
         <textarea class="ib" rows="2">Films, video art and visual work. 17 international awards, 40+ nominations. Founder of Artes Liberales and Dassera Art Space.</textarea></label>
-      <button class="bt g">Save</button></div></div>`;
+      <button class="bt g">Αποθήκευση</button></div></div>`;
 }
 })();
