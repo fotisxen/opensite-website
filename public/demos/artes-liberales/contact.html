@@ -3,55 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact & press kit | Artes Liberales</title>
-<meta name="description" content="Request information, screeners or high-resolution images. We respond within 24 hours.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' text-anchor='middle' fill='%23c8a24a'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Contact &middot; Venetia Evripiotou</title>
+<meta name="description" content="Festivals, curators, press and partners. Answered within 24 hours.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Contact &middot; Venetia Evripiotou">
+<meta name="theme-color" content="#09090a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="al.css">
 </head>
 <body data-page="contact">
-<section class="sec" style="padding-top:170px"><div class="wrap">
-  <p class="up">Contact</p>
-  <h1 style="font-size:clamp(40px,6vw,74px)">Write to the studio.</h1>
-  <p class="lead" style="margin-top:18px">Contact us to request information, screeners or high-resolution images of any of our projects. We respond within 24 hours.</p>
-</div></section>
 
-<section class="sec t"><div class="wrap">
-  <div class="split" style="align-items:flex-start;gap:60px">
-    <form class="rv" onsubmit="return false">
-      <p class="up">General enquiry</p>
-      <h2 style="margin-bottom:22px">Say hello.</h2>
-      <label class="field"><span>Name</span><input id="cn"></label>
-      <label class="field"><span>Organisation (optional)</span><input id="co"></label>
-      <label class="field"><span>Email</span><input id="cm" inputmode="email"></label>
-      <label class="field"><span>Message</span><textarea id="ct"></textarea></label>
-      <p class="err" id="ce"></p>
-      <button class="btn btn-f" style="width:100%" id="cgo">Send</button>
-    </form>
-    <form class="rv" onsubmit="return false">
-      <p class="up">Press &amp; festivals</p>
-      <h2 style="margin-bottom:22px">Press kit.</h2>
-      <p class="lead" style="font-size:16px">Posters, stills at print resolution, director&rsquo;s notes, credits, the full festival list and trailer links — one download, sent straight to your inbox.</p>
-      <label class="field"><span>Name</span><input id="pn"></label>
-      <label class="field"><span>Publication / festival</span><input id="po"></label>
-      <label class="field"><span>Email</span><input id="pm" inputmode="email"></label>
-      <label class="field"><span>Which project?</span><select id="pt"><option>Minor We (2026)</option><option>Alina Hatson (2019)</option><option>Counting Happiness (2016)</option><option>Might Be (2014)</option><option>Dassera Art Space</option></select></label>
-      <p class="err" id="pe"></p>
-      <button class="btn btn-f" style="width:100%" id="pgo">Send the press kit</button>
-    </form>
+<section class="sec" style="padding-top:150px"><div class="wrap">
+  <p class="up rv">Contact</p>
+  <h1 class="kin">Let&rsquo;s talk.</h1>
+  <p class="lead mt rv">Festivals, curators, producers, funding bodies, sponsors and press &mdash; the studio answers
+    within 24 hours. High resolution images and press kits of any project are sent on request.</p>
+  <div class="split mt" style="margin-top:52px">
+    <div class="rv">
+      <form class="f two" id="cForm">
+        <label class="fld"><span>Name</span><input name="name" required></label>
+        <label class="fld"><span>Organisation</span><input name="org"></label>
+        <label class="fld"><span>Email</span><input name="email" type="email" required></label>
+        <label class="fld"><span>You are</span><select name="who">
+          <option>Festival programmer</option><option>Curator</option><option>Producer / co-producer</option>
+          <option>Funding body</option><option>Sponsor</option><option>Press</option><option>Other</option></select></label>
+        <label class="fld" style="grid-column:1/-1"><span>What do you need?</span>
+          <select name="need"><option>A screener</option><option>High resolution images</option>
+            <option>Press kit</option><option>A dossier of an ongoing project</option><option>Something else</option></select></label>
+        <label class="fld" style="grid-column:1/-1"><span>Message</span><textarea name="msg"></textarea></label>
+        <div style="grid-column:1/-1"><button class="btn btn-f">Send</button></div>
+      </form>
+      <p class="note">We never pass your details on. One answer, from the studio.</p>
+    </div>
+    <div class="rv d1">
+      <div class="fig"><img src="img/a17.jpg" alt="Athens" loading="lazy" decoding="async"></div>
+      <div class="rows" style="margin-top:28px">
+        <div class="row"><span class="y">Studio</span><div><h4>Dassera Art Space</h4>
+          <p class="s">146A Papadiamantopoulou Street, 15773 Athens, Greece</p></div><span class="tag">Athens</span></div>
+        <div class="row"><span class="y">Email</span><div><h4><a href="mailto:dassera.art@gmail.com" style="text-decoration:none">dassera.art@gmail.com</a></h4>
+          <p class="s">Answered within 24 hours</p></div><span class="tag">Write</span></div>
+        <div class="row"><span class="y">Phone</span><div><h4><a href="tel:+302107719432" style="text-decoration:none">+30 210 7719432</a></h4>
+          <p class="s">Athens time</p></div><span class="tag">Call</span></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section class="sec" style="background:var(--bg2)"><div class="wrap">
-  <div class="cards">
-    <div class="cd rv"><h3>Studio</h3><p class="small">c/o Dassera Art Space<br>146A Papadiamantopoulou Street<br>15773 Athens, Greece</p></div>
-    <div class="cd rv"><h3>Email</h3><p class="small"><a href="mailto:dassera.art@gmail.com">dassera.art@gmail.com</a></p></div>
-    <div class="cd rv"><h3>Telephone</h3><p class="small"><a href="tel:+302107719432">+30 210 7719432</a></p></div>
-  </div>
+<section class="sec light t"><div class="wrap-n ctr">
+  <p class="up rv">Newsletter</p><h2 class="rv">Only when there is something to see.</h2>
+  <form class="f rv" id="nForm" style="max-width:430px;margin:26px auto 0">
+    <label class="fld"><span>Email</span><input type="email" required></label>
+    <label class="fld"><span>You are</span><select>
+      <option>Audience</option><option>Festival or curator</option><option>Press</option><option>Sponsor or fund</option></select></label>
+    <button class="btn btn-d">Subscribe</button>
+  </form>
 </div></section>
+
 <script src="al.js"></script>
 </body>
 </html>
