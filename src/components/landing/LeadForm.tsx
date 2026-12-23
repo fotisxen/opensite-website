@@ -165,33 +165,43 @@ export default function LeadForm({
     >
       <h2 className="font-headline-sm text-headline-sm text-text-primary">{title}</h2>
 
-      <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
-        {t.name}
-        <input
-          id={LEAD_NAME_ID}
-          name="name"
-          type="text"
-          autoComplete="name"
-          required
-          aria-invalid={!!errors.name}
-          className={inputClass}
-        />
-      </label>
-      {errors.name && <p className="mt-1 text-sm text-error">{errors.name}</p>}
+      {/* The rebuild page asks for a third thing, the site address, and three
+          stacked fields pushed the submit button under the cookie bar on a
+          667px phone. There, name and phone share a row; everywhere else they
+          keep a line each. */}
+      <div className={showWebsite ? "grid grid-cols-2 gap-x-3" : undefined}>
+        <div>
+          <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
+            {t.name}
+            <input
+              id={LEAD_NAME_ID}
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              aria-invalid={!!errors.name}
+              className={inputClass}
+            />
+          </label>
+          {errors.name && <p className="mt-1 text-sm text-error">{errors.name}</p>}
+        </div>
 
-      <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
-        {t.phone}
-        <input
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          aria-invalid={!!errors.phone}
-          className={inputClass}
-        />
-      </label>
-      {errors.phone && <p className="mt-1 text-sm text-error">{errors.phone}</p>}
+        <div>
+          <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
+            {t.phone}
+            <input
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              aria-invalid={!!errors.phone}
+              className={inputClass}
+            />
+          </label>
+          {errors.phone && <p className="mt-1 text-sm text-error">{errors.phone}</p>}
+        </div>
+      </div>
 
       {showWebsite ? (
         // Rebuild page: the need is known, so the form asks for the site instead.

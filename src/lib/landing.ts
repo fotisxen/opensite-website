@@ -36,8 +36,12 @@ export const landings = {
     description:
       "Κατασκευή ιστοσελίδων για επιχειρήσεις στη Θεσσαλονίκη. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
     h1: "Κατασκευή ιστοσελίδων στη Θεσσαλονίκη",
-    subtitle: "Γρήγορο, καθαρό site που δουλεύει σωστά σε κινητό και Google.",
-    formTitle: "Δείτε δωρεάν πώς θα είναι το site σας",
+    // One line, and no "Τι χρειάζεστε" select: same 667px budget as the ad
+    // pages. Measured live on 2026-12-23, the button sat at 646 with the
+    // cookie bar starting at 582, so it could not be tapped on an iPhone SE.
+    subtitle: "Γρήγορο site για κινητό και Google.",
+    formTitle: "Δείτε δωρεάν το site σας",
+    showNeedField: false,
     submitLabel: "Θέλω το δωρεάν δείγμα",
     defaultNeed: "Νέα ιστοσελίδα",
     showWebsiteField: false,
@@ -83,8 +87,10 @@ export const landings = {
     description:
       "Κατασκευή eshop για καταστήματα στη Θεσσαλονίκη, εύκολο στη διαχείριση και σωστό στο κινητό. Δείτε δωρεάν πώς θα είναι το eshop σας, απαντάμε σε 24 ώρες.",
     h1: "Κατασκευή eshop στη Θεσσαλονίκη",
-    subtitle: "Ηλεκτρονικό κατάστημα που δέχεται παραγγελίες από την πρώτη μέρα.",
-    formTitle: "Δείτε δωρεάν πώς θα είναι το eshop σας",
+    // Same 667px budget as web above.
+    subtitle: "Eshop έτοιμο για παραγγελίες.",
+    formTitle: "Δείτε δωρεάν το eshop σας",
+    showNeedField: false,
     submitLabel: "Θέλω το δωρεάν δείγμα",
     defaultNeed: "Eshop",
     showWebsiteField: false,
@@ -128,9 +134,11 @@ export const landings = {
     description:
       "Το site σας είναι αργό ή παλιό; Το ξαναφτιάχνουμε στο ίδιο domain, γρήγορο και σωστό στο κινητό. Δείτε δωρεάν πώς θα είναι το νέο σας site.",
     h1: "Ανακατασκευή ιστοσελίδας",
-    subtitle:
-      "Το site σας είναι αργό ή παλιό; Το ξαναφτιάχνουμε στο ίδιο domain, γρήγορο και σωστό στο κινητό.",
-    formTitle: "Δείτε δωρεάν πώς θα είναι το νέο σας site",
+    // Same 667px budget. This one keeps three fields, because the site
+    // address is what the free sample is made from, so the text carries
+    // the whole saving: three lines down to one.
+    subtitle: "Αργό ή παλιό site; Το ξαναφτιάχνουμε.",
+    formTitle: "Δείτε δωρεάν το νέο σας site",
     submitLabel: "Θέλω το δωρεάν δείγμα",
     defaultNeed: "Ανακατασκευή site",
     showWebsiteField: true,
