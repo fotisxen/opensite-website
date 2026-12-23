@@ -96,7 +96,7 @@ export const greekServices: GreekService[] = [
   {
     id: "crm",
     icon: "hub",
-    image: { src: "/work/df-real-estate-crm.webp", width: 800, height: 500, alt: "Η είσοδος στο CRM του DF Real Estate" },
+    image: { src: "/work/crm-panel.webp", width: 800, height: 500, alt: "Σχεδιαστική απεικόνιση του πίνακα ακινήτων στο CRM, με τις πραγματικές του στήλες" },
     title: "CRM και διαχειριστικά",
     summary: "Ιδιωτικό πάνελ για να διαχειρίζεστε μόνοι σας αγγελίες, πελάτες και επαφές.",
     points: [

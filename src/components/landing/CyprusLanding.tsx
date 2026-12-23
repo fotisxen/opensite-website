@@ -149,20 +149,21 @@ export default function CyprusLanding() {
     <EnglishLandingFrame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="relative isolate mx-auto max-w-container-max px-4 pb-10 pt-6 md:px-margin-desktop lg:pt-14">
+      <section className="relative isolate mx-auto max-w-container-max px-4 pb-8 pt-4 md:px-margin-desktop lg:pt-14">
         <HeroGlow />
-        <div className="grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-x-16 lg:gap-y-6">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-x-16 lg:gap-y-6">
           <div className="lg:col-start-1 lg:row-start-1">
             <h1 className="font-display-lg text-[28px] font-bold leading-[1.15] tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
               Web design for businesses in Cyprus
             </h1>
-            {/* Short on purpose: the free-sample promise is the form's own
-                headline, and on a phone the longer version pushed the form's
-                button under the cookie banner. */}
-            <p className="mt-3 font-body-lg text-base text-text-secondary lg:text-lg">
-              Fast websites and e-shops that work properly on mobile and on Google.
+            {/* One line, and the "What do you need" select is dropped below:
+                measured at 375x667 on 2026-12-23 the submit button sat at 661
+                while the cookie bar started at 583, so it could not be tapped.
+                Same budget as the five Greek landing pages. */}
+            <p className="mt-2 font-body-lg text-base text-text-secondary lg:text-lg">
+              Fast websites, built for mobile.
             </p>
-            <p className="mt-3 font-label-md text-label-md text-text-primary">
+            <p className="mt-2 font-label-md text-label-md text-text-primary">
               <span aria-hidden="true" className="text-amber-400">★</span> {googleReviews.rating.replace(",", ".")}/5 · {googleReviews.count} Google
               reviews
             </p>
@@ -177,6 +178,7 @@ export default function CyprusLanding() {
               title="See your new website for free"
               submitLabel="Get my free sample"
               defaultNeed="Νέα ιστοσελίδα"
+              showNeed={false}
             />
           </div>
 

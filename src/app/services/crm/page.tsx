@@ -270,8 +270,8 @@ export default function CrmSystemsPage() {
         eyebrow="Shipped work"
         title="DF Real Estate CRM"
         text="An estate agency that was tracking listings, owners and viewings across spreadsheets and phones. We built them one system for properties, contacts and follow-ups, open from a desk or a phone, that the whole office works in."
-        src="/work/df-real-estate-crm.webp"
-        alt="The DF Real Estate CRM built by OpenSite"
+        src="/work/crm-panel.webp"
+        alt="A designed view of the property list in the DF Real Estate CRM, with its real columns"
         href="/case-studies/df-real-estate-crm/"
         linkLabel="Read the case study"
       />
