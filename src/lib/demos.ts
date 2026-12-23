@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "theproject", name: "The PRoject", kind: "Στρατηγική επικοινωνία Θεσσαλονίκη — μία σελίδα που διαβάζεται και ανάποδα", created: "2026-12-23", instagram: "https://www.instagram.com/theproject.gr/" },
   { slug: "mr-chalkidiki", name: "Mr. Chalkidiki", kind: "Concierge Χαλκιδικής — βίλες, σκάφη, εμπειρίες", created: "2026-12-23", instagram: "https://www.instagram.com/mr.chalkidiki/" },
   { slug: "projectyou", name: "ProjectYOU", kind: "Σύμβουλοι επαγγελματικού προσανατολισμού, Καλαμαριά", created: "2026-12-23", instagram: "https://www.instagram.com/projectyou_bypalmos/" },
   { slug: "ks-boutique-kalamata", name: "KS Boutique", kind: "E-shop 7 σελίδων · 11 κομμάτια (ρούχα, πανωφόρια, παπούτσια, τσάντες, κοσμήματα) με φίλτρα κατηγορίας/νούμερου/τιμής, έτοιμα looks «δύο κομμάτια → τέσσερα σύνολα», συσκευασία δώρου, δωροκάρτα, admin (Καλαμάτα, 3.049 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/ksboutiquekalamata/" },
