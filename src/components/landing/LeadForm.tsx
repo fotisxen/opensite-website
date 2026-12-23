@@ -71,6 +71,7 @@ export default function LeadForm({
   submitLabel,
   defaultNeed,
   showWebsite = false,
+  showNeed = true,
   lang = "el",
 }: {
   pageKey: LandingKey | "site" | "cyprus";
@@ -79,6 +80,11 @@ export default function LeadForm({
   submitLabel: string;
   defaultNeed: (typeof NEEDS)[number];
   showWebsite?: boolean;
+  // The ad landing pages hide this: the page already says what it is for,
+  // the select is pre-filled with that same answer, and on a 667px phone the
+  // 68px it takes push the submit button under the cookie banner. The email
+  // still carries the need, because `need` falls back to defaultOption.
+  showNeed?: boolean;
   lang?: keyof typeof COPY;
 }) {
   const t = COPY[lang];
@@ -155,11 +161,11 @@ export default function LeadForm({
       id={LEAD_FORM_ID}
       onSubmit={handleSubmit}
       noValidate
-      className="glass-card rounded-2xl p-5 sm:p-6"
+      className="glass-card rounded-2xl p-4 sm:p-6"
     >
       <h2 className="font-headline-sm text-headline-sm text-text-primary">{title}</h2>
 
-      <label className="mt-3 block font-label-md text-label-md text-text-secondary">
+      <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
         {t.name}
         <input
           id={LEAD_NAME_ID}
@@ -173,7 +179,7 @@ export default function LeadForm({
       </label>
       {errors.name && <p className="mt-1 text-sm text-error">{errors.name}</p>}
 
-      <label className="mt-3 block font-label-md text-label-md text-text-secondary">
+      <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
         {t.phone}
         <input
           name="phone"
@@ -189,7 +195,7 @@ export default function LeadForm({
 
       {showWebsite ? (
         // Rebuild page: the need is known, so the form asks for the site instead.
-        <label className="mt-3 block font-label-md text-label-md text-text-secondary">
+        <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
           {t.website}
           <input
             name="website"
@@ -200,8 +206,8 @@ export default function LeadForm({
             className={inputClass}
           />
         </label>
-      ) : (
-        <label className="mt-3 block font-label-md text-label-md text-text-secondary">
+      ) : showNeed ? (
+        <label className="mt-2.5 block font-label-md text-label-md text-text-secondary">
           {t.need}
           <select name="need" defaultValue={defaultOption} className={inputClass}>
             {t.needs.map((n) => (
@@ -211,7 +217,7 @@ export default function LeadForm({
             ))}
           </select>
         </label>
-      )}
+      ) : null}
 
       {/* Honeypot: people never see or tab to it. The name means nothing to autofill. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -221,7 +227,7 @@ export default function LeadForm({
       <button
         type="submit"
         disabled={sending}
-        className="mt-4 min-h-[48px] w-full rounded-xl bg-primary-container px-6 py-3 font-label-md text-label-md text-white transition-all hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-3 min-h-[48px] w-full rounded-xl bg-primary-container px-6 py-3 font-label-md text-label-md text-white transition-all hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {sending ? t.sending : submitLabel}
       </button>

@@ -110,9 +110,9 @@ export default function TrackingProvider() {
       ref={bannerRef}
       role="dialog"
       aria-label="Cookies"
-      className="fixed inset-x-0 bottom-0 z-[10000] border-t border-surface-border bg-surface-container-lowest/95 px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:py-3 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-[10000] border-t border-surface-border bg-surface-container-lowest/95 px-4 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:py-3 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
-      <div className="mx-auto flex max-w-container-max flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <div className="mx-auto flex max-w-container-max flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <p className="font-body-sm text-body-sm text-text-secondary">
           {/* Phones get the short line, so the banner stays about one button
               tall and never sits over the lead form's own button. */}

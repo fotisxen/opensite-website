@@ -17,6 +17,7 @@ export interface LandingContent {
   submitLabel: string;
   defaultNeed: "Νέα ιστοσελίδα" | "Eshop" | "Ανακατασκευή site";
   showWebsiteField: boolean;
+  showNeedField?: boolean; // default true; the ad pages drop the select
   gets: [string, string, string];
   ctaButton: string;
   stickyRequestLabel: string;
@@ -174,11 +175,16 @@ landings.webGreece = {
   h1: "Κατασκευή ιστοσελίδων για επιχειρήσεις",
   // The ad keyword [κατασκευή ιστοσελίδων] appears whole in the title, the H1
   // and this first paragraph (Quality Score: landing page experience).
-  // Kept short on purpose: on a phone the old four-line version pushed the
-  // form's button under the cookie banner (Clarity, 23/11: 69% of visitors
-  // never scrolled past the first fifth of the page).
-  subtitle:
-    "Κατασκευή ιστοσελίδων για επιχειρήσεις σε όλη την Ελλάδα. Γρήγορο site για κινητό και Google.",
+  // Every line here is rationed. Measured on a 375x667 phone, the submit
+  // button sat at 651-699 while the viewport ended at 667 and the cookie
+  // banner covered 577-667: the button could not be seen or tapped at all.
+  // So this is one line instead of three, and the "Τι χρειάζεστε" select is
+  // dropped (showNeedField), to get the button above the fold. The keyword
+  // stays in the line: the pixels came from cutting the second sentence,
+  // not from cutting the keyword.
+  subtitle: "Κατασκευή ιστοσελίδων σε όλη την Ελλάδα.",
+  formTitle: "Δείτε δωρεάν το site σας",
+  showNeedField: false,
 };
 landings.eshopGreece = {
   ...landings.eshop,
@@ -189,9 +195,10 @@ landings.eshopGreece = {
   description:
     "Δημιουργία eshop για καταστήματα σε όλη την Ελλάδα, εύκολο στη διαχείριση και σωστό στο κινητό. Δείτε δωρεάν πώς θα είναι το eshop σας, απαντάμε σε 24 ώρες.",
   h1: "Δημιουργία eshop για καταστήματα",
-  // Same rule for the ad keyword [δημιουργία eshop].
-  subtitle:
-    "Αναλαμβάνουμε τη δημιουργία eshop για καταστήματα σε όλη την Ελλάδα: ηλεκτρονικό κατάστημα που δέχεται παραγγελίες από την πρώτη μέρα.",
+  // Same rule, and the same 667px budget, as webGreece above.
+  subtitle: "Δημιουργία eshop σε όλη την Ελλάδα.",
+  formTitle: "Δείτε δωρεάν το eshop σας",
+  showNeedField: false,
 };
 
 export const landingKeys = Object.keys(landings) as LandingKey[];

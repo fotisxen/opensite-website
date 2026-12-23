@@ -104,14 +104,14 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* First screen: no entry animation, nothing starts hidden. */}
-      <section className="relative isolate mx-auto max-w-container-max px-4 pb-10 pt-6 md:px-margin-desktop lg:pt-14">
+      <section className="relative isolate mx-auto max-w-container-max px-4 pb-8 pt-4 md:px-margin-desktop lg:pt-14">
         <HeroGlow />
-        <div className="grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-x-16 lg:gap-y-6">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-x-16 lg:gap-y-6">
           <div className="lg:col-start-1 lg:row-start-1">
             <h1 className="font-display-lg text-[28px] font-bold leading-[1.15] tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
               {c.h1}
             </h1>
-            <p className="mt-3 font-body-lg text-base text-text-secondary lg:text-lg">{subtitleWithFacts(c)}</p>
+            <p className="mt-2 font-body-lg text-base text-text-secondary lg:text-lg">{subtitleWithFacts(c)}</p>
             <ReviewsLine />
             <ProofStrip />
           </div>
@@ -124,6 +124,7 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
               submitLabel={c.submitLabel}
               defaultNeed={c.defaultNeed}
               showWebsite={c.showWebsiteField}
+              showNeed={c.showNeedField !== false}
             />
           </div>
 
@@ -133,22 +134,8 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
         </div>
       </section>
 
-      <section className="border-y border-surface-border bg-surface-container-lowest py-14">
-        <Reveal className="mx-auto max-w-container-max px-4 md:px-margin-desktop">
-          <h2 className="font-headline-md text-headline-md font-semibold text-text-primary">Τι παίρνετε</h2>
-          <ul data-stagger className="mt-6 grid gap-5 md:grid-cols-3">
-            {c.gets.map((text) => (
-              <li key={text} className="lift flex gap-3 rounded-2xl border border-surface-border bg-surface-card p-5 text-text-primary">
-                <CheckIcon />
-                <span className="font-body-md text-body-md">{text}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
-
       {showWork && (
-        <section className="py-14">
+        <section className="border-y border-surface-border bg-surface-container-lowest py-14">
           <Reveal className="mx-auto max-w-container-max px-4 md:px-margin-desktop">
             <h2 className="font-headline-md text-headline-md font-semibold text-text-primary">
               Δουλειές που έχουμε παραδώσει
@@ -191,7 +178,21 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
         </section>
       )}
 
-      <section className={`${showWork ? "border-t border-surface-border" : ""} bg-surface-container-lowest py-14`}>
+      <section className="py-14">
+        <Reveal className="mx-auto max-w-container-max px-4 md:px-margin-desktop">
+          <h2 className="font-headline-md text-headline-md font-semibold text-text-primary">Τι παίρνετε</h2>
+          <ul data-stagger className="mt-6 grid gap-5 md:grid-cols-3">
+            {c.gets.map((text) => (
+              <li key={text} className="lift flex gap-3 rounded-2xl border border-surface-border bg-surface-card p-5 text-text-primary">
+                <CheckIcon />
+                <span className="font-body-md text-body-md">{text}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
+      <section className="border-t border-surface-border bg-surface-container-lowest py-14">
         <Testimonials />
       </section>
 
