@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · Ώρες Concept Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230c0b0a'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='12' letter-spacing='.5' text-anchor='middle' fill='%23c8a45e'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="or.css">
+</head>
+<body data-page="admin">
+<div class="adm">
+  <div class="top"><div class="wrap"><a class="logo" href="demo.html"><b style="letter-spacing:.04em">Show Room</b><small style="color:#cfc5c8">διαχείριση</small></a><a class="v" href="demo.html">Προβολή e-shop ↗</a></div></div>
+  <div class="wrap" style="padding-bottom:60px">
+    <div class="tabs"><button class="on" data-t="ov" type="button">Επισκόπηση</button><button data-t="or" type="button">Παραγγελίες</button><button data-t="np" type="button">Νέο προϊόν</button></div>
+
+    <div data-tab="ov">
+      <div class="kp"><div><small>Παραγγελίες · Δεκέμβριος</small><b id="k1"></b><em>+38% από τον Νοέμβριο</em></div><div><small>Τζίρος · Δεκέμβριος</small><b id="k2"></b><em>+41% από τον Νοέμβριο</em></div><div><small>Μέση αξία καλαθιού</small><b id="k3"></b><em>με 1,7 κομμάτια ανά παραγγελία</em></div><div><small>Ποσοστό αγοράς</small><b id="k4"></b><em>επισκέψεις που κατέληξαν σε αγορά</em></div></div>
+      <div class="ag">
+        <div>
+          <div class="pan"><h3>Τελευταίες παραγγελίες <small>δείγμα δεδομένων</small></h3><table class="at" id="ord"></table></div>
+          <div class="pan"><h3>Παραγγελίες αυτή την εβδομάδα <small>το Σάββατο είναι η πιο δυνατή μέρα</small></h3><div class="bars" id="bars"></div><div style="height:20px"></div></div>
+        </div>
+        <div>
+          <div class="pan"><h3>Πιο δημοφιλή <small>τεμάχια, 30 ημέρες</small></h3><div class="tp" id="top"></div></div>
+          <div class="pan"><h3>Τελειώνουν</h3><div class="lowst" id="low"></div></div>
+          <div class="pan"><h3>Από πού έρχονται οι αγορές</h3><div id="src"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-tab="or" hidden>
+      <div class="pan" style="margin-top:20px"><h3>Όλες οι παραγγελίες <small>αλλάζεις κατάσταση και η πελάτισσα ενημερώνεται αυτόματα με SMS</small></h3><table class="at" id="ordAll"></table></div>
+    </div>
+
+    <div data-tab="np" hidden>
+      <div class="ag" style="margin-top:20px">
+        <div class="pan"><h3>Νέο προϊόν <small>από το κινητό, όπως ανεβάζεις ένα post</small></h3>
+          <div class="np">
+            <div><div class="drop" id="drop">Πάτα για φωτογραφία<br>από το κινητό ή τον υπολογιστή</div><input type="file" id="nf" accept="image/*" hidden></div>
+            <div>
+              <label class="field"><span>Όνομα</span><input id="nn" placeholder="π.χ. Γούνινο γιλέκο με ζώνη"></label>
+              <div class="two"><label class="field"><span>Τιμή (€)</span><input id="np" type="number" step="0.1" inputmode="decimal" placeholder="49.90"></label><label class="field"><span>Κατηγορία</span><select id="nc"></select></label></div>
+              <div class="two"><label class="field"><span>Στυλ</span><select id="nb"></select></label><label class="field"><span>Χρώμα</span><select id="ncol"></select></label></div>
+              <p style="font-size:12px;color:var(--ink2);margin-bottom:6px">Μεγέθη</p><div class="chk" id="nsz"></div>
+              <label class="field"><span>Περιγραφή (προαιρετικά)</span><textarea id="nd" placeholder="Δύο-τρεις γραμμές, όπως στη λεζάντα του post"></textarea></label>
+              <p class="err" id="nerr"></p><button class="btn" style="width:100%" id="npub" type="button">Δημοσίευση στο e-shop</button><div id="nok"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="pan"><h3>Έτσι θα φαίνεται</h3><div id="nprev"></div></div>
+          <div class="pan"><h3>Ανέβηκαν από εδώ</h3><div id="cust"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="or.js"></script>
+</body>
+</html>
