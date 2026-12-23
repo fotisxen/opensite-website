@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "ks-boutique-kalamata", name: "KS Boutique", kind: "E-shop 7 σελίδων · 11 κομμάτια (ρούχα, πανωφόρια, παπούτσια, τσάντες, κοσμήματα) με φίλτρα κατηγορίας/νούμερου/τιμής, έτοιμα looks «δύο κομμάτια → τέσσερα σύνολα», συσκευασία δώρου, δωροκάρτα, admin (Καλαμάτα, 3.049 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/ksboutiquekalamata/" },
   { slug: "plus-lab-veria", name: "Plus Lab", kind: "Plus size e-shop 7 σελίδων · 9 κομμάτια από τα posts τους με νούμερα L–4XL σε κάθε προϊόν, επιλογή χρώματος, έτοιμα looks, δωροκάρτα, δωρεάν μεταφορικά άνω των 50 €, admin (Παναγή Τσαλδάρη 44, Βέροια, 8.215 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/plus.lab_welovecurves/" },
   { slug: "zenkrismel-tripoli", name: "ZenKrisMel", kind: "E-shop αξεσουάρ & δώρων 7 σελίδων · 10 κομμάτια (τσάντες, clutch, φουλάρια, γούρια), συσκευασία δώρου χωρίς χρέωση, έτοιμα looks, δωροκάρτα, δωρεάν μεταφορικά άνω των 50 €, admin (Τρίπολη, 8.122 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/zenkrismel_boutique_fashion/" },
   { slug: "frisbee-rodos", name: "Frisbee Rhodes", kind: "E-shop γυναικείας μόδας 7 σελίδων · 13 κομμάτια (τσάντες, παπούτσια, φορέματα, denim) με φίλτρα κατηγορίας/νούμερου/τιμής, έτοιμα looks, δωροκάρτα, admin (Ρόδος, 3.092 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/frisbee_rhodes/" },
