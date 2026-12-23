@@ -10,6 +10,8 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "mr-chalkidiki", name: "Mr. Chalkidiki", kind: "Concierge Χαλκιδικής — βίλες, σκάφη, εμπειρίες", created: "2026-12-23", instagram: "https://www.instagram.com/mr.chalkidiki/" },
+  { slug: "projectyou", name: "ProjectYOU", kind: "Σύμβουλοι επαγγελματικού προσανατολισμού, Καλαμαριά", created: "2026-12-23", instagram: "https://www.instagram.com/projectyou_bypalmos/" },
   { slug: "ks-boutique-kalamata", name: "KS Boutique", kind: "E-shop 7 σελίδων · 11 κομμάτια (ρούχα, πανωφόρια, παπούτσια, τσάντες, κοσμήματα) με φίλτρα κατηγορίας/νούμερου/τιμής, έτοιμα looks «δύο κομμάτια → τέσσερα σύνολα», συσκευασία δώρου, δωροκάρτα, admin (Καλαμάτα, 3.049 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/ksboutiquekalamata/" },
   { slug: "plus-lab-veria", name: "Plus Lab", kind: "Plus size e-shop 7 σελίδων · 9 κομμάτια από τα posts τους με νούμερα L–4XL σε κάθε προϊόν, επιλογή χρώματος, έτοιμα looks, δωροκάρτα, δωρεάν μεταφορικά άνω των 50 €, admin (Παναγή Τσαλδάρη 44, Βέροια, 8.215 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/plus.lab_welovecurves/" },
   { slug: "zenkrismel-tripoli", name: "ZenKrisMel", kind: "E-shop αξεσουάρ & δώρων 7 σελίδων · 10 κομμάτια (τσάντες, clutch, φουλάρια, γούρια), συσκευασία δώρου χωρίς χρέωση, έτοιμα looks, δωροκάρτα, δωρεάν μεταφορικά άνω των 50 €, admin (Τρίπολη, 8.122 followers)", created: "2026-12-23", instagram: "https://www.instagram.com/zenkrismel_boutique_fashion/" },
