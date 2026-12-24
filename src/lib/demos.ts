@@ -10,6 +10,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { slug: "like-ice", name: "Like Ice", kind: "Παγοδρόμιο, café & bar, Θέρμη — πάγος που χαράζεις με το δάχτυλο, online εισιτήρια", created: "2026-12-24", instagram: "https://www.instagram.com/likeiceskg/" },
   { slug: "galle", name: "Gallé", kind: "Γυναικεία ρούχα & αξεσουάρ, Καβάλα — e-shop με βιτρίνα που ψωνίζεις πάνω στην κούκλα, δύο καταστήματα", created: "2026-12-24", instagram: "https://www.instagram.com/galle.shop/" },
   { slug: "blame-lola", name: "Blame Lola", kind: "Concept store, Καβάλα — e-shop «Φταίει η Λόλα» με υπεύθυνη δήλωση", created: "2026-12-24", instagram: "https://www.instagram.com/blame.lola/" },
   { slug: "klezer-lingerie", name: "Κλέζερ Εσώρουχα", kind: "Εσώρουχα & πιτζάμες — e-shop με μεζούρα που βρίσκει το νούμερο", created: "2026-12-24", instagram: "https://www.instagram.com/klezer_lingerie/" },
