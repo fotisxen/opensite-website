@@ -601,10 +601,16 @@ button{cursor:pointer}
 .hdr .ic{width:34px}.hdr .r{gap:0}.hdr .wrap{gap:6px}.stage{max-width:100%}
 .haspb .mbar{display:none}.pbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.pbar>div{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;font-size:12.5px;line-height:1.25;overflow:hidden}.pbar div>span:last-child{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pbar b{display:block}.pbar .btn{height:44px;padding:0 18px}.track{flex-wrap:wrap}.track input{flex-basis:100%}}
 
-:root{--ink:#1f1226;--ink2:#4a3d52;--mute:#857a8b;--line:#e8e1ea;--line2:#d3c8d7;--paper:#fbf9fb;--card:#efe9f0;--blush:#ddd0ea;--blush2:#f3eef6;--rose:#6b2a78;--gold:#cbb2ea;--dk:#23102e;--gc:linear-gradient(135deg,#8f6fc4,#d9c8f2 50%,#8f6fc4);--disp:"Noto Serif Display","GFS Didot",Georgia,serif;--ui:"Commissioner",system-ui,sans-serif;--hh:72px}
+:root{--ink:#1f1226;--ink2:#4a3d52;--mute:#857a8b;--line:#e8e1ea;--line2:#d3c8d7;--paper:#fbf9fb;--card:#efe9f0;--blush:#ddd0ea;--blush2:#f3eef6;--rose:#6b2a78;--gold:#cbb2ea;--dk:#23102e;--gc:linear-gradient(135deg,#8f6fc4,#d9c8f2 50%,#8f6fc4);--disp:"Source Serif 4",Georgia,serif;--ui:"Inter",system-ui,sans-serif;--hh:72px}
 .ann{background:var(--dk)}.hdr{background:#fff;color:var(--ink);border-color:var(--line)}.burger span{background:var(--ink)}
 .hdr nav a:hover,.hdr nav a.on{border-color:var(--rose)}.hdr nav a.hot{color:var(--rose)}
 .lgi{height:64px;width:auto;object-fit:cover}.foot .lgi{filter:invert(1);mix-blend-mode:screen;margin-left:-14px}
 .h1,.h2,h1,h2{letter-spacing:-.015em}
 .hb2{background:transparent;box-shadow:inset 0 0 0 1px #fff}.hb2:hover{background:#fff;color:var(--ink)}
 @media(max-width:760px){:root{--hh:60px}.lgi{height:46px}}
+
+.h1,.h2,h1,h2,.hero2 h1,.world h2{font-weight:400;letter-spacing:-.01em;line-height:1.14}.hero2 h1{line-height:1.08}
+.wt button{opacity:.5;padding-bottom:3px}
+.btn{letter-spacing:.1em}.hdr nav a{white-space:nowrap}
+@media(min-width:961px) and (max-width:1240px){.hdr nav{gap:16px}.hdr nav a{font-size:11.5px;letter-spacing:.04em}.lgi{height:52px}}
+@media(max-width:760px){.btn{padding:0 14px;white-space:nowrap}.win .stage{width:auto;max-width:none;margin-right:calc(50% - 50vw);margin-left:calc(50% - 50vw)}}
