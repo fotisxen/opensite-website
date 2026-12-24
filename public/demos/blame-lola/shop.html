@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κατάστημα · Blame Lola</title>
+<meta name="description" content="Ρούχα και αξεσουάρ διαλεγμένα ένα ένα στο Blame Lola, στην Καβάλα. Αποστολή σε Ελλάδα και Κύπρο.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Ccircle r='92' fill='%23fff' stroke='%23b3262b' stroke-width='16'/%3E%3Cpath fill='%23141414' d='M-60 10C-60-30-34-58 0-58S60-30 60 10C60 28 53 42 42 52 45 30 32 16 16 16 7 16 2 22 0 28-2 22-7 16-16 16-32 16-45 30-42 52-53 42-60 28-60 10Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bl.css">
+</head>
+<body data-page="shop">
+<main><div class="wrap">
+  <div class="phead"><p class="crumb" id="crumb"></p><h1 id="title">Όλα τα κομμάτια</h1><p id="intro" style="max-width:560px;margin-top:12px;color:var(--ink2)"></p><div class="chips" id="chips"></div></div>
+  <div class="tbar"><div class="l"><button class="fbtn" id="fopen" type="button"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Φίλτρα <i id="fN"></i></button><span class="small" id="cnt"></span></div>
+    <div class="l"><select id="sort" aria-label="Ταξινόμηση"><option value="rec">Προτεινόμενα</option><option value="new">Νεότερα</option><option value="lo">Τιμή: χαμηλή → υψηλή</option><option value="hi">Τιμή: υψηλή → χαμηλή</option></select><div class="gsw"><button type="button" data-g="2" aria-label="Μεγάλες φωτογραφίες"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="18"/></svg></button><button type="button" data-g="4" class="on" aria-label="Μικρές φωτογραφίες"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="4" height="18"/><rect x="7.3" y="3" width="4" height="18"/><rect x="12.6" y="3" width="4" height="18"/><rect x="18" y="3" width="4" height="18"/></svg></button></div></div></div>
+  <div class="grid" id="grid" style="margin-bottom:90px"></div>
+</div></main>
+<script src="bl.js"></script>
+</body>
+</html>

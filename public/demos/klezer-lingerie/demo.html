@@ -2,161 +2,75 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Κλέζερ Εσώρουχα · Το σωστό νούμερο</title>
-<meta name="description" content="Δείγμα ιστοσελίδας για τα Κλέζερ Εσώρουχα.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Κλέζερ Εσώρουχα · Στο σωστό νούμερο</title>
+<meta name="description" content="Σουτιέν, σλιπ, πιτζάμες, ρόμπες και κάλτσες. Βρες το νούμερό σου με τη μεζούρα και δες μόνο ό,τι σου κάνει.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2333122f'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%23ffd84f'%3E%CE%9A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@300;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#dcdff2;--ink:#33122f;--tape:#ffd84f;--c:#7a1f3d;--rb:32px;--pad:clamp(20px,4.5vw,64px);--u:clamp(15px,1.7vw,24px);--d:'GFS Didot','Didot',serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--rb)}
-body{background:var(--bg);color:var(--ink);font:300 18px/1.55 Commissioner,system-ui,sans-serif;padding-top:var(--rb);overflow-x:hidden}
-button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:2.5px solid var(--ink);outline-offset:4px}
-b{font-weight:700}
-.ribbon{position:fixed;inset:0 0 auto;height:var(--rb);line-height:var(--rb);z-index:30;background:var(--ink);color:#e6dbe6;font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
-header{display:flex;justify-content:space-between;align-items:baseline;padding:18px var(--pad) 0}
-.logo{font:400 34px/1 var(--d);text-decoration:none}
-.logo span{font:300 17px Commissioner;margin-left:8px}
-.fit{min-height:calc(100svh - var(--rb) - 54px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,3vh,34px) 0 clamp(18px,3vh,30px);gap:14px}
-.fit h1{font:400 clamp(29px,3.7vw,54px)/1.14 var(--d);padding:0 var(--pad);max-width:19em;text-wrap:balance}
-.lab{display:flex;justify-content:center;gap:.4em;margin-bottom:10px;font-size:19px;text-align:center}
-.lab b{font-variant-numeric:tabular-nums;min-width:3.6em;text-align:left}
-.tape{position:relative;height:clamp(66px,10vh,88px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.tape:active{cursor:grabbing}
-.tape .s{position:absolute;inset:0 auto 0 50%;width:calc(var(--u)*80);will-change:transform;background:
- linear-gradient(var(--ink) 0 0) 0 0/100% 1.5px no-repeat,linear-gradient(var(--ink) 0 0) 0 100%/100% 1.5px no-repeat,
- repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px var(--u)) 0 0/100% 20% no-repeat,
- repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px calc(var(--u)*5)) 0 0/100% 40% no-repeat,var(--tape)}
-.tape .s i{position:absolute;bottom:5px;font:400 clamp(24px,3.6vh,33px)/1 var(--d);transform:translateX(-50%)}
-.tape:after{content:"";position:absolute;left:calc(50% - 1.5px);top:0;bottom:0;width:3px;background:#c3122f}
-.res{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,4vw,60px);padding:0 var(--pad)}
-.res svg{width:min(100%,330px);justify-self:end;overflow:visible}
-.num{font:400 clamp(92px,22vh,210px)/.95 var(--d);letter-spacing:-.04em;text-align:center;min-width:2.1em}
-.num.no{font-size:clamp(26px,3vw,40px);letter-spacing:0;line-height:1.2;max-width:9em}
-.sis{max-width:19em;line-height:1.45}.sis p+p{margin-top:8px}
-
-.look{background:#fff;padding:clamp(66px,10vh,120px) var(--pad)}
-h2{font:400 clamp(36px,5.6vw,86px)/1.06 var(--d);letter-spacing:-.02em;text-wrap:balance}
-h2 .z{white-space:nowrap}
-.sw{display:flex;gap:12px;align-items:center;margin:26px 0 40px;flex-wrap:wrap}
-.sw button{display:flex;align-items:center;gap:9px;padding:7px 15px 7px 7px;border-radius:30px;border:1.5px solid transparent}
-.sw button i{width:30px;height:30px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 1px #33122f55}
-.sw button[aria-pressed=true]{border-color:var(--ink)}
-.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.kinds button{background:var(--bg);border-radius:14px;padding:26px 18px 18px;text-align:center;transition:background .25s,transform .25s;font-size:20px}
-.kinds button:hover{transform:translateY(-4px)}
-.kinds button[aria-pressed=true]{background:var(--tape)}
-.kinds svg{width:100%;height:clamp(150px,20vw,250px);display:block;margin-bottom:14px}
-.g{fill:var(--c);stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:fill .4s}
-.l{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.t{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.8}
-.want{margin-top:46px;font:400 clamp(26px,3.3vw,48px)/1.3 var(--d);max-width:22em}
-form{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-end;margin-top:26px}
-.f{border:0;border-bottom:2px solid var(--ink);background:none;padding:11px 0;width:min(100%,240px);font-size:19px;border-radius:0}.f::placeholder{color:#77597a}
-.btn{background:var(--ink);color:#fff;border-radius:40px;padding:16px 27px;font-weight:500;line-height:1.2;transition:background .2s}.btn:hover{background:#7a1f3d}
-.st{margin-top:18px;max-width:34em;font-weight:500}
-
-.gift{background:var(--tape);padding:clamp(66px,10vh,120px) var(--pad);display:grid;grid-template-columns:1.25fr 1fr;gap:36px 7vw;align-items:end}
-.gift p{max-width:30em}
-.how{padding:clamp(66px,10vh,120px) var(--pad);display:grid;grid-template-columns:1.25fr 1fr;gap:36px 7vw}
-.how p+p{margin-top:16px}
-footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:20px var(--pad) 30px;font-size:16px}footer span{margin-right:auto}
-
-.card{position:fixed;inset:var(--rb) 0 0;z-index:25;background:var(--tape);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);overflow:auto}
-.card[hidden]{display:none}
-.card .num{text-align:left;font-size:clamp(130px,36vh,360px)}
-.card p{font-size:clamp(20px,2.2vw,30px);line-height:1.35;max-width:24em;margin-bottom:26px}
-.card .btn{align-self:flex-start}
-@media(max-width:820px){.res{grid-template-columns:1fr 1fr;gap:6px 14px}.res svg{order:1;justify-self:center;width:100%;max-width:200px}.num{order:2;font-size:clamp(84px,25vw,130px)}.sis{order:3;grid-column:1/-1;text-align:center;max-width:none;font-size:16px;line-height:1.35}.sis p+p{margin-top:3px}
- .kinds{grid-template-columns:1fr 1fr}.gift,.how{grid-template-columns:1fr}.f{width:100%}.lab{font-size:17px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-.card .num{order:0;font-size:min(36vh,42vw)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kz.css">
 </head>
-<body>
-<div class="ribbon">Δείγμα από την OpenSite. Δεν είναι το επίσημο site.</div>
-<header><a class="logo" href="#top">Κλέζερ<span>Εσώρουχα</span></a><a href="#doro">Για δώρο</a></header>
-<main id="top">
-<section class="fit">
-  <h1>Τράβα τη μεζούρα δύο φορές και βρες το νούμερό σου.</h1>
-  <div><p class="lab" id="l1">Κάτω από το στήθος <b id="v1"></b></p><div class="tape" id="t1" role="slider" tabindex="0" aria-labelledby="l1"><div class="s"></div></div></div>
-  <div class="res"><svg viewBox="-170 -120 340 210" id="bra" aria-hidden="true"></svg><output class="num" id="num" aria-live="polite"></output><div class="sis" id="sis"></div></div>
-  <div><p class="lab" id="l2">Στο πιο γεμάτο σημείο <b id="v2"></b></p><div class="tape" id="t2" role="slider" tabindex="0" aria-labelledby="l2"><div class="s"></div></div></div>
-</section>
-
-<section class="look"><h2>Και τώρα, τι θα φορέσει το <span class="z" data-z></span>;</h2>
-  <div class="sw" id="sw" role="group" aria-label="Χρώμα"></div>
-  <div class="kinds" id="kinds"></div>
-  <p class="want" id="want"></p>
-  <form id="ask"><input class="f" name="name" required placeholder="Όνομα" aria-label="Όνομα" autocomplete="given-name"><input class="f" name="tel" type="tel" required pattern="[0-9 +]{10,16}" title="Ένα τηλέφωνο με 10 ψηφία" placeholder="Κινητό" aria-label="Κινητό" autocomplete="tel"><button class="btn">Βρείτε μου κάτι</button></form>
-  <p class="st" id="askst" role="status"></p></section>
-
-<section class="gift" id="doro"><h2>Πες το χωρίς να το πεις.</h2>
-  <div><p>Στείλε το νούμερο και το χρώμα σου σε όποιον ετοιμάζει δώρο. Ανοίγει ένα link, τα βλέπει, και δεν χρειάζεται να μαντέψει.</p>
-  <form id="gf"><input class="f" name="who" maxlength="18" placeholder="Το όνομά σου" aria-label="Το όνομά σου" autocomplete="given-name"><button class="btn">Φτιάξε το link</button></form><p class="st" id="gst" role="status"></p></div></section>
-
-<section class="how"><h2>Όπου κι αν πονάει, φταίει το νούμερο.</h2><div>
-  <p>Αν ανεβαίνει η πλάτη, η περίμετρος είναι μεγάλη. Πάρε ένα νούμερο κάτω και μία κούπα πάνω.</p>
-  <p>Αν πέφτουν οι τιράντες, συνήθως δεν φταίνε οι τιράντες. Η πλάτη δεν κρατάει.</p>
-  <p>Αν ξεχειλίζει η κούπα, ανέβα μία κούπα και κράτα την ίδια περίμετρο.</p>
-  <p>Η μεζούρα δίνει την αφετηρία. Η τελική απάντηση είναι πάντα στο δοκιμαστήριο.</p></div></section>
+<body data-page="home">
+<main>
+  <section class="hero2">
+    <div class="ph"><img src="img/k01.jpg" alt="Ροζ πιτζάμα σε κρεμάστρα"></div>
+    <div class="mid"><div>
+      <p class="up" style="color:var(--gold)">Κλέζερ · Εσώρουχα</p>
+      <h1 style="margin-top:18px">Το σωστό νούμερο <em>αλλάζει τη μέρα.</em></h1>
+      <p>Σουτιέν, πιτζάμες, ρόμπες και κάλτσες. Βρες το νούμερό σου με τη μεζούρα και δες μόνο ό,τι υπάρχει για σένα.</p>
+      <div class="row"><a class="btn btn-w" href="#mezoura">Βρες το νούμερό σου</a><a class="btn hb2" href="shop.html?col=new">Νέες αφίξεις</a></div>
+      <div class="cnt"><span><b>2,8K</b>μας ακολουθούν</span><span><b>70-85</b>A έως D</span><span><b>24/7</b>ανοιχτά online</span></div>
+    </div></div>
+    <div class="ph"><img src="img/k16.jpg" alt="Μπλε δαντέλα και τουλίπες"></div>
+  </section>
+  <div class="usp"><div><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span><b>Δωρεάν αποστολή</b>για αγορές άνω των 60 €</span></div><div><svg viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5M3 9.5 5 4h14l2 5.5"/><path d="M10 20v-5h4v5"/></svg><span><b>Διακριτική συσκευασία</b>δεν γράφει τι έχει μέσα</span></div><div><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span><b>Αλλαγή νουμέρου σε 14 ημέρες</b>στα σουτιέν και τις πιτζάμες</span></div><div><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg><span><b>Κάρτα, IRIS, αντικαταβολή</b>όπως σε βολεύει</span></div></div>
+  <section class="fnds" id="mezoura"><div class="wrap"><div class="sh" style="margin-bottom:26px"><div><p class="up">Η μεζούρα</p><h2 class="h2" style="margin-top:10px">Τράβα την δύο φορές.</h2></div><p>Κάτω από το στήθος και στο πιο γεμάτο σημείο. Το νούμερο βγαίνει μόνο του και το θυμόμαστε σε κάθε προϊόν.</p></div></div><div id="finder">
+<div><p class="lab" id="l1">Κάτω από το στήθος <b id="v1"></b></p><div class="tape" id="t1" role="slider" tabindex="0" aria-labelledby="l1"><div class="s"></div></div></div>
+<div class="res wrap"><svg viewBox="-170 -120 340 210" id="bra" aria-hidden="true"></svg><output class="num" id="num" aria-live="polite"></output><div class="sis"><div id="sis"></div><div id="fgo"></div></div></div>
+<div><p class="lab" id="l2">Στο πιο γεμάτο σημείο <b id="v2"></b></p><div class="tape" id="t2" role="slider" tabindex="0" aria-labelledby="l2"><div class="s"></div></div></div></div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><div><p class="up" style="color:var(--mute)">Μόλις ήρθαν</p><h2 class="h2" style=margin-top:10px>Νέες αφίξεις</h2></div><div class="rnav"><button type="button" data-rail="newIn" data-dir="-1" aria-label="Προηγούμενα">←</button><button type="button" data-rail="newIn" data-dir="1" aria-label="Επόμενα">→</button></div></div>
+    <div class="rail" id="newIn"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh"><div><p class="up" style="color:var(--mute)">Ψώνισε ανά διάθεση</p><h2 class="h2" style=margin-top:10px>Τι χρειάζεσαι σήμερα;</h2></div><p>Από το βαμβακερό που ξεχνάς ότι φοράς μέχρι τη ρόμπα του Σαββάτου.</p></div>
+    <div class="occ" id="occ"></div>
+  </div></section>
+  <section class="split">
+    <div class="ph"><img src="img/k03.jpg" alt="" loading="lazy"></div>
+    <div class="tx"><p class="up">Σατέν πιτζάμα με ρέλι</p><h2>Κρίμα να τη βλέπει<br>μόνο το μαξιλάρι.</h2><p>Πουκάμισο με πέτο και ίσιο παντελόνι. Σε νυχτερινό μπλε, λιλά, πούδρα και λευκό.</p><div class="mini"><a href="product.html?id=saten-pitzama"><div style="overflow:hidden;aspect-ratio:3/4"><img src="img/k04.jpg" alt="" loading="lazy"></div><span>Λιλά</span></a><a href="product.html?id=saten-pitzama"><div style="overflow:hidden;aspect-ratio:3/4"><img src="img/k06.jpg" alt="" loading="lazy"></div><span>Πούδρα</span></a><a href="product.html?id=pitzama-rige"><div style="overflow:hidden;aspect-ratio:3/4"><img src="img/k05.jpg" alt="" loading="lazy"></div><span>Ριγέ</span></a></div><div><a class="btn" href="shop.html?c=pitzames">Όλες οι πιτζάμες</a></div></div>
+  </section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><div><p class="up" style="color:var(--mute)">Από τα reels</p><h2 class="h2" style=margin-top:10px>Το είδες στο post;<br>Εδώ έχει και νούμερο.</h2></div><p>Πάτα και δες όλα τα κομμάτια του, με τιμές και διαθέσιμα μεγέθη.</p></div>
+    <div class="reels" id="reels"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2 class="h2">Ψώνισε ανά κατηγορία</h2><p class="up"><a href="shop.html">Όλα τα κομμάτια</a></p></div>
+    <div class="cats" id="cats"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2 class="h2">Τα πιο αγαπημένα</h2><p class="up"><a href="shop.html">Δες όλα</a></p></div>
+    <div class="grid" id="best"></div>
+  </div></section>
+  <section class="world"><div class="wrap">
+      <p class="up" style="color:var(--gold)">Διακριτικά, πάντα</p><h2 style="margin-top:12px">Ένα απλό κουτί.<br>Τα υπόλοιπα τα ξέρεις εσύ.</h2><p>Κάθε παραγγελία φεύγει σε ουδέτερη συσκευασία. Αν είναι δώρο, από μέσα έχει κορδέλα.</p>
+      <div class="fl"><span>Σουτιέν</span><span>Σλιπ</span><span>Πιτζάμες</span><span>Ρόμπες</span><span>Κάλτσες</span><span>Δώρα</span></div>
+  </div></section>
+  <section class="sec"><div class="wrap"><div class="sh"><div><p class="up" style="color:var(--mute)">Έτοιμα σετ</p><h2 class="h2" style="margin-top:10px">Πάνε μαζί</h2></div><p>Διάλεξε διάθεση και πάρε όλο το σετ με ένα κουμπί, για σένα ή για δώρο.</p></div><div class="win" id="win"></div></div></section>
+  <section class="sec" id="try"><div class="wrap"><div class="salon">
+      <div class="tx"><p class="up" style="color:var(--mute)">Κράτηση για δοκιμή</p><h2>Το είδες online; Δοκίμασέ το πρώτα.</h2><p>Διάλεξε κομμάτι και νούμερο και σου το κρατάμε 48 ώρες στο κατάστημα. Χωρίς προκαταβολή, χωρίς δέσμευση.</p>
+        <ul><li><span>Κράτηση</span><span>Δωρεάν</span></li><li><span>Σου το κρατάμε</span><span>48 ώρες</span></li><li><span>Επιβεβαίωση</span><span>Με SMS</span></li></ul>
+        <div><button class="btn" type="button" data-book>Κράτησε ένα κομμάτι</button></div></div>
+      <img src="img/k11.jpg" alt="" loading="lazy"><img src="img/k30.jpg" alt="" loading="lazy">
+  </div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sh"><div><p class="up" style="color:var(--mute)">@klezer_lingerie</p><h2 class="h2" style=margin-top:10px>Τα δικά σας post, εδώ</h2></div><p>Κάθε φωτογραφία από το Instagram σας οδηγεί κατευθείαν στο κομμάτι. Προς το παρόν βλέπεις ενδεικτικές.</p></div>
+    <div class="girls" id="girls"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap"><div class="stores im3" style="--n:3"><div class="stc"><p class="up" style="color:var(--gold)">Στο κατάστημα</p><h3>Η τελική απάντηση είναι στο δοκιμαστήριο.</h3><p>Κράτησε ό,τι είδες online, έλα να το δοκιμάσεις με την ησυχία σου και πάρε γνώμη για το νούμερο.</p><div class="row"><button class="btn btn-w" type="button" data-book>Κράτησε για δοκιμή</button><a class="btn hb2" target="_blank" rel="noopener" href="https://www.instagram.com/klezer_lingerie/">Instagram</a></div></div><img src="img/k19.jpg" alt="Μπραλέτ σε κρεμάστρα" loading="lazy"><img src="img/k40.jpg" alt="Κουτιά δώρου" loading="lazy"></div></div></section>
+  <section class="sec" id="seenS" hidden style="padding-top:0"><div class="wrap"><div class="sh"><h2 class="h2">Είδες πρόσφατα</h2></div><div class="rail" id="seen"></div></div></section>
 </main>
-<footer><span>Κλέζερ Εσώρουχα</span><a href="https://www.instagram.com/klezer_lingerie/" target="_blank" rel="noopener">Instagram</a></footer>
-<div class="card" id="card" hidden></div>
-<script>
-(()=>{
-const $=s=>document.querySelector(s),MIN=60,MAX=140,CUP=['AA','A','B','C','D','E','F','G'];
-let v=[76,93],size=null;
-const col=[['Μπορντό','#7a1f3d'],['Μαύρο','#1d1a20'],['Ιβουάρ','#f6eedd'],['Πετρόλ','#1f5f6b']];let ci=0;
-const kinds=[['Σουτιέν','ένα σουτιέν'],['Σλιπ','ένα σλιπ'],['Νυχτικό','ένα νυχτικό'],['Ολόσωμο','ένα ολόσωμο']];let pick=new Set([0]);
-function calc(a,b){const band=Math.round(a/5)*5,d=b-a,c=Math.floor((d-10)/2);return c<0||c>7||band<60||band>110?null:{band,c,t:band+CUP[c]}}
-const T=['#t1','#t2'].map($);
-T.forEach((el,k)=>{
-  const s=el.firstElementChild;for(let n=MIN+5;n<MAX;n+=5)s.insertAdjacentHTML('beforeend',`<i style="left:calc(var(--u)*${n-MIN})">${n}</i>`);
-  const lim=k?[70,136]:[61,112];el.setAttribute('aria-valuemin',lim[0]);el.setAttribute('aria-valuemax',lim[1]);
-  const set=n=>{v[k]=Math.max(lim[0],Math.min(lim[1],n));paint()};
-  let x0,v0,on=false;const u=()=>s.offsetWidth/80;
-  el.addEventListener('pointerdown',e=>{on=true;x0=e.clientX;v0=v[k];try{el.setPointerCapture(e.pointerId)}catch(_){}});
-  el.addEventListener('pointermove',e=>{if(on)set(v0-(e.clientX-x0)/u())});
-  const up=()=>{if(on){on=false;set(Math.round(v[k]))}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(d){e.preventDefault();set(Math.round(v[k])+d)}});
-});
-function bra(b,c){const r=40+c*5.5,w=Math.min(164,108+(b-60)*1.1),side=s=>{const X=n=>(s*n).toFixed(1),p=(a,y)=>X(a)+' '+y.toFixed(1);
-  const L=8+2*r*.94;return `<path class="l" d="M${p(8+1.15*r,-1.1*r)} C${p(8+1.1*r,-1.5*r)} ${p(8+.95*r,-1.8*r)} ${p(8+.9*r,-112)}"/><path class="g" d="M${p(L-6,-14)} L${p(Math.max(w,L+14),-6)} L${p(Math.max(w,L+14),16)} L${p(L-16,r*.62)}Z"/><path class="g" d="M${p(7,6)} C${p(8+.42*r,-.25*r)} ${p(8+.85*r,-.55*r)} ${p(8+1.15*r,-1.12*r)} C${p(8+1.5*r,-.75*r)} ${p(L,-.4*r)} ${p(L,.02*r)} C${p(L,.75*r)} ${p(8+1.4*r,r*.98)} ${p(8+.9*r,r*.94)} C${p(8+.4*r,r*.9)} ${p(7,.6*r)} ${p(7,6)}Z"/><path class="t" d="M${p(15,8)} C${p(8+.5*r,-.14*r)} ${p(8+.9*r,-.42*r)} ${p(8+1.17*r,-.92*r)}"/><path class="t" d="M${p(18,.38*r)} C${p(8+.8*r,.25*r)} ${p(8+1.4*r,.1*r)} ${p(L-7,-.02*r)}"/>`};return side(1)+side(-1)+'<path class="g" d="M-7 6h14v14h-14z"/>'}
-const DR=['', // the first drawing follows the size
- '<path class="g" d="M-92-40C-40-30 40-30 92-40L86-6C50 6 26 34 17 66H-17C-26 34-50 6-86-6Z"/><path class="t" d="M-86-30C-38-21 38-21 86-30M-14 58C-22 30-46 4-80-10M14 58C22 30 46 4 80-10"/>',
- '<path class="l" d="M-38-62L-32-96M38-62L32-96"/><path class="g" d="M-38-64C-26-44-10-38 0-28 10-38 26-44 38-64 46-50 48-36 46-24 50 14 60 50 68 84 24 94-24 94-68 84-60 50-50 14-46-24-48-36-46-50-38-64Z"/><path class="t" d="M-44-20C-20-12 20-12 44-20M-64 74C-22 84 22 84 64 74"/>',
- '<path class="l" d="M-34-62L-28-96M34-62L28-96"/><path class="g" d="M-34-64C-24-40-8-32 0-24 8-32 24-40 34-64 44-52 46-36 42-22 34 4 36 18 50 42 34 50 20 66 13 88H-13C-20 66-34 50-50 42-36 18-34 4-42-22-46-36-44-52-34-64Z"/><path class="t" d="M-39-16C-18-6 18-6 39-16M-10 80C-16 62-28 50-42 42M10 80C16 62 28 50 42 42"/>'];
-$('#kinds').innerHTML=kinds.map((k,i)=>`<button type="button" data-p="${i}"><svg viewBox="${i?'-110 -104 220 204':'-170 -120 340 210'}" aria-hidden="true">${DR[i]}</svg>${k[0]}</button>`).join('');
-$('#sw').innerHTML=col.map((c,i)=>`<button type="button" data-c="${i}" style="--k:${c[1]}"><i></i>${c[0]}</button>`).join('');
-$('#kinds').onclick=e=>{const b=e.target.closest('[data-p]');if(b){const i=+b.dataset.p;pick.has(i)?pick.delete(i):pick.add(i);paint()}};
-$('#sw').onclick=e=>{const b=e.target.closest('[data-c]');if(b){ci=+b.dataset.c;paint()}};
-function paint(){
-  T.forEach((el,k)=>{el.firstElementChild.style.transform=`translateX(calc(var(--u)*${(MIN-v[k]).toFixed(3)}))`;const r=Math.round(v[k]);el.setAttribute('aria-valuenow',r);el.setAttribute('aria-valuetext',r+' εκατοστά');$('#v'+(k+1)).textContent=r+' εκ.'});
-  size=calc(Math.round(v[0]),Math.round(v[1]));const n=$('#num'),z=size?size.t:'νούμερό σου';
-  n.classList.toggle('no',!size);const txt=size?size.t:'Έλα να το μετρήσουμε μαζί.';if(n.textContent!==txt)n.textContent=txt;
-  const art=size?bra(size.band,size.c):bra(75,2);$('#bra').innerHTML=art;$('#kinds svg').innerHTML=art;
-  $('#sis').innerHTML=!size?'<p>Αυτά τα δύο νούμερα δεν ταιριάζουν στον συνηθισμένο πίνακα.</p>':`<p>Στη Γαλλία λέγεται ${size.band+15}${CUP[size.c]}.</p>`+(size.c>0?`<p>Θέλεις πιο άνετη πλάτη; Δοκίμασε <b>${size.band+5}${CUP[size.c-1]}</b>.</p>`:'')+(size.c<7&&size.band>60?`<p>Θέλεις πιο σταθερή; Δοκίμασε <b>${size.band-5}${CUP[size.c+1]}</b>.</p>`:'');
-  document.querySelectorAll('[data-z]').forEach(e=>e.textContent=z);document.documentElement.style.setProperty('--c',col[ci][1]);
-  document.querySelectorAll('[data-c]').forEach((b,i)=>b.setAttribute('aria-pressed',i===ci));document.querySelectorAll('[data-p]').forEach((b,i)=>b.setAttribute('aria-pressed',pick.has(i)));
-  const p=[...pick].sort().map(i=>kinds[i][1]),l=p.length>1?p.slice(0,-1).join(', ')+' και '+p[p.length-1]:p[0];
-  $('#want').textContent=l?`Ψάχνω ${l} σε ${col[ci][0].toLowerCase()}${size?', νούμερο '+size.t:''}.`:'Διάλεξε τι ψάχνεις.'}
-$('#ask').onsubmit=e=>{e.preventDefault();$('#askst').textContent=pick.size?'Σε ευχαριστούμε, '+new FormData(e.target).get('name')+'. Αυτό είναι δείγμα, οπότε δεν στάλθηκε τίποτα. Στο κανονικό site το μαγαζί λαμβάνει αμέσως το νούμερο, το χρώμα και το κινητό.':'Διάλεξε πρώτα τι ψάχνεις.'};
-$('#gf').onsubmit=async e=>{e.preventDefault();const s=$('#gst');if(!size){s.textContent='Βρες πρώτα το νούμερό σου με τη μεζούρα.';return}
-  const w=String(new FormData(e.target).get('who')||'').trim(),url=location.href.split('#')[0]+'#doro='+[size.t,ci,encodeURIComponent(w)].join('~');
-  s.textContent='';const a=document.createElement('a');a.href=url;a.textContent='Δες πώς θα το δει';a.target='_blank';a.rel='noopener';
-  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(_){}
-  s.append(ok?'Το link αντιγράφηκε, στείλ’ το όπου θέλεις. ':'Το link είναι έτοιμο. ',a)};
-function card(){const m=location.hash.match(/^#doro=(\d{2,3})(AA|[A-G])~(\d)~(.*)$/),c=$('#card');if(!m||!col[+m[3]]){c.hidden=true;return}
-  let w='';try{w=decodeURIComponent(m[4]).slice(0,18)}catch(_){}
-  ci=+m[3];c.hidden=false;c.innerHTML='<p></p><div class="num"></div><p></p><button type="button" class="btn">Διάλεξε το δώρο</button>';const q=c.children;
-  q[0].textContent=(w?'Εμπιστευτικά, από '+w+':':'Εμπιστευτικά:');q[1].textContent=m[1]+m[2];q[2].textContent='Σε '+col[ci][0].toLowerCase()+'. Τώρα δεν έχεις δικαιολογία να πάρεις κάλτσες.';
-  const band=+m[1],cu=CUP.indexOf(m[2]);v=[band,band+11+cu*2];paint();
-  q[3].onclick=()=>{c.hidden=true;history.replaceState(null,'',location.pathname);$('.look').scrollIntoView()}}
-addEventListener('hashchange',card);paint();card();
-})();
-</script>
-</body></html>
+<script src="kz.js"></script>
+</body>
+</html>
