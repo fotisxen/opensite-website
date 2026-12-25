@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Δωροκάρτα · Έκφραση</title>
+<meta name="description" content="Βάλε στήθος και μέση και δες μόνο τα ρούχα που σου κάνουν. Τρία καταστήματα και αποστολή σε όλη την Ελλάδα.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4e1ea'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%233d3d40'%3EES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ek.css">
+</head>
+<body data-page="gift">
+<main><div class="wrap">
+  <div class="phead" style="border:0;padding-bottom:0"><p class="crumb"><a href="demo.html">Αρχική</a> / Δωροκάρτα</p></div>
+  <section class="gc">
+    <div style="position:sticky;top:calc(var(--hh) + 30px)">
+      <div class="gcard" id="gcard"><div class="lg"><b>ES</b><p class="up" style="font-size:9.5px;letter-spacing:.4em;margin-top:8px">gift card</p></div><p class="msg" id="gmsg"></p><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><span class="to" id="gto"></span><span class="am" id="gam"></span></div></div>
+      <p class="small" style="margin-top:22px">Ισχύει 12 μήνες, online και στο κατάστημα. Αν η αγορά κοστίζει λιγότερο, το υπόλοιπο μένει στην κάρτα.</p>
+    </div>
+    <div>
+      <h1 class="h2">Δεν ξέρεις τα μέτρα της;<br>Καλύτερα μη ρωτήσεις.</h1>
+      <p style="color:var(--ink2);margin:16px 0 8px;max-width:480px">Η δωροκάρτα φτάνει με email τη μέρα που θα διαλέξεις, με το μήνυμά σου. Ή την παραλαμβάνεις τυπωμένη από το κατάστημα.</p>
+      <p class="stepn">Ποσό</p>
+      <div class="amts" id="amts"><button type="button" data-amt="30">30 €</button><button type="button" data-amt="50">50 €</button><button type="button" data-amt="80">80 €</button><button type="button" data-amt="100">100 €</button><button type="button" data-amt="150">150 €</button></div>
+      <label class="field" style="margin-top:10px;max-width:220px"><span>Ή άλλο ποσό (10-500 €)</span><input id="gcust" type="number" min="10" max="500" inputmode="numeric"></label>
+      <p class="stepn">Σχέδιο</p>
+      <div class="dsg" id="dsg"><button type="button" data-dsg="p" style="background:var(--gc)" aria-label="Χρωματιστό"></button><button type="button" data-dsg="k" style="background:var(--ink)" aria-label="Μαύρο"></button><button type="button" data-dsg="w" style="background:#fff" aria-label="Λευκό"></button></div>
+      <p class="stepn">Για ποια είναι</p>
+      <div class="two"><label class="field"><span>Όνομα παραλήπτριας</span><input id="gtoi" maxlength="30"></label><label class="field"><span>Από</span><input id="gfromi" maxlength="30"></label></div>
+      <label class="field"><span>Email παραλήπτριας</span><input id="gmail" type="email"></label>
+      <div class="two"><label class="field"><span>Μήνυμα (έως 90 χαρακτήρες)</span><input id="gmsgi" maxlength="90" placeholder="Χρόνια πολλά!"></label><label class="field"><span>Πότε να σταλεί</span><input type="date" id="gdate"></label></div>
+      <p class="err" id="gerr"></p>
+      <button class="btn" style="width:100%" id="gadd" type="button">Προσθήκη στο καλάθι</button>
+    </div>
+  </section>
+</div></main>
+<script src="ek.js"></script>
+</body>
+</html>
