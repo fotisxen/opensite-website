@@ -13,6 +13,7 @@ export const DEMOS: Demo[] = [
   { slug: "like-ice", name: "Like Ice", kind: "Παγοδρόμιο, café & bar, Θέρμη — πάγος που χαράζεις με το δάχτυλο, online εισιτήρια", created: "2026-12-24", instagram: "https://www.instagram.com/likeiceskg/" },
   { slug: "as-clinics", name: "AS Plastic & Derma Clinics", kind: "Πλαστική χειρουργική & laser, 7 κλινικές", created: "2026-12-24", instagram: "https://www.instagram.com/as_plastic_derma_clinic_laser/" },
   { slug: "dr-zafeiriou", name: "Dr. Zafeiriou", kind: "Ιατρική αισθητική, Θεσσαλονίκη", created: "2026-12-24", instagram: "https://www.instagram.com/zafeiriou.zafeiroula/" },
+  { slug: "iris-kastoria", name: "Iris Boutique", kind: "E-shop γυναικείων, Καστοριά", created: "2026-12-26", instagram: "https://www.instagram.com/irisboutique_kastoria/" },
   { slug: "ekfrasi-stores", name: "Έκφραση", kind: "E-shop γυναικείων, Αιγάλεω", created: "2026-12-25", instagram: "https://www.instagram.com/ekfrasi_stores_/" },
   { slug: "atelie-serres", name: "ΑΤΕΛΙΕ", kind: "E-shop γυναικείων, Σέρρες", created: "2026-12-25", instagram: "https://www.instagram.com/atelie.serres/" },
   { slug: "fms-volos", name: "FMS", kind: "E-shop μεγάλων μεγεθών, Βόλος", created: "2026-12-25", instagram: "https://www.instagram.com/fmsvolos/" },
