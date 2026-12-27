@@ -1299,7 +1299,7 @@ function generate(){
 function roundRect(c,x1,y1,w,h,r){c.beginPath();c.moveTo(x1+r,y1);c.arcTo(x1+w,y1,x1+w,y1+h,r);
   c.arcTo(x1+w,y1+h,x1,y1+h,r);c.arcTo(x1,y1+h,x1,y1,r);c.arcTo(x1,y1,x1+w,y1,r);c.closePath()}
 function caption(c,p,inst){
-  const H={ad:`🔑 ${c.make} ${c.model} — ${c.year}\n\n${num(c.km)} χλμ, ${c.fuel.toLowerCase()}, ${c.gear.toLowerCase()}. Πλήρες service book και έλεγχος 120 σημείων πριν μπει στο στοκ.\n\n💰 ${eur(c.price)} — ή από ${Math.round(c.price/84)} €/μήνα\n📍 Μοναστηρίου 142, Θεσσαλονίκη\n\nΣτείλε μήνυμα για δοκιμαστική οδήγηση.`,
+  const H={ad:`🔑 ${c.make} ${c.model} — ${c.year}\n\n${num(c.km)} χλμ, ${c.fuel.toLowerCase()}, ${c.gear.toLowerCase()}. Πλήρες service book και έλεγχος 120 σημείων πριν μπει στο στοκ.\n\n💰 ${eur(c.price)} — ή από ${Math.round(c.price/84)} €/μήνα\n📍 Θεσσαλονίκη\n\nΣτείλε μήνυμα για δοκιμαστική οδήγηση.`,
    organic:`Μόλις μπήκε στην έκθεση: ${c.make} ${c.model} του ${c.year}.\n\nΜε ${num(c.km)} χλμ και ${c.gear.toLowerCase()} κιβώτιο — από αυτά που φεύγουν γρήγορα. Έλα να το δεις από κοντά.\n\n${eur(c.price)}`,
    offer:`⚡ ΕΙΔΙΚΗ ΤΙΜΗ ΔΕΚΕΜΒΡΙΟΥ\n\n${c.make} ${c.model} · ${c.year} · ${num(c.km)} χλμ\n\nΑπό ${eur(Math.round(c.price*1.06))} ➜ ${eur(c.price)}\n\nΙσχύει μέχρι τέλος μήνα ή μέχρι εξαντλήσεως. Δεχόμαστε ανταλλαγή.`,
    arrival:`✨ ΝΕΑ ΑΦΙΞΗ\n\n${c.make} ${c.model} ${c.year}\n${num(c.km)} χλμ · ${c.fuel} · ${c.hp||''} ${c.gear}\n\nΕλεγμένο, με εγγύηση 12 μηνών. ${eur(c.price)}\n\nΡώτησέ μας ό,τι θες στα σχόλια 👇`,

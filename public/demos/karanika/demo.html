@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αφοί Καρανίκα — Μεταχειρισμένα Αυτοκίνητα Θεσσαλονίκη</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0e1420;--ink2:#3b465c;--mute:#7c889e;--line:#e4e9f1;--bg:#fff;--soft:#f5f7fb;
+  --brand:#0f2d52;--brand2:#1b4e8f;--acc:#ff6a2b;--ok:#0f9d58;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---- DEMO BAR ---- */
+.demobar{background:#0e1420;color:#cfe0f5;font-size:12px;padding:8px 0;text-align:center}
+.demobar b{color:var(--acc)}
+.demobar a{color:#8fb9ee;text-decoration:underline;cursor:pointer}
+
+/* ---- HEADER ---- */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand .mk{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--brand2),var(--brand));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.brand b{font-size:16.5px;font-weight:700;letter-spacing:-.4px;display:block;line-height:1.15}
+.brand span{font-size:11px;color:var(--mute);letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+.menu{display:flex;gap:28px}
+.menu a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;transition:.13s}
+.menu a:hover{color:var(--brand2)}
+.hcta{display:flex;align-items:center;gap:13px}
+.tel{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14.5px;color:var(--brand);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;
+  color:var(--ink2);padding:10px 18px;border-radius:9px;font-size:14px;font-weight:650;cursor:pointer;
+  font-family:inherit;transition:.14s;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#c4cede;background:var(--soft)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.p:hover{background:#eb5a1c;border-color:#eb5a1c;transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,106,43,.3)}
+.btn.d{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.d:hover{background:#163c6e;border-color:#163c6e}
+.btn.lg{padding:14px 26px;font-size:15px}
+.burger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink)}
+
+/* ---- HERO ---- */
+.hero{background:linear-gradient(145deg,#0f2d52 0%,#17406f 55%,#1b4e8f 100%);color:#fff;padding:62px 0 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,43,.22),transparent 68%)}
+.hcon{position:relative;z-index:2;max-width:620px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:43px;line-height:1.1;letter-spacing:-1.6px;font-weight:750;margin-bottom:15px}
+.hero h1 em{font-style:normal;color:#ffb48c}
+.hero p{font-size:16.5px;color:#c6d8ee;max-width:490px;margin-bottom:26px}
+.htrust{display:flex;gap:28px;margin-top:34px;padding-bottom:40px}
+.htrust div b{display:block;font-size:24px;font-weight:750;letter-spacing:-.8px}
+.htrust div span{font-size:12.5px;color:#9fbce0}
+
+/* ---- SEARCH BAR ---- */
+.sbar{background:#fff;border-radius:14px;box-shadow:0 12px 34px rgba(14,20,32,.16);padding:16px;
+  display:grid;grid-template-columns:repeat(4,1fr) auto;gap:11px;position:relative;z-index:3;margin-top:-34px}
+.fg label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin-bottom:5px}
+.fg select,.fg input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  font-size:14px;font-family:inherit;background:#fff;color:var(--ink);outline:none;transition:.13s}
+.fg select:focus,.fg input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(27,78,143,.1)}
+.sbar .btn{align-self:flex-end;height:38px}
+
+/* ---- SECTIONS ---- */
+section{padding:58px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.sh h2{font-size:28px;letter-spacing:-1px;font-weight:720}
+.sh p{color:var(--mute);font-size:14.5px;margin-top:5px}
+.kick{font-size:11.5px;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;color:var(--acc);margin-bottom:7px}
+
+/* ---- GRID ---- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vc{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;cursor:pointer;
+  transition:.18s;display:flex;flex-direction:column}
+.vc:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(14,20,32,.11);border-color:#d3dcea}
+.vimg{height:168px;background:linear-gradient(135deg,#e9eef7,#d5dfee);display:grid;place-items:center;
+  font-size:50px;position:relative;border-bottom:1px solid var(--line)}
+.tag{position:absolute;top:11px;left:11px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:750;
+  padding:4px 9px;border-radius:5px;letter-spacing:.4px}
+.tag.n{background:var(--ok)}
+.fav{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;font-size:14px;border:none;cursor:pointer;transition:.13s}
+.fav:hover{transform:scale(1.12)}
+.vb{padding:15px 16px;flex:1;display:flex;flex-direction:column}
+.vb h3{font-size:15.5px;font-weight:680;letter-spacing:-.3px;margin-bottom:3px}
+.vb .sb{font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.spx{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.spx span{background:var(--soft);border:1px solid #e8edf5;border-radius:6px;padding:4px 8px;font-size:11.5px;color:var(--ink2);font-weight:600}
+.vf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid #eef1f7}
+.pr{font-size:21px;font-weight:760;letter-spacing:-.8px;color:var(--brand)}
+.pr small{font-size:11.5px;font-weight:600;color:var(--mute);display:block;letter-spacing:0;margin-top:1px}
+.vf .go{font-size:13px;font-weight:680;color:var(--acc)}
+
+/* ---- WHY ---- */
+.why{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:21px}
+.wi .ic{width:40px;height:40px;border-radius:10px;background:#eaf1fb;display:grid;place-items:center;font-size:18px;margin-bottom:13px}
+.wi b{display:block;font-size:14.5px;margin-bottom:5px;font-weight:680}
+.wi p{font-size:13px;color:var(--mute);line-height:1.6}
+
+/* ---- CTA ---- */
+.cta{background:linear-gradient(135deg,#0f2d52,#1b4e8f);color:#fff;border-radius:16px;padding:40px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+.cta h2{font-size:26px;letter-spacing:-.9px;margin-bottom:9px;font-weight:720}
+.cta p{color:#c6d8ee;font-size:14.5px}
+.form{background:#fff;border-radius:12px;padding:20px}
+.form h4{font-size:15px;color:var(--ink);margin-bottom:14px;font-weight:680}
+.form .fg{margin-bottom:11px}
+.form label{color:var(--ink2)}
+.form .btn{width:100%}
+.fine{font-size:11px;color:var(--mute);margin-top:9px;line-height:1.5}
+
+/* ---- FOOTER ---- */
+footer{background:#0e1420;color:#8fa2bd;padding:44px 0 26px;font-size:13.5px}
+.fg4{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px;margin-bottom:30px}
+footer b{color:#fff;display:block;margin-bottom:11px;font-size:14px}
+footer a{color:#8fa2bd;text-decoration:none;display:block;margin-bottom:7px}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid #1e2838;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
+
+/* ---- MODAL ---- */
+.ov{position:fixed;inset:0;background:rgba(14,20,32,.58);backdrop-filter:blur(3px);z-index:120;display:none;
+  align-items:flex-start;justify-content:center;padding:34px 18px;overflow-y:auto}
+.ov.on{display:flex}
+.md{background:#fff;border-radius:15px;width:100%;max-width:800px;overflow:hidden;animation:u .22s ease;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+@keyframes u{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mhero{height:230px;background:linear-gradient(135deg,#e9eef7,#cfdcee);display:grid;place-items:center;font-size:78px;position:relative}
+.mx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);
+  border:none;font-size:19px;cursor:pointer;color:var(--ink2)}
+.mbody{padding:24px}
+.mtop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap}
+.mtop h2{font-size:24px;letter-spacing:-.9px;font-weight:720}
+.mtop .sub{color:var(--mute);font-size:13.5px;margin-top:3px}
+.mtop .pr{font-size:28px;text-align:right}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}
+.sp{background:var(--soft);border:1px solid #e8edf5;border-radius:9px;padding:12px;text-align:center}
+.sp span{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;font-weight:700;display:block;margin-bottom:4px}
+.sp b{font-size:14.5px;font-weight:700}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.eqp{list-style:none;font-size:13.5px;color:var(--ink2)}
+.eqp li{padding:5px 0 5px 20px;position:relative}
+.eqp li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.mbox{border:1px solid var(--line);border-radius:11px;padding:16px;background:var(--soft)}
+.mbox h4{font-size:14px;margin-bottom:11px;font-weight:680}
+
+/* ---- TOAST ---- */
+.ts{position:fixed;bottom:20px;right:20px;z-index:200;display:flex;flex-direction:column;gap:9px}
+.t{background:#0e1420;color:#fff;padding:13px 16px;border-radius:11px;font-size:13.5px;max-width:350px;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);display:flex;gap:11px;animation:ti .22s ease}
+@keyframes ti{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.t b{display:block;margin-bottom:2px}
+.t span{color:#9fb4d0;font-size:12px;line-height:1.5}
+
+.hide{display:none!important}
+@media(max-width:900px){
+  .grid,.wgrid,.fg4{grid-template-columns:1fr 1fr}
+  .sbar{grid-template-columns:1fr 1fr}
+  .menu,.tel{display:none}.burger{display:block}
+  .hero h1{font-size:32px}.cta{grid-template-columns:1fr;padding:26px}
+  .mcols,.specs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.grid,.wgrid,.fg4,.sbar{grid-template-columns:1fr}.htrust{flex-wrap:wrap;gap:18px}}
+/* mobile menu */
+@media(max-width:900px){
+  header .nav{position:relative}
+  .menu.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px 20px 14px;border-bottom:1px solid #e3e8f0;box-shadow:0 14px 28px rgba(14,20,32,.12);z-index:40}
+  .menu.open a{padding:13px 4px;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <b>DEMO</b> &nbsp;·&nbsp; Δοκίμασε: <a onclick="simulate('google')">ήρθα από Google Ads</a> ·
+  <a onclick="simulate('meta')">από Meta Ads</a> · <a onclick="simulate('cargr')">από car.gr</a>
+  &nbsp;→&nbsp; μετά στείλε τη φόρμα και δες το lead με την πηγή του
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><div class="mk">ΑΚ</div>
+      <div><b>Αφοί Καρανίκα</b><span>Μεταχειρισμένα · Θεσσαλονίκη</span></div></a>
+    <nav class="menu">
+      <a href="#stock">Αυτοκίνητα</a><a href="#why">Γιατί εμάς</a>
+      <a href="#contact">Επικοινωνία</a><a onclick="toast('🔎','Αναζήτηση οχήματος','Φόρμα όπου ο πελάτης ζητά μοντέλο που δεν έχεις — μπαίνει κι αυτή ως lead.')">Ψάχνω κάτι συγκεκριμένο</a>
+    </nav>
+    <div class="hcta">
+      <a class="tel" href="#" onclick="callTrack(event)">☎ 2310 ** ****</a>
+      <a class="btn p" href="#contact">Ραντεβού</a>
+      <button class="burger" aria-label="Μενού" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hcon">
+      <span class="pill">✓ Ελεγμένα οχήματα με ιστορικό service</span>
+      <h1>Το επόμενό σου αυτοκίνητο, <em>χωρίς εκπλήξεις</em>.</h1>
+      <p>Κάθε όχημα περνάει έλεγχο 120 σημείων, με πλήρες ιστορικό και εγγύηση. Δοκιμή χωρίς δέσμευση.</p>
+      <div style="display:flex;gap:11px;flex-wrap:wrap">
+        <a class="btn p lg" href="#stock">Δες τα αυτοκίνητα</a>
+        <a class="btn lg" href="#contact" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff">Κλείσε test drive</a>
+      </div>
+      <div class="htrust">
+        <div><b>8</b><span>οχήματα σε στοκ</span></div>
+        <div><b>120</b><span>σημεία ελέγχου</span></div>
+        <div><b>12 μήνες</b><span>εγγύηση</span></div>
+        <div><b>έως 84</b><span>δόσεις</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="wrap">
+  <div class="sbar">
+    <div class="fg"><label>Μάρκα</label><select id="fMake"><option value="">Όλες</option></select></div>
+    <div class="fg"><label>Καύσιμο</label><select id="fFuel"><option value="">Όλα</option></select></div>
+    <div class="fg"><label>Μέχρι τιμή</label><select id="fPrice">
+      <option value="">Χωρίς όριο</option><option value="15000">15.000 €</option>
+      <option value="20000">20.000 €</option><option value="25000">25.000 €</option><option value="30000">30.000 €</option></select></div>
+    <div class="fg"><label>Από έτος</label><select id="fYear">
+      <option value="">Όλα</option><option value="2019">2019+</option><option value="2021">2021+</option><option value="2022">2022+</option></select></div>
+    <button class="btn d" onclick="document.getElementById('stock').scrollIntoView()">Αναζήτηση</button>
+  </div>
+</div>
+
+<!-- STOCK -->
+<section id="stock">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="kick">Διαθέσιμο στοκ</div><h2>Τα αυτοκίνητά μας</h2>
+        <p id="cnt">Ενημερώνεται αυτόματα — ίδια δεδομένα με το car.gr</p></div>
+      <div style="display:flex;gap:9px;align-items:center">
+        <select class="btn" id="sort" style="padding:9px 13px">
+          <option value="new">Νεότερα πρώτα</option><option value="pl">Τιμή: χαμηλή → υψηλή</option>
+          <option value="ph">Τιμή: υψηλή → χαμηλή</option><option value="km">Λιγότερα χλμ</option></select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sh"><div><div class="kick">Γιατί εμάς</div><h2>Αγοράζεις με σιγουριά</h2></div></div>
+    <div class="wgrid">
+      <div class="wi"><div class="ic">🔍</div><b>Έλεγχος 120 σημείων</b><p>Μηχανικός έλεγχος πριν μπει στο στοκ. Σου δίνουμε γραπτώς το πόρισμα.</p></div>
+      <div class="wi"><div class="ic">📋</div><b>Πλήρες ιστορικό</b><p>Service book, χιλιόμετρα επαληθευμένα, έλεγχος για τρακαρίσματα.</p></div>
+      <div class="wi"><div class="ic">🛡️</div><b>Εγγύηση 12 μηνών</b><p>Κάλυψη κινητήρα και κιβωτίου, με δυνατότητα επέκτασης.</p></div>
+      <div class="wi"><div class="ic">💳</div><b>Χρηματοδότηση</b><p>Έγκριση σε 24 ώρες, έως 84 δόσεις. Δεχόμαστε και ανταλλαγή.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <div class="kick" style="color:#ffb48c">Επικοινωνία</div>
+        <h2>Κλείσε δοκιμαστική οδήγηση</h2>
+        <p>Στείλε τα στοιχεία σου και σε καλούμε εντός 2 ωρών. Χωρίς καμία δέσμευση.</p>
+        <div style="margin-top:22px;font-size:14px;color:#c6d8ee;line-height:2">
+          📍 Θεσσαλονίκη<br>
+          ☎ 2310 ** ****<br>
+          🕐 Δευ–Παρ 09:00–20:00 · Σάβ 10:00–15:00
+        </div>
+      </div>
+      <form class="form" onsubmit="submitLead(event)">
+        <h4>Φόρμα ενδιαφέροντος</h4>
+        <div class="fg"><label>Ονοματεπώνυμο</label><input id="cName" placeholder="π.χ. Γιώργος Παπαδόπουλος" required></div>
+        <div class="fg"><label>Τηλέφωνο</label><input id="cPhone" placeholder="69x xxx xxxx" required></div>
+        <div class="fg"><label>Με ενδιαφέρει</label><select id="cCar"></select></div>
+        <button class="btn p" type="submit">Στείλε το αίτημα</button>
+        <p class="fine">Η πηγή σου καταγράφεται αυτόματα ως
+          <b id="srcLabel" style="color:var(--acc)">Απευθείας</b> και περνάει στο CRM μαζί με το lead.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg4">
+      <div>
+        <b>Αφοί Καρανίκα</b>
+        <p style="line-height:1.7">Μεταχειρισμένα αυτοκίνητα με έλεγχο και εγγύηση, από το 1998 στη Θεσσαλονίκη.</p>
+        <div style="margin-top:14px;display:flex;gap:9px">
+          <a onclick="toast('📘','Facebook','Στο πραγματικό site με UTM tracking στα links.')" style="display:inline">Facebook</a> ·
+          <a onclick="toast('📷','Instagram','Το ίδιο.')" style="display:inline">Instagram</a> ·
+          <a onclick="toast('🚗','car.gr','Σύνδεση με τη σελίδα εμπόρου.')" style="display:inline">car.gr</a>
+        </div>
+      </div>
+      <div><b>Πλοήγηση</b><a href="#stock">Αυτοκίνητα</a><a href="#why">Γιατί εμάς</a><a href="#contact">Επικοινωνία</a></div>
+      <div><b>Υπηρεσίες</b><a onclick="toast('💰','Αγορά','Φόρμα εκτίμησης — κι αυτή lead.')">Αγοράζουμε το δικό σου</a>
+        <a onclick="toast('💳','Χρηματοδότηση','Αίτηση δανείου online.')">Χρηματοδότηση</a>
+        <a onclick="toast('🔄','Ανταλλαγή','Trade-in.')">Ανταλλαγή</a></div>
+      <div><b>Επικοινωνία</b><a>Θεσσαλονίκη</a><a>2310 ** ****</a></div>
+    </div>
+    <div class="fbot"><span>© 2026 Αφοί Καρανίκα — Demo από OpenSite</span><span>Όροι χρήσης · Απόρρητο</span></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="ov" id="ov"><div class="md">
+  <div class="mhero"><span id="mIc">🚗</span><button class="mx" onclick="closeM()">×</button></div>
+  <div class="mbody">
+    <div class="mtop">
+      <div><h2 id="mName"></h2><div class="sub" id="mSub"></div></div>
+      <div class="pr" id="mPrice"></div>
+    </div>
+    <div class="specs" id="mSpecs"></div>
+    <div class="mcols">
+      <div><h4 style="font-size:14px;margin-bottom:10px;font-weight:680">Βασικός εξοπλισμός</h4>
+        <ul class="eqp" id="mEq"></ul></div>
+      <div class="mbox">
+        <h4>Ενδιαφέρεσαι;</h4>
+        <button class="btn p" style="width:100%;margin-bottom:9px" onclick="fromCar()">Κλείσε test drive</button>
+        <button class="btn" style="width:100%;margin-bottom:12px" onclick="callTrack(event)">☎ Κάλεσέ μας</button>
+        <p style="font-size:11.5px;color:var(--mute);line-height:1.6">Κάθε κλικ εδώ καταγράφεται στο CRM
+          μαζί με το όχημα και την πηγή από την οποία ήρθες.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="ts" id="ts"></div>
+
+<script>
+/* ---- same inventory as the admin panel ---- */
+const cars=[
+ {id:'VH-1012',make:'Audi',model:'A3 Sportback 30 TFSI',year:2023,km:11200,fuel:'Βενζίνη',gear:'Αυτόματο',cc:1498,hp:110,price:29900,ic:'🏎️',tag:'Νέα άφιξη',
+  eq:['Virtual Cockpit','Navi MMI','Κάμερα οπισθοπορείας','Cruise control','LED φώτα','Apple CarPlay']},
+ {id:'VH-1019',make:'Fiat',model:'500 1.0 Hybrid',year:2022,km:19800,fuel:'Υβριδικό',gear:'Χειροκίνητο',cc:999,hp:70,price:12700,ic:'🚘',tag:'',
+  eq:['Οθόνη αφής 7"','Κλιματισμός','Αισθητήρες παρκαρίσματος','Bluetooth','Start/Stop']},
+ {id:'VH-1024',make:'Mercedes-Benz',model:'A180d AMG Line',year:2020,km:71400,fuel:'Πετρέλαιο',gear:'Αυτόματο',cc:1461,hp:116,price:26500,ic:'🚙',tag:'',
+  eq:['AMG πακέτο','MBUX','Δερμάτινα','Ηλεκτρικά καθίσματα','Keyless Go','Ambient lighting']},
+ {id:'VH-1029',make:'Opel',model:'Corsa 1.2 Edition',year:2021,km:41700,fuel:'Βενζίνη',gear:'Χειροκίνητο',cc:1199,hp:75,price:13900,ic:'🚗',tag:'',
+  eq:['Οθόνη 7"','Κλιματισμός','Cruise control','Αισθητήρες','DAB radio']},
+ {id:'VH-1033',make:'BMW',model:'320d xDrive Touring',year:2019,km:94200,fuel:'Πετρέλαιο',gear:'Αυτόματο',cc:1995,hp:190,price:24900,ic:'🏎️',tag:'',
+  eq:['xDrive 4x4','Navi Professional','Δερμάτινα','Ηλεκτρική πόρτα','Head-up display','Harman Kardon']},
+ {id:'VH-1035',make:'Peugeot',model:'208 1.2 PureTech',year:2022,km:28900,fuel:'Βενζίνη',gear:'Αυτόματο',cc:1199,hp:100,price:16400,ic:'🚘',tag:'Προσφορά',
+  eq:['3D i-Cockpit','Κάμερα','Lane assist','Climate control','Mirror Screen']},
+ {id:'VH-1038',make:'Toyota',model:'C-HR 1.8 Hybrid',year:2020,km:62300,fuel:'Υβριδικό',gear:'Αυτόματο',cc:1798,hp:122,price:21500,ic:'🚗',tag:'',
+  eq:['Toyota Safety Sense','Κάμερα 360°','Δερμάτινα','JBL ηχοσύστημα','Keyless','Ζάντες 18"']},
+ {id:'VH-1041',make:'Volkswagen',model:'Golf 1.5 TSI Life',year:2021,km:48500,fuel:'Βενζίνη',gear:'Χειροκίνητο',cc:1498,hp:130,price:19800,ic:'🚙',tag:'',
+  eq:['Digital Cockpit','Discover Media','ACC','App-Connect','LED Matrix','Ζάντες 17"']}
+];
+const SRCN={google:['Google Ads','Search · "μεταχειρισμένα αυτοκίνητα θεσσαλονίκη"'],
+  meta:['Meta Ads','Instagram · Carousel Δεκεμβρίου'],cargr:['car.gr','Αγγελία εμπόρου'],
+  organic:['Organic Search',''],direct:['Απευθείας','']};
+let src='direct', current=null;
+const E=i=>document.getElementById(i), eur=n=>new Intl.NumberFormat('el-GR').format(n)+' €',
+      num=n=>new Intl.NumberFormat('el-GR').format(n);
+
+function simulate(s){
+  src=s; E('srcLabel').textContent=SRCN[s][0];
+  history.replaceState({},'','?utm_source='+s+'&utm_medium=cpc&utm_campaign=dec_stock');
+  toast('🎯','Πηγή καταγράφηκε','utm_source='+s+' → αποθηκεύτηκε σε cookie. Κάθε lead από εδώ χρεώνεται στο '+SRCN[s][0]+'.');
+}
+function render(){
+  const m=E('fMake').value,f=E('fFuel').value,p=+E('fPrice').value||1e9,y=+E('fYear').value||0;
+  let l=cars.filter(c=>(!m||c.make===m)&&(!f||c.fuel===f)&&c.price<=p&&c.year>=y);
+  const s=E('sort').value;
+  l.sort((a,b)=>s==='pl'?a.price-b.price:s==='ph'?b.price-a.price:s==='km'?a.km-b.km:b.year-a.year);
+  E('grid').innerHTML=l.length?l.map(c=>`
+    <article class="vc" onclick="openM('${c.id}')">
+      <div class="vimg">${c.ic}
+        ${c.tag?`<span class="tag ${c.tag==='Νέα άφιξη'?'n':''}">${c.tag}</span>`:''}
+        <button class="fav" onclick="event.stopPropagation();fav(this,'${c.make} ${c.model}')">♡</button></div>
+      <div class="vb">
+        <h3>${c.make} ${c.model}</h3>
+        <div class="sb">${c.year} · ${num(c.km)} χλμ · ${c.gear}</div>
+        <div class="spx"><span>${c.fuel}</span><span>${c.cc} cc</span><span>${c.hp} hp</span></div>
+        <div class="vf"><div class="pr">${eur(c.price)}<small>ή από ${Math.round(c.price/84)} €/μήνα</small></div>
+          <span class="go">Δες →</span></div>
+      </div></article>`).join('')
+    :`<div style="grid-column:1/-1;padding:50px;text-align:center;color:var(--mute)">Κανένα όχημα με αυτά τα κριτήρια.</div>`;
+  E('cnt').textContent=l.length+' από '+cars.length+' οχήματα — ίδια δεδομένα με το car.gr';
+}
+function openM(id){
+  const c=cars.find(x=>x.id===id); current=c;
+  E('mIc').textContent=c.ic; E('mName').textContent=c.make+' '+c.model;
+  E('mSub').textContent=c.id+' · '+c.year+' · '+num(c.km)+' χλμ';
+  E('mPrice').innerHTML=eur(c.price)+`<small style="display:block;font-size:12px;color:var(--mute);font-weight:600">από ${Math.round(c.price/84)} €/μήνα</small>`;
+  E('mSpecs').innerHTML=[['Έτος',c.year],['Χιλιόμετρα',num(c.km)],['Καύσιμο',c.fuel],['Κιβώτιο',c.gear],
+    ['Κυβικά',c.cc+' cc'],['Ιπποδύναμη',c.hp+' hp'],['Τέλη',Math.round(c.cc*.3)+' €'],['Εγγύηση','12 μήνες']]
+    .map(([k,v])=>`<div class="sp"><span>${k}</span><b>${v}</b></div>`).join('');
+  E('mEq').innerHTML=c.eq.map(e=>`<li>${e}</li>`).join('');
+  E('ov').classList.add('on'); document.body.style.overflow='hidden';
+  toast('👁','Προβολή καταγράφηκε',c.make+' '+c.model+' · πηγή: '+SRCN[src][0]);
+}
+function closeM(){E('ov').classList.remove('on');document.body.style.overflow=''}
+E('ov').onclick=e=>{if(e.target===E('ov'))closeM()};
+function fromCar(){
+  if(current)E('cCar').value=current.id;
+  closeM(); E('contact').scrollIntoView();
+  setTimeout(()=>E('cName').focus(),500);
+}
+function fav(b,n){b.textContent=b.textContent==='♡'?'♥':'♡';
+  if(b.textContent==='♥')toast('♥','Αγαπημένο',n+' — στο πραγματικό site το κρατάει και σου στέλνει ειδοποίηση αν πέσει η τιμή.')}
+function callTrack(e){e.preventDefault();
+  toast('☎','Κλικ στο τηλέφωνο','Καταγράφηκε ως lead «τηλεφωνική επαφή» με πηγή '+SRCN[src][0]+'. Με call tracking μπαίνει και η διάρκεια κλήσης.')}
+function submitLead(e){
+  e.preventDefault();
+  const n=E('cName').value, ph=E('cPhone').value, car=cars.find(c=>c.id===E('cCar').value);
+  toast('✅','Το αίτημα στάλθηκε','Ευχαριστούμε '+n.split(' ')[0]+', θα σε καλέσουμε σύντομα.');
+  setTimeout(()=>toast('⚡','Νέο lead στο CRM',
+    `${n} · ${ph}<br>Όχημα: ${car.make} ${car.model} (${eur(car.price)})<br>Πηγή: <b style="color:#ffb48c">${SRCN[src][0]}</b>${SRCN[src][1]?'<br>Campaign: '+SRCN[src][1]:''}<br>Κατάσταση: Νέο`),900);
+  e.target.reset();
+}
+function toast(ic,t,s){
+  const d=document.createElement('div'); d.className='t';
+  d.innerHTML=`<span style="font-size:15px">${ic}</span><div><b>${t}</b><span>${s}</span></div>`;
+  E('ts').appendChild(d);
+  setTimeout(()=>{d.style.transition='.3s';d.style.opacity=0;d.style.transform='translateX(18px)';
+    setTimeout(()=>d.remove(),300)},5000);
+}
+/* init */
+[...new Set(cars.map(c=>c.make))].sort().forEach(m=>E('fMake').add(new Option(m,m)));
+[...new Set(cars.map(c=>c.fuel))].forEach(f=>E('fFuel').add(new Option(f,f)));
+cars.forEach(c=>E('cCar').add(new Option(c.make+' '+c.model,c.id)));
+['fMake','fFuel','fPrice','fYear','sort'].forEach(i=>E(i).onchange=render);
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')));
+render();
+</script>
+</body>
+</html>

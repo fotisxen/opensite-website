@@ -122,9 +122,8 @@ export default function DemosPage() {
         <table className="w-full min-w-[720px] border-collapse font-body-sm text-body-sm">
           <thead>
             <tr className="border-b border-surface-border text-left font-label-sm text-label-sm uppercase tracking-wide text-text-secondary">
-              <th className="py-3 pr-4">Demo</th>
+              <th className="py-3 pl-4 pr-4">Demo</th>
               <th className="py-3 pr-4">Type</th>
-              <th className="py-3 pr-4">Created</th>
               <th className="py-3 pr-4">URL</th>
               <th className="py-3 pr-4"></th>
             </tr>
@@ -137,15 +136,19 @@ export default function DemosPage() {
               return (
                 <Fragment key={d.slug}>
                 {newDate && (
-                  <tr className="border-b border-surface-border">
-                    <th colSpan={5} scope="rowgroup" className="pb-2 pt-6 text-left font-label-md text-label-md text-text-primary">
-                      {longDate(d.created)}
-                      <span className="ml-2 text-text-secondary">{shown.filter((x) => x.created === d.created).length}</span>
+                  <tr>
+                    <th colSpan={4} scope="rowgroup" className="px-0 pb-1 pt-8 text-left">
+                      <span className="flex items-center justify-between rounded-lg bg-primary-container px-4 py-2 font-label-md text-label-md text-white">
+                        {longDate(d.created)}
+                        <span className="rounded-full bg-white/20 px-3 py-0.5">
+                          {shown.filter((x) => x.created === d.created).length}
+                        </span>
+                      </span>
                     </th>
                   </tr>
                 )}
                 <tr className="border-b border-surface-border/60">
-                  <td className="py-3 pr-4">
+                  <td className="py-3 pl-4 pr-4">
                     <a href={demoPath(d.slug)} target="_blank" rel="noopener" className="text-text-primary hover:text-primary">
                       {d.name}
                     </a>
@@ -156,7 +159,6 @@ export default function DemosPage() {
                     )}
                   </td>
                   <td className="py-3 pr-4 text-text-secondary">{d.kind}</td>
-                  <td className="whitespace-nowrap py-3 pr-4 text-text-secondary">{d.created}</td>
                   <td className="py-3 pr-4">
                     <button onClick={() => copy(url)} className="text-text-secondary hover:text-primary" title="Copy URL">
                       {copied === url ? "Copied ✓" : url.replace("https://", "")}

@@ -34,6 +34,19 @@ export const DEMOS: Demo[] = [
       image: "/demos/autopanel/og.jpg",
     },
   },
+  {
+    slug: "karanika",
+    name: "Αφοί Καρανίκα",
+    kind: "Ιστοσελίδα εμπόρου αυτοκινήτων",
+    created: "2026-12-27",
+    showcase: {
+      title: "Αφοί Καρανίκα: ιστοσελίδα εμπόρου αυτοκινήτων",
+      description:
+        "Τα οχήματα με φίλτρα μάρκας, καυσίμου, τιμής και έτους, και καρτέλα για το καθένα με στοιχεία και εξοπλισμό. Η φόρμα δείχνει από πού ήρθε ο πελάτης, π.χ. Google Ads ή car.gr, όπως θα γραφόταν στο CRM.",
+      stack: ["HTML", "CSS", "JavaScript", "UTM tracking"],
+      image: "/demos/karanika/og.jpg",
+    },
+  },
   { slug: "iris-kastoria", name: "Iris Boutique", kind: "E-shop γυναικείων, Καστοριά", created: "2026-12-26", instagram: "https://www.instagram.com/irisboutique_kastoria/" },
   { slug: "ekfrasi-stores", name: "Έκφραση", kind: "E-shop γυναικείων, Αιγάλεω", created: "2026-12-25", instagram: "https://www.instagram.com/ekfrasi_stores_/" },
   { slug: "atelie-serres", name: "ΑΤΕΛΙΕ", kind: "E-shop γυναικείων, Σέρρες", created: "2026-12-25", instagram: "https://www.instagram.com/atelie.serres/" },
