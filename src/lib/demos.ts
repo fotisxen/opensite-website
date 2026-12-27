@@ -7,12 +7,33 @@ export type Demo = {
   kind: string;
   created: string; // YYYY-MM-DD
   instagram?: string;
+  // Only for demos shown on the public /demos/ page. Also gives the demo's own link
+  // a title, description and preview image when it is shared (WhatsApp, email).
+  showcase?: {
+    title: string;
+    description: string;
+    stack: string[];
+    image: string; // 1200x630, in public/
+  };
 };
 
 export const DEMOS: Demo[] = [
   { slug: "like-ice", name: "Like Ice", kind: "Παγοδρόμιο, café & bar, Θέρμη — πάγος που χαράζεις με το δάχτυλο, online εισιτήρια", created: "2026-12-24", instagram: "https://www.instagram.com/likeiceskg/" },
   { slug: "as-clinics", name: "AS Plastic & Derma Clinics", kind: "Πλαστική χειρουργική & laser, 7 κλινικές", created: "2026-12-24", instagram: "https://www.instagram.com/as_plastic_derma_clinic_laser/" },
   { slug: "dr-zafeiriou", name: "Dr. Zafeiriou", kind: "Ιατρική αισθητική, Θεσσαλονίκη", created: "2026-12-24", instagram: "https://www.instagram.com/zafeiriou.zafeiroula/" },
+  {
+    slug: "autopanel",
+    name: "AutoPanel",
+    kind: "CRM εμπόρου αυτοκινήτων",
+    created: "2026-12-27",
+    showcase: {
+      title: "AutoPanel: CRM για έμπορο αυτοκινήτων",
+      description:
+        "Καταχωρείτε το όχημα μία φορά και ενημερώνονται η ιστοσελίδα και το XML feed για το car.gr. Κάθε πελάτης γράφεται με την πηγή του, με κόστος και απόδοση ανά κανάλι. Στο Workshop ανεβάζετε φωτογραφία και βγαίνει έτοιμο δημιουργικό.",
+      stack: ["HTML", "CSS", "JavaScript", "SVG", "XML feed"],
+      image: "/demos/autopanel/og.jpg",
+    },
+  },
   { slug: "iris-kastoria", name: "Iris Boutique", kind: "E-shop γυναικείων, Καστοριά", created: "2026-12-26", instagram: "https://www.instagram.com/irisboutique_kastoria/" },
   { slug: "ekfrasi-stores", name: "Έκφραση", kind: "E-shop γυναικείων, Αιγάλεω", created: "2026-12-25", instagram: "https://www.instagram.com/ekfrasi_stores_/" },
   { slug: "atelie-serres", name: "ΑΤΕΛΙΕ", kind: "E-shop γυναικείων, Σέρρες", created: "2026-12-25", instagram: "https://www.instagram.com/atelie.serres/" },
@@ -197,5 +218,7 @@ export const DEMOS: Demo[] = [
   { slug: "platterie-box", name: "The Platterie Box", kind: "Deli / platters", created: "2026-10-21" },
   { slug: "cotridis-b2b", name: "Cotridis B2B", kind: "B2B catalogue", created: "2026-10-21" },
 ];
+
+export const SHOWCASE = DEMOS.flatMap((d) => (d.showcase ? [{ slug: d.slug, ...d.showcase }] : []));
 
 export const demoPath = (slug: string) => `/demos/${slug}/`;

@@ -19,6 +19,9 @@ const ENGLISH_LANDING_PATHS: readonly string[] = ["/web-design-cyprus", "/thank-
 
 export const THANKS_PATH = "/efcharistoume";
 
+// Public list of demos, in Greek. Only the list itself: /demos/<slug>/ forwards to a file.
+export const DEMOS_PATH = "/demos";
+
 function normalize(pathname: string | null | undefined) {
   if (!pathname) return "";
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
@@ -50,6 +53,7 @@ export function isGreekFramePath(pathname: string | null | undefined) {
   return (
     (isLandingPath(pathname) && !isEnglishLandingPath(pathname)) ||
     isThanksPath(pathname) ||
+    normalize(pathname) === DEMOS_PATH ||
     isGreekSitePath(pathname)
   );
 }
@@ -93,5 +97,5 @@ export function isAdminPath(pathname: string | null | undefined) {
 }
 
 // Pages written in Greek: the /el/ site plus the Greek landing pages outside it.
-export const GREEK_PATH_RE_SRC = "^\\/(el(\\/|$)|kataskevi-|anakataskevi-|efcharistoume)";
+export const GREEK_PATH_RE_SRC = "^\\/(el(\\/|$)|kataskevi-|anakataskevi-|efcharistoume|demos\\/?$)";
 export const isGreekPath = (pathname: string) => new RegExp(GREEK_PATH_RE_SRC).test(pathname);
