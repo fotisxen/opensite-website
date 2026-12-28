@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Διαχείριση · Κώστας Ζιάγκος</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap&subset=greek" rel="stylesheet">
+<style>
+:root{--ink:#141414;--mute:#8b8b88;--line:#ebebe8;--soft:#f6f5f2;--red:#c8382b;--ok:#2f9e63;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);background:#fafaf8;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid #dfdfda;border-radius:10px;padding:11px 13px;background:#fff;outline:none;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.06)}
+textarea{resize:vertical;min-height:96px}
+label.f{display:block;margin-bottom:18px}
+label.f>span{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #dcdcd7}
+.btn.r{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px #efc9c4}
+.lens{width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;flex:none}.lens i{width:9px;height:9px;border-radius:50%;background:var(--red)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#login form{width:100%;max-width:360px;animation:up .8s var(--ease)}
+#login h1{font-weight:300;font-size:30px;letter-spacing:-.02em;margin:22px 0 6px}
+#login p{color:var(--mute);margin-bottom:28px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* app */
+#app{display:none;min-height:100vh;grid-template-columns:240px 1fr}
+#app.on{display:grid}
+aside{border-right:1px solid var(--line);background:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;font-weight:500;padding:0 8px 26px}
+.brand small{display:block;color:var(--mute);font-weight:400;font-size:11px}
+.tabs{display:grid;gap:2px}
+.tabs button{text-align:left;padding:10px 12px;border-radius:9px;color:#555;display:flex;justify-content:space-between;transition:background .25s,color .25s}
+.tabs button:hover{background:var(--soft);color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs b{font-weight:500;font-size:11px;background:var(--red);color:#fff;border-radius:99px;padding:0 7px;line-height:18px}
+aside .sp{flex:1}
+aside .small{font-size:12px;color:var(--mute);padding:0 8px;display:grid;gap:10px}
+aside .small button{text-align:left;color:var(--mute)}aside .small button:hover{color:var(--red)}
+main{padding:28px clamp(18px,4vw,48px) 80px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:16px;flex-wrap:wrap}
+.top h2{font-weight:300;font-size:30px;letter-spacing:-.02em}
+.saved{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;opacity:0;transition:opacity .4s}
+.saved.on{opacity:1}.saved i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px;animation:up .5s var(--ease)}
+.card h3{font-weight:500;font-size:15px;margin-bottom:4px}
+.card .hint{color:var(--mute);font-size:13px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.pic{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);cursor:grab;transition:transform .3s var(--ease),box-shadow .3s,opacity .3s}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pic.drag{opacity:.35}.pic.over{box-shadow:0 0 0 2px var(--ink)}
+.pic .tools{position:absolute;inset:auto 6px 6px 6px;display:flex;justify-content:space-between;opacity:0;transform:translateY(4px);transition:all .25s var(--ease)}
+.pic:hover .tools,.pic:focus-within .tools{opacity:1;transform:none}
+.pic .tools button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.94);font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pic .tools button:hover{background:#fff}
+.pic .cov{position:absolute;top:6px;left:6px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:99px}
+.pic .n{position:absolute;top:6px;right:7px;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.add{aspect-ratio:1;border-radius:10px;border:1.5px dashed #d4d4cf;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:12px;cursor:pointer;transition:border-color .25s,color .25s}
+.add:hover{border-color:var(--ink);color:var(--ink)}
+.add b{display:block;font-size:24px;font-weight:300}
+.gl{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+.glist{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;position:sticky;top:20px}
+.glist h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;padding:12px 10px 6px}
+.glist button{display:flex;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:10px;text-align:left;transition:background .2s}
+.glist button:hover{background:var(--soft)}.glist button.on{background:var(--soft);box-shadow:inset 0 0 0 1px #e2e2dd}
+.glist img{width:42px;height:42px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft)}
+.glist small{display:block;color:var(--mute);font-size:11px}
+.glist .off{opacity:.45}
+.tog{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.tog input{display:none}.tog i{width:38px;height:22px;border-radius:99px;background:#d9d9d4;position:relative;transition:background .3s}
+.tog i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked+i{background:var(--ok)}.tog input:checked+i:after{transform:translateX(16px)}
+.msg{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:6px 20px}
+.msg:last-child{border:0}
+.msg small{color:var(--mute)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);margin-right:6px}
+.res{margin-top:14px;font-size:13px;padding:12px 14px;border-radius:10px;background:var(--soft);display:none}
+.res.on{display:block;animation:up .4s var(--ease)}
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.35);display:grid;place-items:center;padding:20px;z-index:20;opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .box{background:#fff;border-radius:18px;width:min(900px,100%);max-height:86vh;overflow:auto;padding:22px;transform:translateY(16px);transition:transform .45s var(--ease)}
+.modal.on .box{transform:none}
+.modal .pic{cursor:pointer}.modal .pic.sel{box-shadow:0 0 0 3px var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .4s var(--ease);z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mob{display:none}
+@media(max-width:900px){
+  #app.on{display:block}
+  aside{position:sticky;height:auto;flex-direction:row;align-items:center;padding:10px 12px;z-index:10;overflow-x:auto;gap:8px}
+  .brand{padding:0 8px 0 0}.brand span{display:none}
+  .tabs{display:flex;gap:4px}.tabs button{white-space:nowrap;padding:8px 11px}
+  aside .sp,aside .small{display:none}
+  .gl{grid-template-columns:1fr}.glist{position:static}
+  .row{grid-template-columns:1fr}
+  .pic .tools{opacity:1;transform:none}
+  .mob{display:block}
+}
+</style>
+</head>
+<body>
+<section id="login"><form id="lf">
+  <div class="lens"><i></i></div>
+  <h1>Διαχείριση site</h1><p>Κώστας Ζιάγκος · Φωτογραφείο</p>
+  <label class="f"><span>Κωδικός</span><input type="password" id="pw" value="demo" autocomplete="current-password"></label>
+  <button class="btn" style="width:100%;justify-content:center;height:46px">Είσοδος</button>
+  <p style="margin-top:16px;font-size:12px">Demo: ο κωδικός είναι ήδη συμπληρωμένος.</p>
+</form></section>
+
+<div id="app">
+  <aside>
+    <div class="brand"><div class="lens"><i></i></div><span>Κώστας Ζιάγκος<small>Διαχείριση site</small></span></div>
+    <div class="tabs" id="tabs">
+      <button data-t="home">Αρχική</button><button data-t="gal">Γκαλερί</button><button data-t="txt">Κείμενα</button><button data-t="pn">Photonesto</button><button data-t="info">Στοιχεία</button><button data-t="msg">Μηνύματα <b id="mc" hidden></b></button>
+    </div>
+    <div class="sp"></div>
+    <div class="small"><a href="demo.html" target="_blank">Άνοιγμα site ↗</a><button id="reset">Επαναφορά demo</button><button id="out">Αποσύνδεση</button></div>
+  </aside>
+  <main><div class="top"><h2 id="tt"></h2><div style="display:flex;gap:14px;align-items:center"><span class="saved" id="saved"><i></i>Αποθηκεύτηκε</span><a class="btn g" href="demo.html" target="_blank">Προβολή site ↗</a></div></div><div id="pane"></div></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
