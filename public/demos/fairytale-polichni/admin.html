@@ -95,7 +95,37 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--rose)}
 .sl{display:flex;gap:10px;margin-bottom:12px}.sl div{flex:1;border-radius:16px;padding:10px 14px;border:2px solid var(--line);background:var(--card)}.sl small{display:block;font-size:13px;color:var(--mute)}.sl b{font-size:20px}
 .demo{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
-.search{margin-bottom:12px}
+.search{margin-bottom:10px}
+/* πιο πυκνά σε κινητό */
+body{font-size:17px}
+main{padding:14px 12px}
+.steps{gap:10px}
+.step{padding:14px 14px;border-radius:18px}
+.step h2{font-size:18px;margin-bottom:10px;gap:10px}
+.step h2 i{width:30px;height:30px;font-size:15px}
+.chips{gap:7px}
+.chip{min-width:0;padding:9px 13px;font-size:16px}
+input.f,textarea.f{padding:11px 13px;font-size:17px;border-radius:12px}
+.go{height:56px;font-size:18px;border-radius:16px}
+.pick{min-height:150px}.pick.has{min-height:260px}
+.two .go{min-height:96px}
+.list{gap:8px}
+.prods{grid-template-columns:repeat(4,1fr);gap:6px}
+.pp{font-size:11px;border-width:2px;border-radius:10px}.pp span{padding:4px 5px}
+.pp[aria-pressed=true]:after{width:22px;height:22px;font-size:13px;top:5px;right:5px}
+/* λίστα ρούχων σε μία γραμμή */
+.row{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 6px}
+.row.hid{opacity:.55}
+.row img{width:54px;height:68px;object-fit:cover;border-radius:9px}
+.row b{font-size:15px;line-height:1.2;display:block}
+.row small{font-size:12.5px;color:var(--mute);display:block;margin-top:2px}
+.row .pr{display:flex;align-items:center;gap:3px;font-size:15px}.row .pr input{width:62px;border:2px solid var(--line);border-radius:10px;padding:6px;font-size:16px;font-weight:700;text-align:right}
+.row .ra{display:flex;gap:5px;margin-top:6px}.row .ra button{padding:5px 9px;font-size:12.5px;border-width:1.5px}
+/* βήματα που ανοιγοκλείνουν */
+.acc .step{scroll-margin-top:86px}.acc .step > h2{cursor:pointer;margin-bottom:12px}
+.acc .step > h2:after{content:"▴";margin-left:auto;color:var(--mute);font-size:14px}
+.acc .step.shut > h2{margin-bottom:0}.acc .step.shut > h2:after{content:"▾"}
+.acc .step.shut > :not(h2){display:none!important}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -290,11 +320,11 @@ orders(){
   if(!O.length){ app.innerHTML = `<div class="empty"><p style="font-size:48px">🛍️</p><p>Δεν έχει έρθει ακόμα παραγγελία.</p><p style="font-size:15px;margin-top:10px">Στο demo: κάνε μια δοκιμαστική αγορά στο site και θα εμφανιστεί εδώ.</p></div><a class="go" href="shop.html" target="_blank" rel="noopener" style="text-decoration:none">Κάνε μια δοκιμή</a>`; return; }
   const WD = LS.get("wd", []);
   app.innerHTML = (WD.length ? `<div class="step" style="padding:16px;margin-bottom:14px;border-color:var(--rose)"><h2 style="font-size:19px">↩️ Αιτήσεις υπαναχώρησης</h2>${WD.map(w => `<p style="font-size:16px;margin:8px 0"><b>${esc(w.no)}</b> · ${esc(w.n)} · <a href="mailto:${esc(w.e)}">${esc(w.e)}</a><br><small style="color:var(--mute)">${new Date(w.d).toLocaleDateString("el-GR")}${w.t ? " · " + esc(w.t) : ""}</small></p>`).join("")}<p style="font-size:14px;color:var(--mute)">Επιστροφή χρημάτων μέσα σε 14 ημέρες, όταν έρθουν τα ρούχα.</p></div>` : "") + `<div class="list">${O.map(o => { const s = st[o.no] || "new";
-    return `<div class="step" data-o="${esc(o.no)}" style="padding:16px"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:19px">${esc(o.n || "Πελάτισσα")}</b><b style="font-size:19px">${eur(o.t)}</b></div>
-    <p style="color:var(--mute);font-size:14px;margin:4px 0 10px">${esc(o.no)} · ${new Date(o.d).toLocaleString("el-GR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${o.pay === "iris" ? "IRIS" : "Κάρτα"} · ${o.ship === "boxnow" ? "Box Now" : o.ship === "store" ? "Παραλαβή από το μαγαζί" : "Courier"}</p>
-    ${(o.lines || []).map(l => { const p = P.find(x => x.id === l.id); return p ? `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><img src="${first(p)}" alt="" style="width:46px;height:58px;object-fit:cover;border-radius:8px"><span style="font-size:16px">${esc(p.n)}<br><b>Νούμερο ${esc(l.size || "")}</b>${l.q > 1 ? ` · ${l.q} τεμ.` : ""}</span></div>` : ""; }).join("") || `<p style="font-size:15px">${o.items} κομμάτια</p>`}
-    ${o.ph ? `<p style="font-size:16px;margin:6px 0">📞 <a href="tel:${esc(o.ph)}">${esc(o.ph)}</a></p>` : ""}${o.ad ? `<p style="font-size:16px;margin:0 0 6px">📍 ${esc(o.ad)}</p>` : ""}${o.em ? `<p style="font-size:15px;color:var(--mute)">✉️ ${esc(o.em)}</p>` : ""}
-    <div class="chips" style="margin-top:12px">${ST.map(([k, v]) => `<button class="chip" type="button" data-st="${k}" aria-pressed="${s === k}" style="font-size:15px;padding:11px 14px">${v}</button>`).join("")}</div></div>`; }).join("")}</div>`;
+    return `<div class="step" data-o="${esc(o.no)}" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:17px">${esc(o.n || "Πελάτισσα")}</b><b style="font-size:17px">${eur(o.t)}</b></div>
+    <p style="color:var(--mute);font-size:13px;margin:2px 0 8px">${esc(o.no)} · ${new Date(o.d).toLocaleString("el-GR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${o.pay === "iris" ? "IRIS" : "Κάρτα"} · ${o.ship === "boxnow" ? "Box Now" : o.ship === "store" ? "Παραλαβή από το μαγαζί" : "Courier"}</p>
+    ${(o.lines || []).map(l => { const p = P.find(x => x.id === l.id); return p ? `<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px"><img src="${first(p)}" alt="" style="width:34px;height:44px;object-fit:cover;border-radius:6px"><span style="font-size:14px;line-height:1.3">${esc(p.n)}<br><b>Νούμερο ${esc(l.size || "")}</b>${l.q > 1 ? ` · ${l.q} τεμ.` : ""}</span></div>` : ""; }).join("") || `<p style="font-size:15px">${o.items} κομμάτια</p>`}
+    <p style="font-size:13.5px;margin:6px 0 0;color:var(--ink)">${o.ph ? `📞 <a href="tel:${esc(o.ph)}">${esc(o.ph)}</a> ` : ""}${o.ad ? `· 📍 ${esc(o.ad)}` : ""}</p>${o.em ? `<p style="font-size:15px;color:var(--mute)">✉️ ${esc(o.em)}</p>` : ""}
+    <div class="chips" style="margin-top:9px;gap:5px">${ST.map(([k, v]) => `<button class="chip" type="button" data-st="${k}" aria-pressed="${s === k}" style="font-size:13px;padding:7px 10px">${v}</button>`).join("")}</div></div>`; }).join("")}</div>`;
   app.onclick = e => { const b = e.target.closest("[data-st]"); if(!b) return; const no = b.closest("[data-o]").dataset.o, a = LS.get("ost", {}); a[no] = b.dataset.st; LS.set("ost", a);
     $$("[data-st]", b.closest("[data-o]")).forEach(x => x.setAttribute("aria-pressed", x === b)); toast(b.dataset.st === "sent" ? "Στο κανονικό site η πελάτισσα παίρνει SMS ότι στάλθηκε" : "Αποθηκεύτηκε ✓"); };
 },
@@ -400,13 +430,17 @@ edit(id){
 clothes(){
   title("Τα ρούχα μου", "πάτα για να αλλάξεις");
   const ov = LS.get("ov", {});
-  app.innerHTML = `<input class="f search" id="q" placeholder="🔍 Ψάξε ρούχο"><div class="list" id="ls"></div>`;
+  app.innerHTML = `<input class="f search" id="q" placeholder="🔍 Ψάξε ρούχο"><div class="chips" id="cf" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 10px;padding:0 12px;scrollbar-width:none"><button class="chip" type="button" data-cf="" aria-pressed="true" style="flex:none;font-size:14px;padding:7px 12px">Όλα</button>${Object.entries(S.CAT).map(([k, v]) => `<button class="chip" type="button" data-cf="${k}" aria-pressed="false" style="flex:none;font-size:14px;padding:7px 12px">${esc(v)}</button>`).join("")}</div><div class="list" id="ls"></div>`;
+  let cf = "";
   const draw = () => { const q = ($("#q").value || "").toLowerCase(), o = LS.get("ov", {});
-    $("#ls").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
-      return `<div class="it ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b>
-      <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €${withOv(p).pct ? ` <b style="color:var(--rose);font-size:15px">-${withOv(p).pct}% ➜ ${eur(withOv(p).p)}</b>` : ""}</div>
-      <p style="font-size:14px;color:var(--mute);margin:-2px 0 8px">${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}</p><div class="acts"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Νούμερα, είδος, look</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
+    $("#ls").innerHTML = allP().filter(p => (!q || p.n.toLowerCase().includes(q)) && (!cf || p.c === cf)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
+      const w = withOv(p);
+      return `<div class="row ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b><small>${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}${w.pct ? ` · <span style="color:var(--rose);font-weight:700">-${w.pct}% ➜ ${eur(w.p)}</span>` : ""}</small>
+      <div class="ra"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Αλλαγή</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${String(p.id).startsWith("custom-") ? `<button class="sm del" data-del type="button">🗑</button>` : ""}</div></div>
+      <label class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή">€</label></div>`;
+    }).join(""); };
   $("#q").oninput = draw; draw();
+  $("#cf").onclick = e => { const b = e.target.closest("[data-cf]"); if(!b) return; cf = b.dataset.cf; $$("[data-cf]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); };
   $("#ls").addEventListener("change", e => { if(!e.target.matches("[data-price]")) return; const id = e.target.closest("[data-id]").dataset.id, v = +e.target.value; if(!v) return; const o = LS.get("ov", {}); o[id] = {...o[id], p:v}; LS.set("ov", o);
     const c = LS.get("custom", []); const ci = c.find(x => x.id === id); if(ci){ ci.p = v; LS.set("custom", c); } toast("Η νέα τιμή φαίνεται ήδη στο site"); });
   $("#ls").addEventListener("click", e => { const row = e.target.closest("[data-id]"); if(!row) return; const id = row.dataset.id;
@@ -429,8 +463,12 @@ async videos(){
 
 function title(t, s, back = true){ $("#ttl").innerHTML = `${esc(t)}<small>${esc(s)}</small>`; $("#back").hidden = !back; }
 function done(h, p, again, againT, view){ app.innerHTML = `<div class="okk"><div class="em">🎉</div><h2>${h}</h2><p>${p}</p><div class="row"><a class="go" href="${view || "demo.html"}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a><button class="go alt" data-go="${again}">${againT}</button><button class="go alt" data-go="home">Αρχή</button></div></div>`; scrollTo(0, 0); }
+/* βήματα που ανοιγοκλείνουν: ανοιχτό μόνο το πρώτο, θυμάται τι άνοιξε */
+const ACC = {on:["offers", "people", "edit", "page", "shop"], key:"", open:null};
+new MutationObserver(() => { if(!app.classList.contains("acc")) return; [...app.querySelectorAll(".steps > .step, #app > .steps > .step")].forEach((st, i) => { if(st.dataset.ai != null || !st.querySelector(":scope > h2")) return; st.dataset.ai = i; st.classList.toggle("shut", !(ACC.open ? ACC.open.has(i) : i === 0)); }); }).observe(app, {childList:true, subtree:true});
+document.addEventListener("click", e => { const h = e.target.closest(".acc .step > h2"); if(!h) return; const st = h.parentElement, i = +st.dataset.ai; st.classList.toggle("shut"); ACC.open = new Set([...app.querySelectorAll(".step[data-ai]")].filter(x => !x.classList.contains("shut")).map(x => +x.dataset.ai)); if(!st.classList.contains("shut")) st.scrollIntoView({block:"start", behavior:"smooth"}); });
 const go = s => { location.hash = s === "home" ? "" : s; };
-const route = () => { app.onclick = null; app.oninput = null; app.onchange = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; if(s.startsWith("edit:")) screens.edit(s.slice(5)); else if(s.startsWith("page:")) screens.page(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
+const route = () => { app.onclick = null; app.oninput = null; app.onchange = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; ACC.key = s; ACC.open = null; app.classList.toggle("acc", ACC.on.includes(s.split(":")[0])); if(s.startsWith("edit:")) screens.edit(s.slice(5)); else if(s.startsWith("page:")) screens.page(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); if(location.hash.slice(1) === g.dataset.go) route(); else go(g.dataset.go); } });
 $("#back").onclick = () => go("home");
 /* δείγματα για την παρουσίαση: μπαίνουν μία φορά, μόνο αν οι οθόνες είναι άδειες */
