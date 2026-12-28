@@ -192,6 +192,10 @@ function initGoogle() {
   // Enhanced conversions: the lead's phone goes with the lead conversion,
   // hashed by the tag, and only after consent (see trackLead).
   window.gtag("config", googleAdsId, { allow_enhanced_conversions: true });
+  // GA4 rides on the same gtag.js. Under Consent Mode it sends cookieless
+  // pings until analytics_storage is granted in loadTags().
+  const { ga4Id } = siteConfig.tracking;
+  if (ga4Id) window.gtag("config", ga4Id);
 }
 
 /** Consent Mode "advanced": the Google tag runs, cookieless, before any choice. */
@@ -244,13 +248,13 @@ export function loadTags() {
 
   if (googleAdsId) {
     initGoogle();
-    // The Google tag is only used to count conversions: no personalised
-    // ads and no analytics, so those two stay denied.
+    // Conversions and, when GA4 is configured, audience measurement. We never
+    // ask for personalised ads, so ad_personalization stays denied either way.
     window.gtag("consent", "update", {
       ad_storage: "granted",
       ad_user_data: "granted",
       ad_personalization: "denied",
-      analytics_storage: "denied",
+      analytics_storage: siteConfig.tracking.ga4Id ? "granted" : "denied",
     });
   }
 

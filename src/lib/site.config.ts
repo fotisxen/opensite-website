@@ -29,6 +29,10 @@ export interface SiteConfig {
   };
   tracking: {
     googleAdsId: string | null; // "AW-XXXXXXXXXX"
+    // Google Analytics 4 measurement id ("G-XXXXXXXXXX"). null keeps GA4 off.
+    // Setting it means analytics_storage is granted after "Accept", so GA4
+    // sets its _ga cookies; the banner and the privacy policy say so.
+    ga4Id: string | null;
     leadLabel: string | null; // the part after "/" in send_to
     callLabel: string | null;
     chatLabel: string | null;
@@ -98,6 +102,7 @@ export const siteConfig: SiteConfig = {
   },
   tracking: {
     googleAdsId: "AW-18442051743",
+    ga4Id: "G-D74XNLJ07Y",
     leadLabel: "X5lVCPqph5odEJ_B7dlE",
     callLabel: "TZsuCNnjgJodEJ_B7dlE",
     chatLabel: "0-lrCNzjgJodEJ_B7dlE",

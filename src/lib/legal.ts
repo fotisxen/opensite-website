@@ -265,6 +265,17 @@ function privacyEl(): LegalDoc {
                 "`_fbp`, `_fbc`",
                 "Έως 90 ημέρες",
               ],
+              ...(siteConfig.tracking.ga4Id
+                ? [
+                    [
+                      "Google Analytics 4",
+                      "Google Ireland Limited",
+                      "Μετρά πόσοι επισκέπτονται το site, από πού ήρθαν και ποιες σελίδες βλέπουν, ώστε να βλέπουμε τι ενδιαφέρει τον κόσμο. Δεν χρησιμοποιείται για διαφημίσεις",
+                      "`_ga`, `_ga_*`",
+                      "Έως 2 έτη",
+                    ],
+                  ]
+                : []),
               ...(siteConfig.tracking.clarityId
                 ? [
                     [
@@ -523,6 +534,17 @@ function privacyEn(): LegalDoc {
                 "`_fbp`, `_fbc`",
                 "Up to 90 days",
               ],
+              ...(siteConfig.tracking.ga4Id
+                ? [
+                    [
+                      "Google Analytics 4",
+                      "Google Ireland Limited",
+                      "Measures how many people visit the site, where they came from and which pages they view, so we can see what interests people. It is not used for advertising",
+                      "`_ga`, `_ga_*`",
+                      "Up to 2 years",
+                    ],
+                  ]
+                : []),
               ...(siteConfig.tracking.clarityId
                 ? [
                     [
