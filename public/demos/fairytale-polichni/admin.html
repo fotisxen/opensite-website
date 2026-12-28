@@ -151,7 +151,7 @@ home(){
     <button class="tile" data-go="shop"><div class="ic">🏪</div><b>Μαγαζί</b><span>Η κορδέλα πάνω και το κάτω μέρος</span></button>
     <a class="tile" href="demo.html" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">👀</div><b>Δες το site</b><span>Όπως το βλέπουν οι πελάτισσες</span></a>
   </div>
-  <p class="demo" style="margin-top:14px">Demo: ό,τι ανεβάζεις μένει μόνο σε αυτή τη συσκευή.</p>`;
+  <p class="demo" style="margin-top:14px">Demo με δείγματα · ό,τι αλλάζεις μένει σε αυτή τη συσκευή · <a href="#" id="rst" style="text-decoration:underline">ξεκίνα από την αρχή</a></p>`;
   { const n = LS.get("orders", []).filter(o => (LS.get("ost", {})[o.no] || "new") === "new").length, e = $("#oc"); if(e && n) e.closest(".tile").insertAdjacentHTML("beforeend", `<i class="bd">${n} νέ${n === 1 ? "α" : "ες"}</i>`); }
   EZ.all().then(l => { const e = $("#vc"); if(e) e.textContent = l.length ? `${l.length} βίντεο στο site` : "Δεν έχεις ανεβάσει ακόμα"; });
 },
@@ -433,6 +433,33 @@ const go = s => { location.hash = s === "home" ? "" : s; };
 const route = () => { app.onclick = null; app.oninput = null; app.onchange = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; if(s.startsWith("edit:")) screens.edit(s.slice(5)); else if(s.startsWith("page:")) screens.page(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); if(location.hash.slice(1) === g.dataset.go) route(); else go(g.dataset.go); } });
 $("#back").onclick = () => go("home");
+/* δείγματα για την παρουσίαση: μπαίνουν μία φορά, μόνο αν οι οθόνες είναι άδειες */
+if(!LS.get("seeded", 0)){
+  const H = 3600e3, D = 24 * H, now = Date.now(), id = (n, sz, q = 1) => ({id:n, col:0, size:sz, q});
+  const B = Object.fromEntries(S.BASE.map(p => [p.id, p.p]));
+  const mk = (no, n, em, ph, ad, ago, pay, ship, lines) => ({no, n, em, ph, ad, d:now - ago, pay, ship, lines, items:lines.reduce((a, l) => a + l.q, 0), t:lines.reduce((a, l) => a + (B[l.id] || 40) * l.q, 0) + (ship === "acs" ? 3.5 : ship === "boxnow" ? 2.5 : 0)});
+  if(!LS.get("orders", []).length){
+    LS.set("orders", [
+      mk("FT-10482", "Ελένη Παπαδοπούλου", "eleni.demo@example.com", "69XXXXXXX1", "Αγίου Δημητρίου 12, Θεσσαλονίκη", 1.5 * H, "card", "acs", [id("forema-kokkino", "M")]),
+      mk("FT-10481", "Μαρία Κ.", "maria.demo@example.com", "69XXXXXXX2", "Box Now · Εύοσμος", 4 * H, "iris", "boxnow", [id("plekto-dantela", "S"), id("panteloni-mpornto", "S")]),
+      mk("FT-10479", "Κατερίνα Δ.", "katerina.demo@example.com", "69XXXXXXX3", "Λεωφ. Νίκης 40, Θεσσαλονίκη", 1.2 * D, "card", "acs", [id("gouna-makria", "L")]),
+      mk("FT-10475", "Σοφία Ν.", "sofia.demo@example.com", "69XXXXXXX4", "Παραλαβή από το κατάστημα", 3 * D, "cod", "store", [id("forema-pagieta", "M"), id("kapelo-platy", "One size")]),
+      mk("FT-10470", "Δέσποινα Α.", "despoina.demo@example.com", "69XXXXXXX5", "Κύπρος · Λεμεσός", 6 * D, "card", "world", [id("plekto-aspro", "M")])
+    ]);
+    LS.set("ost", {"FT-10479":"ready", "FT-10475":"sent", "FT-10470":"sent"});
+  }
+  if(!LS.get("notify", []).length) LS.set("notify", [{id:"gouna-makria", sz:"M", e:"anna.demo@example.com", d:now - 2 * D}, {id:"gouna-makria", sz:"M", e:"vaso.demo@example.com", d:now - D}, {id:"forema-kokkino", sz:"S", e:"niki.demo@example.com", d:now - 5 * H}]);
+  if(!LS.get("nlist", []).length) LS.set("nlist", ["eleni", "georgia", "christina", "ioanna", "fotini", "dimitra"].map((n, i) => ({e:n + ".demo@example.com", d:now - i * 1.7 * D})));
+  if(!LS.get("wd", []).length) LS.set("wd", [{no:"FT-10470", n:"Δέσποινα Α.", e:"despoina.demo@example.com", t:"Το πλεκτό, μου έρχεται μεγάλο", d:now - 8 * H}]);
+  LS.set("seeded", 1);
+}
+/* δύο βίντεο από τα reels του μαγαζιού: μπαίνουν μόνο αν δεν υπάρχει κανένα */
+if(!LS.get("vseeded", 0)){ const now = Date.now(), D = 864e5;
+  EZ.all().then(async l => { if(l.length){ LS.set("vseeded", 1); return; } for(const [f, t, it, ago] of [["megaro", "Στο μέγαρο", ["plekto-dantela", "panteloni-mpornto", "kapelo-stroggylo"], 2 * D], ["lemoni", "Μια μέρα στο μαγαζί", ["plekto-lemoni", "panteloni-kafe"], 5 * D]]){
+    try{ const blob = await (await fetch("vid/" + f + ".mp4")).blob(); await EZ.put({id:"vs-" + f, at:now - ago, t, items:it, src:"file", vid:"", url:"", thumb:"", blob}); LS.set("vseeded", 1); }catch(e){} }
+    if(["", "#home", "#videos"].includes(location.hash)) route(); });
+}
+document.addEventListener("click", e => { if(!e.target.closest("#rst")) return; e.preventDefault(); if(!confirm("Να σβηστούν όλες οι αλλαγές και να μπουν ξανά τα δείγματα;")) return; Object.keys(localStorage).filter(k => k.startsWith("ft-")).forEach(k => localStorage.removeItem(k)); const r = indexedDB.deleteDatabase("ft-easy"); r.onsuccess = r.onerror = r.onblocked = () => location.reload(); });
 addEventListener("hashchange", route); route();
 })();
 </script>
