@@ -453,6 +453,12 @@ if(!LS.get("seeded", 0)){
   if(!LS.get("wd", []).length) LS.set("wd", [{no:"FT-10470", n:"Δέσποινα Α.", e:"despoina.demo@example.com", t:"Το πλεκτό, μου έρχεται μεγάλο", d:now - 8 * H}]);
   LS.set("seeded", 1);
 }
+/* δείγματα προσφορών: κουπόνια + δύο ρούχα σε έκπτωση */
+if(!LS.get("oseeded", 0)){ const sv = LS.get("sv", {}), ov = LS.get("ov", {});
+  if(!(sv.coupons || []).length) sv.coupons = [{c:"XMAS15", pct:15, on:1}, {c:"INSTA10", pct:10, on:1}, {c:"BLACKFRIDAY20", pct:20, on:0}];
+  if(sv.free == null) sv.free = 60;
+  [["forema-pagieta", 20], ["kapelo-platy", 30]].forEach(([k, n]) => { if(S.BASE.some(p => p.id === k) && (ov[k] || {}).sale == null) ov[k] = {...ov[k], sale:n}; });
+  LS.set("sv", sv); LS.set("ov", ov); LS.set("oseeded", 1); }
 /* δύο βίντεο από τα reels του μαγαζιού: μπαίνουν μόνο αν δεν υπάρχει κανένα */
 if(!LS.get("vseeded", 0)){ const now = Date.now(), D = 864e5;
   EZ.all().then(async l => { if(l.length){ LS.set("vseeded", 1); return; } for(const [f, t, it, ago] of [["megaro", "Στο μέγαρο", ["plekto-dantela", "panteloni-mpornto", "kapelo-stroggylo"], 2 * D], ["lemoni", "Μια μέρα στο μαγαζί", ["plekto-lemoni", "panteloni-kafe"], 5 * D]]){
