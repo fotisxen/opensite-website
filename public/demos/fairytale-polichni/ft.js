@@ -81,7 +81,8 @@ const IG = "https://www.instagram.com/"+S.ig+"/", DM = "https://ig.me/m/"+S.ig;
 
 /* ---------- κατάλογος ---------- */
 const {HEX, CAT, COLL, BRANDS, BASE, LOOKS, STORES} = S;
-const P = [...store.get("custom", []), ...BASE];
+const OV = store.get("ov", {});
+const P = [...store.get("custom", []), ...BASE].filter(p => !(OV[p.id] && OV[p.id].off)).map(p => OV[p.id] && OV[p.id].p ? {...p, p: OV[p.id].p} : p);
 const byId = id => P.find(x => x.id === id);
 const photos = (p, ci = 0) => { const c = p.cols[ci]; return (c && c[1].length) ? c[1] : p.cols[0][1]; };
 const src = f => f.startsWith("data:") ? f : `img/${f}.jpg`;

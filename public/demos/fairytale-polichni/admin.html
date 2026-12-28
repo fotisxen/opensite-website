@@ -2,64 +2,243 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Διαχείριση · Fairytale</title>
-<meta name="description" content="Πού πας απόψε; Διάλεξε προορισμό και δες τι φοράς. Μαυρομιχάλη 43, Πολίχνη.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27%23f1c9cf%27/%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2717%27%20text-anchor%3D%27middle%27%20fill%3D%27%234d0f1f%27%3EF%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#4d0f1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27%23b3182f%27/%3E%3Ctext%20x%3D%2716%27%20y%3D%2722%27%20font-family%3D%27Georgia%27%20font-size%3D%2717%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ft.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a0f1b;--mute:#8d6f77;--line:#efdadd;--paper:#fff8f8;--card:#fff;--rose:#b3182f;--rose2:#fbe4e7;--dk:#4d0f1f;--ok:#1f7a4d;--ok2:#e3f4ea}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:500 18px/1.45 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.top{background:var(--dk);color:#fff;padding:16px 20px calc(16px);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top h1{font:600 22px/1.1 "Source Serif 4",Georgia,serif;flex:1}
+.top h1 small{display:block;font:600 12px/1.3 "Manrope";letter-spacing:.14em;text-transform:uppercase;color:#f4c8cd;margin-top:4px}
+.back{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;display:grid;place-items:center}
+.site{font-size:14px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:9px 14px;border-radius:30px;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:22px 18px}
+.hi{font:600 30px/1.15 "Source Serif 4",Georgia,serif;margin:6px 0 4px}
+.sub{color:var(--mute);margin-bottom:22px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 16px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:170px;transition:transform .15s,border-color .15s}
+.tile:active{transform:scale(.97)}
+.tile:hover{border-color:var(--rose)}
+.tile .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--rose2)}
+.tile b{font-size:21px;line-height:1.15}
+.tile span{font-size:15px;color:var(--mute)}
+.tile.big{grid-column:1/-1;background:var(--rose);border-color:var(--rose);color:#fff;flex-direction:row;align-items:center;min-height:0}
+.tile.big .ic{background:rgba(255,255,255,.18)}.tile.big span{color:#fde3e6}
+.steps{display:grid;gap:18px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.step h2{font-size:20px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.step h2 i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.step.done h2 i{background:var(--ok)}
+.pick{width:100%;border:3px dashed #e3b9c0;border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:20px;background:#fff center/cover no-repeat;color:var(--mute);font-size:18px;position:relative;overflow:hidden}
+.pick b{display:block;font-size:22px;color:var(--ink);margin-top:8px}
+.pick .em{font-size:48px}
+.pick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick.has{border-style:solid;border-color:var(--ok);min-height:320px}
+.pick.has > div{display:none}
+input.f,textarea.f{width:100%;border:2px solid var(--line);border-radius:14px;padding:16px;font-size:20px;background:#fff}
+input.f:focus,textarea.f:focus{outline:none;border-color:var(--rose)}
+.price{position:relative}.price input{padding-right:50px}.price:after{content:"€";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-width:64px;padding:14px 18px;border:2px solid var(--line);border-radius:40px;background:#fff;font-size:18px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.go{width:100%;height:68px;border-radius:20px;background:var(--rose);color:#fff;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(179,24,47,.25)}
+.go:disabled{background:#d9b7bd;box-shadow:none}
+.go.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .go{height:auto;min-height:120px;flex-direction:column;font-size:18px;padding:14px}
+.two .go .em{font-size:34px}
+.hint{background:var(--rose2);border-radius:16px;padding:14px 16px;font-size:16px;margin-top:12px}
+.hint ol{padding-left:22px;display:grid;gap:4px;margin-top:6px}
+.err{color:var(--rose);font-weight:700;margin-top:10px;min-height:1px}
+.okk{background:var(--ok2);color:var(--ok);border-radius:22px;padding:28px 20px;text-align:center}
+.okk .em{font-size:56px}.okk h2{font-size:26px;margin:8px 0}.okk p{color:#2b5b42}
+.okk .row{display:grid;gap:10px;margin-top:18px}
+.list{display:grid;gap:12px}
+.it{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;align-items:center}
+.it img,.it .th{width:86px;height:110px;object-fit:cover;border-radius:12px;background:var(--rose2);display:grid;place-items:center;font-size:30px}
+.it b{display:block;font-size:17px;line-height:1.25}
+.it .pr{display:flex;align-items:center;gap:8px;margin:8px 0}
+.it .pr input{width:110px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:19px;font-weight:700}
+.it .acts{display:flex;flex-wrap:wrap;gap:8px}
+.sm{padding:9px 14px;border-radius:30px;border:2px solid var(--line);font-size:15px;font-weight:700;background:#fff}
+.sm.on{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.sm.off{background:#f3e9ea;color:var(--mute)}
+.sm.del{color:var(--rose)}
+.it.hid{opacity:.55}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pp{position:relative;border:3px solid transparent;border-radius:14px;overflow:hidden;background:#fff;text-align:left;font-size:13px;font-weight:600}
+.pp img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pp span{display:block;padding:6px 8px;line-height:1.2}
+.pp[aria-pressed=true]{border-color:var(--ok)}
+.pp[aria-pressed=true]:after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:40px;font-size:17px;transition:.25s;z-index:20;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.search{margin-bottom:12px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
-<body data-page="admin">
-<div class="adm">
-  <div class="top"><div class="wrap"><a class="logo" href="demo.html"><b>Fairytale</b><small style="color:#cfc5c8">διαχείριση</small></a><a class="v" href="demo.html">Προβολή e-shop ↗</a></div></div>
-  <div class="wrap" style="padding-bottom:60px">
-    <div class="tabs"><button class="on" data-t="ov" type="button">Επισκόπηση</button><button data-t="or" type="button">Παραγγελίες</button><button data-t="np" type="button">Νέο προϊόν</button></div>
+<body data-page="easy">
+<header class="top"><button class="back" id="back" type="button" aria-label="Πίσω" hidden>←</button><h1 id="ttl">Fairytale<small>η διαχείρισή μου</small></h1><a class="site" href="demo.html" target="_blank" rel="noopener">Δες το site ↗</a></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script src="easy.js"></script>
+<script>
+(async () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur = n => n.toLocaleString("el-GR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); };
+/* παίρνουμε τον κατάλογο από το site, χωρίς να τρέξει όλο το site */
+const code = await (await fetch("ft.js")).text();
+const S = new Function(code.slice(0, code.indexOf("\n(() => {")) + ";return S")();
+const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem("ft-"+k)) ?? d; }catch(e){ return d; } }, set(k, v){ localStorage.setItem("ft-"+k, JSON.stringify(v)); } };
+const img = r => { const f = (r || "").split("~")[0]; return f.startsWith("data:") ? f : `img/${f}.jpg`; };
+const allP = () => [...LS.get("custom", []), ...S.BASE];
+const first = p => img(p.cols[0][1][0]);
+const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
+const app = $("#app");
+let draft = {};
 
-    <div data-tab="ov">
-      <div class="kp"><div><small>Παραγγελίες · Δεκέμβριος</small><b id="k1"></b><em>+38% από τον Νοέμβριο</em></div><div><small>Τζίρος · Δεκέμβριος</small><b id="k2"></b><em>+41% από τον Νοέμβριο</em></div><div><small>Μέση αξία καλαθιού</small><b id="k3"></b><em>με 1,7 κομμάτια ανά παραγγελία</em></div><div><small>Ποσοστό αγοράς</small><b id="k4"></b><em>επισκέψεις που κατέληξαν σε αγορά</em></div></div>
-      <div class="ag">
-        <div>
-          <div class="pan"><h3>Τελευταίες παραγγελίες <small>δείγμα δεδομένων</small></h3><table class="at" id="ord"></table></div>
-          <div class="pan"><h3>Παραγγελίες αυτή την εβδομάδα <small>το Σάββατο είναι η πιο δυνατή μέρα</small></h3><div class="bars" id="bars"></div><div style="height:20px"></div></div>
-        </div>
-        <div>
-          <div class="pan"><h3>Πιο δημοφιλή <small>τεμάχια, 30 ημέρες</small></h3><div class="tp" id="top"></div></div>
-          <div class="pan"><h3>Τελειώνουν</h3><div class="lowst" id="low"></div></div>
-          <div class="pan"><h3>Κρατήσεις για δοκιμή <small>σήμερα και αύριο</small></h3><div class="lowst" id="bks"></div></div>
-          <div class="pan"><h3>Από πού έρχονται οι αγορές</h3><div id="src"></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div data-tab="or" hidden>
-      <div class="pan" style="margin-top:20px"><h3>Όλες οι παραγγελίες <small>αλλάζεις κατάσταση και η πελάτισσα ενημερώνεται αυτόματα με SMS</small></h3><table class="at" id="ordAll"></table></div>
-    </div>
-
-    <div data-tab="np" hidden>
-      <div class="ag" style="margin-top:20px">
-        <div class="pan"><h3>Νέο προϊόν <small>από το κινητό, όπως ανεβάζεις ένα post</small></h3>
-          <div class="np">
-            <div><div class="drop" id="drop">Πάτα για φωτογραφία<br>από το κινητό ή τον υπολογιστή</div><input type="file" id="nf" accept="image/*" hidden></div>
-            <div>
-              <label class="field"><span>Όνομα</span><input id="nn" placeholder="π.χ. Γούνινο γιλέκο με ζώνη"></label>
-              <div class="two"><label class="field"><span>Τιμή (€)</span><input id="np" type="number" step="0.1" inputmode="decimal" placeholder="49.90"></label><label class="field"><span>Κατηγορία</span><select id="nc"></select></label></div>
-              <div class="two"><label class="field"><span>Στυλ</span><select id="nb"></select></label><label class="field"><span>Χρώμα</span><select id="ncol"></select></label></div>
-              <p style="font-size:12px;color:var(--ink2);margin-bottom:6px">Μεγέθη</p><div class="chk" id="nsz"></div>
-              <label class="field"><span>Περιγραφή (προαιρετικά)</span><textarea id="nd" placeholder="Δύο-τρεις γραμμές, όπως στη λεζάντα του post"></textarea></label>
-              <p class="err" id="nerr"></p><button class="btn" style="width:100%" id="npub" type="button">Δημοσίευση στο e-shop</button><div id="nok"></div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="pan"><h3>Έτσι θα φαίνεται</h3><div id="nprev"></div></div>
-          <div class="pan"><h3>Ανέβηκαν από εδώ</h3><div id="cust"></div></div>
-        </div>
-      </div>
-    </div>
+const screens = {
+home(){
+  const vids = 0, cust = LS.get("custom", []).length;
+  title("Fairytale", "η διαχείρισή μου", false);
+  app.innerHTML = `<p class="hi">Καλημέρα! 👋</p><p class="sub">Τι θέλεις να κάνεις σήμερα;</p>
+  <div class="tiles">
+    <button class="tile big" data-go="video"><div class="ic">🎬</div><div><b>Ανέβασε βίντεο</b><br><span>Από το κινητό ή link από TikTok / Instagram</span></div></button>
+    <button class="tile" data-go="cloth"><div class="ic">👗</div><b>Νέο ρούχο</b><span>Φωτογραφία, τιμή, νούμερα</span></button>
+    <button class="tile" data-go="clothes"><div class="ic">🏷️</div><b>Τα ρούχα μου</b><span>Άλλαξε τιμή ή γράψε «τελείωσε»</span></button>
+    <button class="tile" data-go="videos"><div class="ic">📱</div><b>Τα βίντεό μου</b><span id="vc">Όσα έχεις ανεβάσει</span></button>
+    <a class="tile" href="demo.html" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">👀</div><b>Δες το site</b><span>Όπως το βλέπουν οι πελάτισσες</span></a>
   </div>
-</div>
-<script src="ft.js"></script>
+  <p class="demo">Demo: ό,τι ανεβάζεις μένει μόνο σε αυτή τη συσκευή.</p>`;
+  EZ.all().then(l => { const e = $("#vc"); if(e) e.textContent = l.length ? `${l.length} βίντεο στο site` : "Δεν έχεις ανεβάσει ακόμα"; });
+},
+
+video(){
+  title("Ανέβασε βίντεο", "3 απλά βήματα");
+  draft = {items: []};
+  app.innerHTML = `<div class="steps">
+   <div class="step" id="s1"><h2><i>1</i>Από πού είναι το βίντεο;</h2>
+     <div class="two"><button class="go alt" id="fromPhone" type="button"><span class="em">📱</span>Από το κινητό μου</button><button class="go alt" id="fromLink" type="button"><span class="em">🔗</span>Link από TikTok ή Instagram</button></div>
+     <input type="file" id="vf" accept="video/*" hidden>
+     <div id="v1"></div>
+   </div>
+   <div class="step" id="s2"><h2><i>2</i>Ποια ρούχα φαίνονται; <small style="font-weight:500;color:var(--mute);font-size:15px">(προαιρετικό)</small></h2>
+     <p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα πάνω τους. Κάτω από το βίντεο θα βγει κουμπί για να τα αγοράσουν.</p>
+     <input class="f search" id="q" placeholder="🔍 Ψάξε, π.χ. φόρεμα">
+     <div class="prods" id="pl"></div>
+   </div>
+   <div class="step" id="s3"><h2><i>3</i>Ένας τίτλος <small style="font-weight:500;color:var(--mute);font-size:15px">(προαιρετικό)</small></h2>
+     <input class="f" id="vt" placeholder="π.χ. Τα νέα φορέματα για τις γιορτές" maxlength="70">
+   </div>
+   <button class="go" id="pub" type="button" disabled>✓ Ανέβασέ το στο site</button>
+   <p class="err" id="err"></p>
+  </div>`;
+  const ready = () => { $("#pub").disabled = !(draft.blob || draft.src); $("#s1").classList.toggle("done", !!(draft.blob || draft.src)); };
+  $("#fromPhone").onclick = () => $("#vf").click();
+  $("#vf").onchange = e => { const f = e.target.files[0]; if(!f) return;
+    if(f.size > 150*1024*1024){ $("#v1").innerHTML = `<p class="err">Το βίντεο είναι πολύ μεγάλο. Διάλεξε ένα πιο σύντομο.</p>`; return; }
+    draft = {...draft, src:"file", blob:f, url:"", vid:""};
+    $("#v1").innerHTML = `<div class="pick has" style="margin-top:14px"><video src="${URL.createObjectURL(f)}" muted playsinline autoplay loop></video></div><p style="margin-top:10px;color:var(--ok);font-weight:700">✓ Το βίντεο μπήκε. <button class="sm" id="chg" type="button">Άλλαξέ το</button></p>`;
+    $("#chg").onclick = () => $("#vf").click(); ready(); };
+  $("#fromLink").onclick = () => {
+    $("#v1").innerHTML = `<div style="margin-top:14px"><button class="go" id="paste" type="button">📋 Επικόλλησε το link</button>
+      <input class="f" id="lk" placeholder="ή γράψε το link εδώ" style="margin-top:10px" inputmode="url">
+      <div class="hint"><b>Πώς παίρνω το link;</b><ol><li>Άνοιξε το βίντεο στο TikTok ή στο Instagram</li><li>Πάτα <b>Κοινοποίηση</b> ➜ <b>Αντιγραφή συνδέσμου</b></li><li>Γύρνα εδώ και πάτα το κόκκινο κουμπί</li></ol></div><div id="lkp"></div></div>`;
+    const use = async u => { const v = EZ.parse(u); if(!v){ $("#lkp").innerHTML = `<p class="err">Αυτό δεν μοιάζει με link από TikTok ή Instagram. Δοκίμασε ξανά.</p>`; draft.src = ""; ready(); return; }
+      $("#lkp").innerHTML = `<p style="margin-top:12px">Περίμενε λίγο…</p>`; await EZ.resolve(v); draft = {...draft, ...v, blob:null};
+      const e = EZ.embed(v); $("#lkp").innerHTML = (v.vid ? `<div class="pick has" style="margin-top:14px;padding:0"><iframe src="${e}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div>` : "") + `<p style="margin-top:10px;color:var(--ok);font-weight:700">✓ Βρήκαμε το βίντεο από ${v.src === "tiktok" ? "TikTok" : v.src === "instagram" ? "Instagram" : "YouTube"}.</p>`; ready(); };
+    $("#paste").onclick = async () => { try{ const t = await navigator.clipboard.readText(); $("#lk").value = t; use(t); }catch(e){ $("#lk").focus(); toast("Πάτα μέσα στο κουτί και κάνε Επικόλληση"); } };
+    $("#lk").oninput = e => { if(e.target.value.length > 15) use(e.target.value); };
+  };
+  const plist = () => { const q = ($("#q").value || "").toLowerCase(); $("#pl").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).slice(0, 30).map(p => `<button type="button" class="pp" data-p="${p.id}" aria-pressed="${draft.items.includes(p.id)}"><img src="${first(p)}" alt="" loading="lazy"><span>${esc(p.n)}</span></button>`).join(""); };
+  $("#q").oninput = plist; plist();
+  $("#pl").onclick = e => { const b = e.target.closest("[data-p]"); if(!b) return; const id = b.dataset.p; draft.items = draft.items.includes(id) ? draft.items.filter(x => x !== id) : [...draft.items, id]; b.setAttribute("aria-pressed", draft.items.includes(id)); };
+  $("#pub").onclick = async () => { $("#pub").disabled = true; $("#pub").textContent = "Ανεβαίνει…";
+    try{ await EZ.put({id:"v"+Date.now().toString(36), at:Date.now(), t:$("#vt").value.trim(), items:draft.items, src:draft.src, vid:draft.vid||"", url:draft.url||"", thumb:draft.thumb||"", blob:draft.blob||null});
+      done("Το βίντεο ανέβηκε!", "Το βλέπουν ήδη στην αρχική σελίδα" + (draft.items.length === 1 ? " και στο ρούχο που διάλεξες." : draft.items.length ? ` και στα ${draft.items.length} ρούχα που διάλεξες.` : "."), "video", "Ανέβασε κι άλλο βίντεο");
+    }catch(e){ $("#err").textContent = "Κάτι δεν πήγε καλά. Δοκίμασε ξανά."; $("#pub").disabled = false; $("#pub").textContent = "✓ Ανέβασέ το στο site"; } };
+},
+
+cloth(){
+  title("Νέο ρούχο", "4 απλά βήματα");
+  draft = {img:"", sz:["S","M","L"].filter(s => SIZES.includes(s)), c:Object.keys(S.CAT)[0]};
+  app.innerHTML = `<div class="steps">
+   <div class="step" id="c1"><h2><i>1</i>Φωτογραφία</h2><input type="file" id="pf" accept="image/*" hidden>
+     <button class="pick" id="pk" type="button"><div><span class="em">📷</span><b>Πάτα εδώ</b>για φωτογραφία ή από τη συλλογή</div></button></div>
+   <div class="step" id="c2"><h2><i>2</i>Πώς το λέμε;</h2><input class="f" id="pn" placeholder="π.χ. Κόκκινο βελούδινο φόρεμα" maxlength="60"></div>
+   <div class="step" id="c3"><h2><i>3</i>Τιμή</h2><div class="price"><input class="f" id="pp" type="number" inputmode="decimal" placeholder="0" min="1"></div></div>
+   <div class="step" id="c4"><h2><i>4</i>Νούμερα που έχεις</h2><div class="chips" id="psz"></div>
+     <h2 style="margin:22px 0 12px;font-size:18px">Τι είναι;</h2><div class="chips" id="pc"></div></div>
+   <button class="go" id="pub" type="button">✓ Ανέβασέ το στο site</button><p class="err" id="err"></p></div>`;
+  const chips = () => { $("#psz").innerHTML = SIZES.map(s => `<button class="chip" type="button" data-s="${esc(s)}" aria-pressed="${draft.sz.includes(s)}">${esc(s)}</button>`).join("");
+    $("#pc").innerHTML = Object.entries(S.CAT).map(([k, v]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${draft.c === k}" style="font-size:16px">${esc(v)}</button>`).join(""); };
+  chips();
+  $("#psz").onclick = e => { const b = e.target.closest("[data-s]"); if(!b) return; const s = b.dataset.s; draft.sz = draft.sz.includes(s) ? draft.sz.filter(x => x !== s) : [...draft.sz, s]; chips(); };
+  $("#pc").onclick = e => { const b = e.target.closest("[data-c]"); if(!b) return; draft.c = b.dataset.c; chips(); };
+  $("#pk").onclick = () => $("#pf").click();
+  $("#pf").onchange = e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"), w = 720, h = Math.round(im.height * w / im.width); c.width = w; c.height = h; c.getContext("2d").drawImage(im, 0, 0, w, h); draft.img = c.toDataURL("image/jpeg", .72); const k = $("#pk"); k.style.backgroundImage = `url(${draft.img})`; k.classList.add("has"); $("#c1").classList.add("done"); }; im.src = r.result; }; r.readAsDataURL(f); };
+  $("#pub").onclick = () => { const n = $("#pn").value.trim(), p = +$("#pp").value;
+    const miss = [!draft.img && "φωτογραφία", !n && "όνομα", !p && "τιμή", !draft.sz.length && "ένα νούμερο"].filter(Boolean);
+    if(miss.length){ $("#err").textContent = "Λείπει: " + miss.join(", ") + "."; return; }
+    const id = "custom-" + Date.now().toString(36), list = LS.get("custom", []);
+    list.unshift({id, n, c:draft.c, b:S.BRANDS ? S.BRANDS[0] : S.name, p, t:"Νέο", nw:1, custom:1, d:"Νέο κομμάτι στο κατάστημα.", cols:[[Object.keys(S.HEX)[0],[draft.img]]], sz:draft.sz});
+    try{ LS.set("custom", list); }catch(e){ $("#err").textContent = "Η φωτογραφία είναι πολύ μεγάλη για το demo. Δοκίμασε άλλη."; return; }
+    done("Το ρούχο ανέβηκε!", `Το «${esc(n)}» είναι ήδη στο site, στις Νέες αφίξεις.`, "cloth", "Πρόσθεσε κι άλλο ρούχο", `product.html?id=${id}`); };
+},
+
+clothes(){
+  title("Τα ρούχα μου", "πάτα για να αλλάξεις");
+  const ov = LS.get("ov", {});
+  app.innerHTML = `<input class="f search" id="q" placeholder="🔍 Ψάξε ρούχο"><div class="list" id="ls"></div>`;
+  const draw = () => { const q = ($("#q").value || "").toLowerCase(), o = LS.get("ov", {});
+    $("#ls").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
+      return `<div class="it ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b>
+      <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €</div>
+      <div class="acts"><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
+  $("#q").oninput = draw; draw();
+  $("#ls").addEventListener("change", e => { if(!e.target.matches("[data-price]")) return; const id = e.target.closest("[data-id]").dataset.id, v = +e.target.value; if(!v) return; const o = LS.get("ov", {}); o[id] = {...o[id], p:v}; LS.set("ov", o);
+    const c = LS.get("custom", []); const ci = c.find(x => x.id === id); if(ci){ ci.p = v; LS.set("custom", c); } toast("Η νέα τιμή φαίνεται ήδη στο site"); });
+  $("#ls").addEventListener("click", e => { const row = e.target.closest("[data-id]"); if(!row) return; const id = row.dataset.id;
+    if(e.target.closest("[data-off]")){ const o = LS.get("ov", {}); o[id] = {...o[id], off:!(o[id] && o[id].off)}; LS.set("ov", o); toast(o[id].off ? "Κρύφτηκε από το site" : "Φαίνεται ξανά στο site"); draw(); }
+    if(e.target.closest("[data-del]") && confirm("Να σβηστεί αυτό το ρούχο;")){ LS.set("custom", LS.get("custom", []).filter(x => x.id !== id)); toast("Σβήστηκε"); draw(); } });
+},
+
+async videos(){
+  title("Τα βίντεό μου", "όσα είναι στο site");
+  const l = await EZ.all();
+  if(!l.length){ app.innerHTML = `<div class="empty"><p style="font-size:48px">🎬</p><p>Δεν έχεις ανεβάσει ακόμα βίντεο.</p></div><button class="go" data-go="video">Ανέβασε το πρώτο</button>`; return; }
+  const P = allP();
+  app.innerHTML = `<div class="list">${l.map(v => `<div class="it" data-v="${v.id}">${v.src === "file" && v.blob ? `<video class="th" src="${URL.createObjectURL(v.blob)}#t=0.5" muted playsinline preload="metadata" style="width:86px;height:110px;object-fit:cover;border-radius:12px"></video>` : v.thumb ? `<img src="${esc(v.thumb)}" alt="">` : `<div class="th">${v.src === "tiktok" ? "🎵" : "📸"}</div>`}
+    <div><b>${esc(v.t || (v.src === "file" ? "Βίντεο από το κινητό" : v.src === "tiktok" ? "Βίντεο από TikTok" : "Βίντεο από Instagram"))}</b>
+    <p style="font-size:14px;color:var(--mute);margin:4px 0 8px">${(v.items || []).map(id => (P.find(p => p.id === id) || {}).n).filter(Boolean).join(", ") || "Χωρίς ρούχα"} · ${new Date(v.at).toLocaleDateString("el-GR")}</p>
+    <div class="acts"><button class="sm del" data-del type="button">Σβήσ' το</button></div></div></div>`).join("")}</div><div style="height:16px"></div><button class="go" data-go="video">+ Ανέβασε κι άλλο</button>`;
+  app.onclick = async e => { const d = e.target.closest("[data-del]"); if(!d) return; if(!confirm("Να σβηστεί το βίντεο από το site;")) return; await EZ.del(d.closest("[data-v]").dataset.v); toast("Σβήστηκε"); screens.videos(); };
+}
+};
+
+function title(t, s, back = true){ $("#ttl").innerHTML = `${esc(t)}<small>${esc(s)}</small>`; $("#back").hidden = !back; }
+function done(h, p, again, againT, view){ app.innerHTML = `<div class="okk"><div class="em">🎉</div><h2>${h}</h2><p>${p}</p><div class="row"><a class="go" href="${view || "demo.html"}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a><button class="go alt" data-go="${again}">${againT}</button><button class="go alt" data-go="home">Αρχή</button></div></div>`; scrollTo(0, 0); }
+const go = s => { location.hash = s === "home" ? "" : s; };
+const route = () => { app.onclick = null; const s = location.hash.slice(1) || "home"; (screens[s] || screens.home)(); scrollTo(0, 0); };
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); if(location.hash.slice(1) === g.dataset.go) route(); else go(g.dataset.go); } });
+$("#back").onclick = () => go("home");
+addEventListener("hashchange", route); route();
+})();
+</script>
 </body>
 </html>
