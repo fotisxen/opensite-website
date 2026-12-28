@@ -107,13 +107,21 @@ const code = await (await fetch("ft.js")).text();
 const S = new Function(code.slice(0, code.indexOf("\n(() => {")) + ";return S")();
 const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem("ft-"+k)) ?? d; }catch(e){ return d; } }, set(k, v){ localStorage.setItem("ft-"+k, JSON.stringify(v)); } };
 const img = r => { const f = (r || "").split("~")[0]; return f.startsWith("data:") ? f : `img/${f}.jpg`; };
-const withOv = p => { const o = LS.get("ov", {})[p.id]; return o ? {...p, ...(o.p ? {p:o.p} : {}), ...(o.sz && o.sz.length ? {sz:o.sz} : {}), ...(o.c ? {c:o.c} : {})} : p; };
+const withOv = p0 => { const p = [...LS.get("custom", []), ...S.BASE].find(x => x.id === p0.id) || p0, o = LS.get("ov", {})[p.id] || {}, sv = LS.get("sv", {});
+  let q = {...p, ...(o.p ? {p:o.p} : {}), ...(o.sz && o.sz.length ? {sz:o.sz} : {}), ...(o.c ? {c:o.c} : {}), ...(o.n ? {n:o.n} : {}), ...(o.d ? {d:o.d} : {})};
+  if(o.ph && o.ph.length) q.cols = q.cols.map((c, i) => i ? c : [c[0], [...o.ph, ...c[1]]]);
+  const pct = o.sale != null ? +o.sale : (+sv.saleAll && (!sv.saleCat || sv.saleCat === q.c) ? +sv.saleAll : 0);
+  if(pct > 0){ q.was = q.p; q.p = Math.round(q.p * (1 - pct / 100)); q.pct = pct; }
+  return q; };
 const pair = (a, b, on) => { if(a === b) return; const o = LS.get("ov", {}); for(const [x, y] of [[a, b], [b, a]]){ const m = new Set((o[x] && o[x].mates) || []); on ? m.add(y) : m.delete(y); o[x] = {...o[x], mates:[...m]}; } LS.set("ov", o); };
 const matesOf = id => ((LS.get("ov", {})[id] || {}).mates) || [];
 const allP = () => [...LS.get("custom", []), ...S.BASE].map(withOv);
 const first = p => img(p.cols[0][1][0]);
 const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
 const app = $("#app");
+const sales = () => { const O = LS.get("orders", []), d0 = new Date(); d0.setHours(0,0,0,0); const m0 = new Date(d0.getFullYear(), d0.getMonth(), 1);
+  const sum = t => O.filter(o => o.d >= t).reduce((a, o) => a + o.t, 0), cnt = t => O.filter(o => o.d >= t).length;
+  return `<div class="tiles" style="margin-bottom:14px"><div class="tile" style="min-height:0;background:var(--ok2);border-color:#cfe9da"><span style="color:var(--ok)">Σήμερα</span><b style="font-size:26px">${eur(sum(+d0))}</b><span>${cnt(+d0)} ${cnt(+d0) === 1 ? "παραγγελία" : "παραγγελίες"}</span></div><div class="tile" style="min-height:0"><span>Αυτόν τον μήνα</span><b style="font-size:26px">${eur(sum(+m0))}</b><span>${cnt(+m0)} ${cnt(+m0) === 1 ? "παραγγελία" : "παραγγελίες"}</span></div></div>`; };
 const PAGES = [["demo.html","Αρχική σελίδα","🏠","Η πρώτη σελίδα που βλέπουν"],["apopse.html","Πού πας απόψε;","✨","Ο τίτλος και το κείμενό της"],["shop.html","Κατάστημα","🛍️","Η σελίδα με όλα τα ρούχα"],["outfits.html","Σύνολα","👗","Ο τίτλος και το κείμενό της"],["giftcard.html","Δωροκάρτα","🎁","Κείμενα της δωροκάρτας"],["info.html","Βοήθεια & κατάστημα","ℹ️","Διεύθυνση, ωράριο, αποστολές, επιστροφές, ερωτήσεις"]];
 let draft = {};
 
@@ -121,13 +129,15 @@ const screens = {
 home(){
   const vids = 0, cust = LS.get("custom", []).length;
   title("Fairytale", "η διαχείρισή μου", false);
-  app.innerHTML = `<p class="hi">Καλημέρα! 👋</p><p class="sub">Τι θέλεις να κάνεις σήμερα;</p>
+  app.innerHTML = `<p class="hi">Καλημέρα! 👋</p><p class="sub">Τι θέλεις να κάνεις σήμερα;</p>${sales()}
   <div class="tiles">
     <button class="tile big" data-go="video"><div class="ic">🎬</div><div><b>Ανέβασε βίντεο</b><br><span>Από το κινητό ή link από TikTok / Instagram</span></div></button>
     <button class="tile" data-go="orders"><div class="ic">🛍️</div><b>Παραγγελίες</b><span id="oc">Ποιος αγόρασε τι</span></button>
     <button class="tile" data-go="cloth"><div class="ic">👗</div><b>Νέο ρούχο</b><span>Φωτογραφία, τιμή, νούμερα</span></button>
     <button class="tile" data-go="clothes"><div class="ic">🏷️</div><b>Τα ρούχα μου</b><span>Τιμή, νούμερα, «τελείωσε»</span></button>
     <button class="tile" data-go="videos"><div class="ic">📱</div><b>Τα βίντεό μου</b><span id="vc">Όσα έχεις ανεβάσει</span></button>
+    <button class="tile" data-go="offers"><div class="ic">💸</div><b>Προσφορές</b><span>Εκπτώσεις, κουπόνια, μεταφορικά</span></button>
+    <button class="tile" data-go="people"><div class="ic">💌</div><b>Πελάτισσες</b><span id="pc2">Newsletter και «ειδοποίησέ με»</span></button>
     <button class="tile" data-go="pages"><div class="ic">📝</div><b>Οι σελίδες μου</b><span>Κείμενα και φωτογραφίες σε κάθε σελίδα</span></button>
     <button class="tile" data-go="shop"><div class="ic">🏪</div><b>Στοιχεία μαγαζιού</b><span>Η κορδέλα πάνω και το κάτω μέρος</span></button>
     <a class="tile" href="demo.html" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">👀</div><b>Δες το site</b><span>Όπως το βλέπουν οι πελάτισσες</span></a>
@@ -279,6 +289,54 @@ orders(){
     $$("[data-st]", b.closest("[data-o]")).forEach(x => x.setAttribute("aria-pressed", x === b)); toast(b.dataset.st === "sent" ? "Στο κανονικό site η πελάτισσα παίρνει SMS ότι στάλθηκε" : "Αποθηκεύτηκε ✓"); };
 },
 
+offers(){
+  title("Προσφορές", "αποθηκεύεται μόνο του");
+  const draw = () => { const v = LS.get("sv", {}), cps = v.coupons || [], sa = +v.saleAll || 0, free = v.free ?? S.free ?? 60;
+    const onSale = allP().filter(p => p.pct);
+    app.innerHTML = `<div class="steps">
+     <div class="step"><h2><i>1</i>Έκπτωση σε όλα</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Για εκπτώσεις, Black Friday κτλ. Βγαίνει και πάνω πάνω στο site.</p>
+       <div class="chips">${[0,10,20,30,40,50].map(n => `<button class="chip" type="button" data-all="${n}" aria-pressed="${sa === n}">${n ? "-" + n + "%" : "Καμία"}</button>`).join("")}</div>
+       ${sa ? `<p style="margin:16px 0 10px;font-weight:700">Σε ποια;</p><div class="chips"><button class="chip" type="button" data-cat="" aria-pressed="${!v.saleCat}" style="font-size:16px">Σε όλο το μαγαζί</button>${Object.entries(S.CAT).map(([k, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${v.saleCat === k}" style="font-size:16px">${esc(n)}</button>`).join("")}</div>` : ""}</div>
+     <div class="step"><h2><i>2</i>Κωδικοί έκπτωσης</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Η πελάτισσα τον γράφει στο καλάθι. Π.χ. για story στο Instagram.</p>
+       <div class="list" style="margin-bottom:14px"><div class="it" style="grid-template-columns:1fr auto;padding:14px"><div><b>${esc(S.code)}</b><span style="color:var(--mute);font-size:15px">-10% · για όσες γράφονται στο newsletter</span></div><span class="sm on">✓</span></div>
+       ${cps.map((c, i) => `<div class="it" style="grid-template-columns:1fr auto;padding:14px;${c.on ? "" : "opacity:.55"}"><div><b>${esc(c.c)}</b><span style="color:var(--mute);font-size:15px">-${c.pct}%</span></div><div class="acts"><button class="sm ${c.on ? "on" : "off"}" data-cp="${i}" type="button">${c.on ? "✓ Ισχύει" : "Σταματημένος"}</button><button class="sm del" data-cpdel="${i}" type="button">✕</button></div></div>`).join("")}</div>
+       <input class="f" id="ncode" placeholder="Νέος κωδικός, π.χ. XMAS20" style="text-transform:uppercase;margin-bottom:10px" maxlength="16">
+       <div class="chips" id="npct">${[5,10,15,20,25,30].map(n => `<button class="chip" type="button" data-np="${n}" aria-pressed="${n === 10}">-${n}%</button>`).join("")}</div>
+       <button class="go" id="addcp" type="button" style="margin-top:14px;height:58px;font-size:18px">+ Φτιάξε τον κωδικό</button></div>
+     <div class="step"><h2><i>3</i>Δωρεάν μεταφορικά από</h2>
+       <div class="chips">${[[0,"Πάντα δωρεάν"],[40,"40 €"],[50,"50 €"],[60,"60 €"],[80,"80 €"],[100,"100 €"]].map(([n, t]) => `<button class="chip" type="button" data-free="${n}" aria-pressed="${free === n}">${t}</button>`).join("")}</div></div>
+     <div class="step"><h2><i>4</i>Ρούχα σε προσφορά τώρα</h2>${onSale.length ? `<div class="list">${onSale.map(p => `<button class="it" data-go="edit:${p.id}" style="text-align:left"><img src="${first(p)}" alt=""><div><b>${esc(p.n)}</b><p style="margin-top:6px"><s style="color:var(--mute)">${eur(p.was)}</s> <b style="color:var(--rose)">${eur(p.p)}</b> · -${p.pct}%</p></div></button>`).join("")}</div>` : `<p style="color:var(--mute)">Κανένα ακόμα. Για ένα μόνο ρούχο: Τα ρούχα μου ➜ ✏️ ➜ Προσφορά.</p>`}</div>
+    </div>`; };
+  draw();
+  const sv = ch => { LS.set("sv", {...LS.get("sv", {}), ...ch}); };
+  let np = 10;
+  app.onclick = e => { const t = e.target;
+    const a = t.closest("[data-all]"); if(a){ const n = +a.dataset.all; sv({saleAll:n}); toast(n ? `-${n}% μπήκε στο site ✓` : "Τέλος η έκπτωση"); draw(); return; }
+    const c = t.closest("[data-cat]"); if(c){ sv({saleCat:c.dataset.cat}); toast("Αποθηκεύτηκε ✓"); draw(); return; }
+    const f = t.closest("[data-free]"); if(f){ sv({free:+f.dataset.free}); toast(+f.dataset.free ? `Δωρεάν μεταφορικά από ${f.dataset.free} € ✓` : "Πάντα δωρεάν μεταφορικά ✓"); draw(); return; }
+    const p = t.closest("[data-np]"); if(p){ np = +p.dataset.np; $$("[data-np]").forEach(x => x.setAttribute("aria-pressed", x === p)); return; }
+    const cp = t.closest("[data-cp]"); if(cp){ const L = (LS.get("sv", {}).coupons || []).slice(); L[+cp.dataset.cp].on = !L[+cp.dataset.cp].on; sv({coupons:L}); draw(); return; }
+    const cd = t.closest("[data-cpdel]"); if(cd){ if(!confirm("Να σβηστεί ο κωδικός;")) return; const L = (LS.get("sv", {}).coupons || []).slice(); L.splice(+cd.dataset.cpdel, 1); sv({coupons:L}); draw(); return; }
+    if(t.closest("#addcp")){ const code = $("#ncode").value.trim().toUpperCase().replace(/\s+/g, ""); if(!code){ toast("Γράψε πρώτα τον κωδικό"); $("#ncode").focus(); return; }
+      const L = (LS.get("sv", {}).coupons || []).filter(x => x.c !== code); L.unshift({c:code, pct:np, on:1}); sv({coupons:L}); toast(`Ο κωδικός ${code} (-${np}%) ισχύει ✓`); draw(); }
+  };
+},
+
+people(){
+  title("Πελάτισσες", "ποιος αγόρασε, ποιος περιμένει");
+  const O = LS.get("orders", []), N = LS.get("notify", []), NL = LS.get("nlist", []), P = allP(), done = LS.get("ndone", {});
+  const by = {}; O.forEach(o => { const k = o.em || o.n; if(!k) return; by[k] = by[k] || {n:o.n, em:o.em, ph:o.ph, c:0, t:0, d:0}; by[k].c++; by[k].t += o.t; by[k].d = Math.max(by[k].d, o.d); });
+  const W = {}; N.forEach(x => { const k = x.id + "|" + x.sz; (W[k] = W[k] || {id:x.id, sz:x.sz, e:[]}).e.push(x.e); });
+  const card = (h, body) => `<div class="step"><h2>${h}</h2>${body}</div>`;
+  app.innerHTML = `<div class="steps">
+   ${card("🔔 Περιμένουν να ξαναέρθει", Object.values(W).length ? `<p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Όταν φέρεις το νούμερο, πάτα «Ήρθε!» και τους πάει email.</p><div class="list">${Object.values(W).map(w => { const p = P.find(x => x.id === w.id) || S.BASE.find(x => x.id === w.id); const k = w.id + "|" + w.sz; return p ? `<div class="it"><img src="${first(p)}" alt=""><div><b>${esc(p.n)}</b><p style="margin:4px 0 8px">Νούμερο <b>${esc(w.sz)}</b> · ${w.e.length} ${w.e.length === 1 ? "πελάτισσα" : "πελάτισσες"}</p>${done[k] ? `<span class="sm on">✓ Ειδοποιήθηκαν</span>` : `<button class="sm" data-came="${esc(k)}" style="border-color:var(--rose);color:var(--rose)" type="button">Ήρθε! Ειδοποίησέ τες</button>`}</div></div>` : ""; }).join("")}</div>` : `<p style="color:var(--mute)">Κανείς ακόμα. Όταν τελειώνει ένα νούμερο, οι πελάτισσες πατάνε «Ειδοποίησέ με» και εμφανίζονται εδώ.</p>`)}
+   ${card("🛍️ Πελάτισσες", Object.values(by).length ? `<div class="list">${Object.values(by).sort((a, b) => b.d - a.d).map(c => `<div class="it" style="grid-template-columns:1fr;padding:14px"><div><b>${esc(c.n || c.em)}</b><p style="font-size:15px;color:var(--mute);margin:4px 0">${c.c} ${c.c === 1 ? "παραγγελία" : "παραγγελίες"} · ${eur(c.t)}</p>${c.ph ? `<a href="tel:${esc(c.ph)}" style="font-size:16px">📞 ${esc(c.ph)}</a> ` : ""}${c.em ? `<a href="mailto:${esc(c.em)}" style="font-size:16px">✉️ ${esc(c.em)}</a>` : ""}</div></div>`).join("")}</div>` : `<p style="color:var(--mute)">Θα εμφανιστούν εδώ μόλις έρθουν παραγγελίες.</p>`)}
+   ${card(`💌 Newsletter <small style="font-weight:600;color:var(--mute);font-size:15px">${NL.length}</small>`, NL.length ? `<div class="list">${NL.map(x => `<div class="it" style="grid-template-columns:1fr;padding:12px 14px"><span>${esc(x.e)} <small style="color:var(--mute)">· ${new Date(x.d).toLocaleDateString("el-GR")}</small></span></div>`).join("")}</div><button class="go alt" id="cpy" type="button" style="margin-top:12px;height:56px;font-size:17px">📋 Αντιγραφή όλων των email</button>` : `<p style="color:var(--mute)">Κανείς ακόμα. Η φόρμα είναι κάτω κάτω στο site.</p>`)}
+  </div>`;
+  app.onclick = async e => { const c = e.target.closest("[data-came]"); if(c){ const d = LS.get("ndone", {}); d[c.dataset.came] = 1; LS.set("ndone", d); toast("Στο κανονικό site τους πάει email ότι ήρθε ✓"); screens.people(); return; }
+    if(e.target.closest("#cpy")){ try{ await navigator.clipboard.writeText(NL.map(x => x.e).join(", ")); toast("Αντιγράφηκαν ✓"); }catch(err){ toast("Δεν έγινε αντιγραφή"); } } };
+},
+
 edit(id){
   const p = allP().find(x => x.id === id); if(!p){ go("clothes"); return; }
   title("Αλλαγή ρούχου", "αποθηκεύεται μόνο του");
@@ -286,14 +344,21 @@ edit(id){
   const save = ch => { const o = LS.get("ov", {}); o[id] = {...o[id], ...ch}; LS.set("ov", o); };
   const cur = () => withOv(p), off = () => !!(LS.get("ov", {})[id] || {}).off;
   const draw = () => { const q = cur();
-    app.innerHTML = `<div class="it" style="grid-template-columns:110px 1fr;margin-bottom:18px"><img src="${first(q)}" alt="" style="width:110px;height:140px"><div><b style="font-size:20px">${esc(q.n)}</b><p style="color:var(--mute);margin-top:6px">${eur(q.p)}</p></div></div>
+    app.innerHTML = `<div class="it" style="grid-template-columns:110px 1fr;margin-bottom:18px"><img src="${first(q)}" alt="" style="width:110px;height:140px"><div><b style="font-size:20px">${esc(q.n)}</b><p style="color:var(--mute);margin-top:6px">${q.was ? `<s>${eur(q.was)}</s> <b style="color:var(--rose)">${eur(q.p)}</b>` : eur(q.p)}</p></div></div>
     <div class="steps">
-     <div class="step"><h2><i>1</i>Ποια νούμερα έχεις τώρα;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα ένα νούμερο για να το βγάλεις όταν τελειώσει, ή για να το βάλεις όταν έρθει.</p>
+     <div class="step"><h2><i>1</i>Όνομα, περιγραφή, φωτογραφίες</h2>
+       <input class="f" data-f="n" value="${esc(q.n)}" style="margin-bottom:10px;font-size:18px"><textarea class="f" data-f="d" rows="3" placeholder="Λίγα λόγια για το ρούχο (προαιρετικό)" style="font-size:17px">${esc(q.d || "")}</textarea>
+       <div class="prods" style="margin-top:12px">${(((LS.get("ov", {})[id] || {}).ph) || []).map((u, i) => `<button type="button" class="pp" data-rph="${i}"><img src="${u}" alt=""><span>✕ Βγάλ' την</span></button>`).join("")}<button type="button" class="pp" data-aph style="display:grid;place-items:center;min-height:120px;border:3px dashed #e3b9c0"><span style="font-size:15px;text-align:center">📷<br>Πρόσθεσε φωτογραφία</span></button></div>
+       <input type="file" id="eph" accept="image/*" hidden></div>
+     <div class="step"><h2><i>2</i>Ποια νούμερα έχεις τώρα;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα ένα νούμερο για να το βγάλεις όταν τελειώσει, ή για να το βάλεις όταν έρθει.</p>
        <div class="chips" id="esz">${sizes.map(z => `<button class="chip" type="button" data-s="${esc(z)}" aria-pressed="${q.sz.includes(z) && !off()}">${esc(z)}</button>`).join("")}</div>
        <p id="szn" style="margin-top:12px;font-weight:700;color:${off() ? "var(--rose)" : "var(--ok)"}">${off() ? "Δεν έχει κανένα νούμερο, δεν φαίνεται στο site." : "Στο site φαίνονται: " + q.sz.map(esc).join(", ")}</p></div>
-     <div class="step"><h2><i>2</i>Τι είναι;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Αν το έβαλες σε λάθος κατηγορία, πάτα τη σωστή.</p>
+     <div class="step"><h2><i>3</i>Τι είναι;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Αν το έβαλες σε λάθος κατηγορία, πάτα τη σωστή.</p>
        <div class="chips" id="ec">${Object.entries(S.CAT).map(([k, v]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${q.c === k}" style="font-size:16px">${esc(v)}</button>`).join("")}</div></div>
-     <div class="step"><h2><i>3</i>Τι ταιριάζει μαζί του;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Ό,τι πατήσεις βγαίνει στο «Ολοκλήρωσε το look», κάτω από αυτό το ρούχο, και το αντίστροφο.</p>
+     <div class="step"><h2><i>4</i>Προσφορά</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα την έκπτωση. Στο site βγαίνει η παλιά τιμή σβησμένη και η νέα δίπλα.</p>
+       <div class="chips">${[0,10,15,20,30,40,50].map(n => `<button class="chip" type="button" data-sale="${n}" aria-pressed="${(q.pct || 0) === n}">${n ? "-" + n + "%" : "Καμία"}</button>`).join("")}</div>
+       ${q.was ? `<p style="margin-top:12px;font-weight:700;color:var(--ok)">Από ${eur(q.was)} τώρα ${eur(q.p)}</p>` : ""}</div>
+     <div class="step"><h2><i>5</i>Τι ταιριάζει μαζί του;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Ό,τι πατήσεις βγαίνει στο «Ολοκλήρωσε το look», κάτω από αυτό το ρούχο, και το αντίστροφο.</p>
        <div class="prods" id="em">${allP().filter(x => x.id !== id).sort((a, b) => matesOf(id).includes(b.id) - matesOf(id).includes(a.id)).map(x => `<button type="button" class="pp" data-m="${x.id}" aria-pressed="${matesOf(id).includes(x.id)}"><img src="${first(x)}" alt="" loading="lazy"><span>${esc(x.n)}</span></button>`).join("")}</div></div>
      <button class="go" data-go="clothes" type="button">✓ Έτοιμο</button>
      <a class="go alt" href="product.html?id=${id}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a>
@@ -309,8 +374,17 @@ edit(id){
     const m = e.target.closest("[data-m]");
     if(m){ const on = !matesOf(id).includes(m.dataset.m); pair(id, m.dataset.m, on); m.setAttribute("aria-pressed", on); toast(on ? "Ταιριάζουν ✓" : "Βγήκε από το look"); return; }
     const c = e.target.closest("[data-c]");
-    if(c){ save({c:c.dataset.c}); toast("Μπήκε στα «" + S.CAT[c.dataset.c] + "» ✓"); draw(); }
+    if(c){ save({c:c.dataset.c}); toast("Μπήκε στα «" + S.CAT[c.dataset.c] + "» ✓"); draw(); return; }
+    const sl = e.target.closest("[data-sale]");
+    if(sl){ const n = +sl.dataset.sale; save({sale:n}); toast(n ? "Μπήκε σε προσφορά -" + n + "% ✓" : "Βγήκε από την προσφορά"); draw(); return; }
+    if(e.target.closest("[data-aph]")){ $("#eph").click(); return; }
+    const rp = e.target.closest("[data-rph]");
+    if(rp){ const o = LS.get("ov", {}), ph = ((o[id] || {}).ph || []).slice(); ph.splice(+rp.dataset.rph, 1); save({ph}); toast("Βγήκε η φωτογραφία"); draw(); }
   };
+  let tmr;
+  app.oninput = e => { const k = e.target.dataset.f; if(!k) return; clearTimeout(tmr); const v = e.target.value.trim(); tmr = setTimeout(() => { if(k === "n" && !v) return; save({[k]:v}); const c = LS.get("custom", []), ci = c.find(x => x.id === id); if(ci){ ci[k] = v; LS.set("custom", c); } toast("Αποθηκεύτηκε ✓"); }, 600); };
+  app.onchange = e => { if(e.target.id !== "eph") return; const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"), w = 720, h = Math.round(im.height * w / im.width); c.width = w; c.height = h; c.getContext("2d").drawImage(im, 0, 0, w, h);
+    const ph = [...(((LS.get("ov", {})[id] || {}).ph) || []), c.toDataURL("image/jpeg", .72)]; try{ save({ph}); toast("Η φωτογραφία μπήκε ✓"); }catch(err){ toast("Πολύ μεγάλη φωτογραφία για το demo"); } draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
 },
 
 clothes(){
@@ -320,7 +394,7 @@ clothes(){
   const draw = () => { const q = ($("#q").value || "").toLowerCase(), o = LS.get("ov", {});
     $("#ls").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
       return `<div class="it ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b>
-      <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €</div>
+      <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €${withOv(p).pct ? ` <b style="color:var(--rose);font-size:15px">-${withOv(p).pct}% ➜ ${eur(withOv(p).p)}</b>` : ""}</div>
       <p style="font-size:14px;color:var(--mute);margin:-2px 0 8px">${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}</p><div class="acts"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Νούμερα, είδος, look</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
   $("#q").oninput = draw; draw();
   $("#ls").addEventListener("change", e => { if(!e.target.matches("[data-price]")) return; const id = e.target.closest("[data-id]").dataset.id, v = +e.target.value; if(!v) return; const o = LS.get("ov", {}); o[id] = {...o[id], p:v}; LS.set("ov", o);

@@ -83,7 +83,16 @@ const IG = "https://www.instagram.com/"+S.ig+"/", DM = "https://ig.me/m/"+S.ig;
 /* ---------- κατάλογος ---------- */
 const {HEX, CAT, COLL, BRANDS, BASE, LOOKS, STORES} = S;
 const OV = store.get("ov", {});
-const P = [...store.get("custom", []), ...BASE].filter(p => !(OV[p.id] && OV[p.id].off)).map(p => { const o = OV[p.id]; return o ? {...p, ...(o.p ? {p: o.p} : {}), ...(o.sz && o.sz.length ? {sz: o.sz} : {}), ...(o.c ? {c: o.c} : {})} : p; });
+/* αλλαγές από το απλό διαχειριστικό: τιμή, νούμερα, είδος, όνομα, περιγραφή, φωτογραφίες, προσφορές */
+const r2 = n => Math.round(n * 100) / 100, SALE = +(S.saleAll || 0);
+const P = [...store.get("custom", []), ...BASE].filter(p => !(OV[p.id] && OV[p.id].off)).map(p => { const o = OV[p.id] || {};
+  let q = {...p, ...(o.p ? {p: o.p} : {}), ...(o.sz && o.sz.length ? {sz: o.sz} : {}), ...(o.c ? {c: o.c} : {}), ...(o.n ? {n: o.n} : {}), ...(o.d ? {d: o.d} : {})};
+  if(o.ph && o.ph.length) q.cols = q.cols.map((c, i) => i ? c : [c[0], [...o.ph, ...c[1]]]);
+  const pct = o.sale != null ? +o.sale : (SALE && (!S.saleCat || S.saleCat === q.c) ? SALE : 0);
+  if(pct > 0){ q.was = q.p; q.p = Math.round(q.p * (1 - pct / 100)); q.t = "-" + pct + "%"; }
+  return q; });
+if(SALE > 0) S.ann = [`<b>-${SALE}%</b> ${S.saleCat && CAT[S.saleCat] ? "σε " + CAT[S.saleCat].toLowerCase() : "σε όλο το μαγαζί"}`, ...S.ann];
+if(P.some(p => p.was)){ COLL.sale = COLL.sale || "Προσφορές"; if(!S.nav.some(n => n[2] === "sale")) S.nav.splice(1, 0, ["shop.html?col=sale", "Προσφορές", "sale", "hot"]); }
 const byId = id => P.find(x => x.id === id);
 const photos = (p, ci = 0) => { const c = p.cols[ci]; return (c && c[1].length) ? c[1] : p.cols[0][1]; };
 const src = f => f.startsWith("data:") ? f : `img/${f}.jpg`;
@@ -161,7 +170,7 @@ $("#drX").onclick = closeDr; $("#scrim").onclick = () => { closeDr(); const sr =
 $("#lbX").onclick = () => $("#lb").classList.remove("on"); $("#lb").onclick = () => $("#lb").classList.remove("on");
 addEventListener("keydown", e => { if(e.key === "Escape"){ closeDr(); $("#lb").classList.remove("on"); mm.classList.remove("on"); const sr = $("#srch"); sr && sr.classList.remove("on"); $("#scrim").classList.remove("on"); } });
 document.addEventListener("click", e => { const z = e.target.closest(".zoom"); if(!z) return; const im = z.querySelector("img"); if(!im) return; $("#lbImg").src = im.src; $("#lbImg").alt = im.alt; $("#lb").classList.add("on"); });
-if(SHOP) $("#news").onsubmit = e => { e.preventDefault(); store.set("nl", 1); toast("Καλώς ήρθες! Ο κωδικός σου: "+S.code); e.target.reset(); };
+if(SHOP) $("#news").onsubmit = e => { e.preventDefault(); store.set("nl", 1); { const m = (e.target.querySelector("input[type=email]") || e.target.querySelector("input") || {}).value; if(m){ const L = store.get("nlist", []); if(!L.some(x => x.e === m)) L.unshift({e:m, d:Date.now()}); store.set("nlist", L); } } toast("Καλώς ήρθες! Ο κωδικός σου: "+S.code); e.target.reset(); };
 
 /* ---------- αναζήτηση ---------- */
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -202,7 +211,9 @@ const SHIP = {acs:["ACS στην πόρτα σου","1-2 εργάσιμες σε
 const PAY = {card:["Κάρτα","Visa, Mastercard, Apple Pay, Google Pay",0],iris:["IRIS","Από την εφαρμογή της τράπεζάς σου",0],cod:["Αντικαταβολή","Πληρώνεις όταν το παραλάβεις, μόνο στην Ελλάδα",2]};
 let co = {ship:"acs", pay:"card", step:1, code:""};
 const LOCK = S.lock;
-const disc = () => co.code === S.code ? Math.round(cart.filter(i=>!i.gift).reduce((a,i)=>a+lineP(i)*i.q,0)*10)/100 : 0;
+const COUP = () => [{c:S.code, pct:10, on:1}, ...(S.coupons || [])].filter(x => x.on);
+const cpct = () => (COUP().find(x => x.c === co.code) || {}).pct || 0;
+const disc = () => Math.round(cart.filter(i=>!i.gift).reduce((a,i)=>a+lineP(i)*i.q,0)*cpct())/100;
 const shipCost = () => { if(cart.every(i=>i.gift)) return 0; const c = SHIP[co.ship][2]; if(co.ship === "world") return sub() >= 150 ? 0 : c; return sub() >= FREE ? 0 : c; };
 const totals = () => { const s = sub(), d = disc(), sh = shipCost(), cod = co.ship === "world" ? 0 : PAY[co.pay][2]; return {s,d,sh,cod,t:s-d+sh+cod}; };
 function openCart(){ co.step = 1; openDr("Καλάθι", cartHTML(), bindCart); }
@@ -223,7 +234,7 @@ const cartHTML = () => {
    <p class="stepn">3 · Πληρωμή</p>${opt("pay", co.ship==="world" ? {card:PAY.card} : PAY, co.ship==="world" ? "card" : co.pay)}
    <div style="display:flex;gap:8px;margin:16px 0 6px"><input id="code" placeholder="Κωδικός έκπτωσης" value="${co.code}" style="flex:1;height:44px;padding:0 12px;box-shadow:inset 0 0 0 1px var(--line2);background:#fff;text-transform:uppercase"><button class="btn btn-o" style="height:44px;padding:0 16px" id="codeBtn" type="button">Εφαρμογή</button></div>
    ${store.get("nl",0)&&!co.code?`<p class="small">Έχεις κωδικό από το newsletter: <button class="lnk" id="useCode">${S.code}</button></p>`:""}
-   <div style="margin-top:12px"><div class="sumr"><span>Προϊόντα</span><span>${eur(T.s)}</span></div>${T.d?`<div class="sumr d"><span>Κωδικός ${S.code} (-10%)</span><span>−${eur(T.d)}</span></div>`:""}<div class="sumr"><span>Αποστολή</span><span>${T.sh?eur(T.sh):"Δωρεάν"}</span></div>${T.cod?`<div class="sumr"><span>Αντικαταβολή</span><span>${eur(T.cod)}</span></div>`:""}<div class="sumr t"><span>Σύνολο</span><span>${eur(T.t)}</span></div></div>
+   <div style="margin-top:12px"><div class="sumr"><span>Προϊόντα</span><span>${eur(T.s)}</span></div>${T.d?`<div class="sumr d"><span>Κωδικός ${co.code} (-${cpct()}%)</span><span>−${eur(T.d)}</span></div>`:""}<div class="sumr"><span>Αποστολή</span><span>${T.sh?eur(T.sh):"Δωρεάν"}</span></div>${T.cod?`<div class="sumr"><span>Αντικαταβολή</span><span>${eur(T.cod)}</span></div>`:""}<div class="sumr t"><span>Σύνολο</span><span>${eur(T.t)}</span></div></div>
    <p class="err" id="cerr"></p><button class="btn" style="width:100%" id="place">${co.pay==="card"?"Πληρωμή "+eur(T.t):co.pay==="iris"?"Πληρωμή με IRIS":"Ολοκλήρωση παραγγελίας"}</button>
    <p class="small" style="text-align:center;margin-top:10px">${co.pay==="card"?"Ασφαλής πληρωμή μέσω τράπεζας. Δεν αποθηκεύουμε στοιχεία κάρτας.":"Θα λάβεις email επιβεβαίωσης με τον αριθμό παραγγελίας."}</p>`; };
 const bindCart = b => {
@@ -235,7 +246,7 @@ const bindCart = b => {
     if(t.closest("#goCo")){ co.step = 2; $("#drT").textContent = "Ταμείο"; b.innerHTML = cartHTML(); b.scrollTop = 0; }
     if(t.closest("#back")){ co.step = 1; $("#drT").textContent = "Καλάθι"; b.innerHTML = cartHTML(); }
     if(t.closest("#useCode")){ co.code = S.code; b.innerHTML = cartHTML(); toast("Ο κωδικός εφαρμόστηκε"); }
-    if(t.closest("#codeBtn")){ const v = $("#code").value.trim().toUpperCase(); if(v === S.code){ co.code = v; b.innerHTML = cartHTML(); toast("Ο κωδικός εφαρμόστηκε"); } else { $("#cerr").textContent = "Ο κωδικός δεν ισχύει."; } }
+    if(t.closest("#codeBtn")){ const v = $("#code").value.trim().toUpperCase(); if(COUP().some(x => x.c === v)){ co.code = v; b.innerHTML = cartHTML(); toast("Ο κωδικός εφαρμόστηκε"); } else { $("#cerr").textContent = "Ο κωδικός δεν ισχύει."; } }
     if(t.closest("#place")){ const n = $("#cn").value.trim(), m = $("#cm").value, em = $("#ce").value.trim(), a = $("#ca").value.trim();
       if(!n || m.replace(/\D/g,"").length < 10 || !/^\S+@\S+\.\S+$/.test(em) || !a){ $("#cerr").textContent = "Συμπλήρωσε email, ονοματεπώνυμο, κινητό και διεύθυνση ή locker."; return; }
       store.set("me", {n, m, e:em});
