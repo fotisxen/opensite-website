@@ -107,6 +107,8 @@ const S = new Function(code.slice(0, code.indexOf("\n(() => {")) + ";return S")(
 const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem("ft-"+k)) ?? d; }catch(e){ return d; } }, set(k, v){ localStorage.setItem("ft-"+k, JSON.stringify(v)); } };
 const img = r => { const f = (r || "").split("~")[0]; return f.startsWith("data:") ? f : `img/${f}.jpg`; };
 const withOv = p => { const o = LS.get("ov", {})[p.id]; return o ? {...p, ...(o.p ? {p:o.p} : {}), ...(o.sz && o.sz.length ? {sz:o.sz} : {}), ...(o.c ? {c:o.c} : {})} : p; };
+const pair = (a, b, on) => { if(a === b) return; const o = LS.get("ov", {}); for(const [x, y] of [[a, b], [b, a]]){ const m = new Set((o[x] && o[x].mates) || []); on ? m.add(y) : m.delete(y); o[x] = {...o[x], mates:[...m]}; } LS.set("ov", o); };
+const matesOf = id => ((LS.get("ov", {})[id] || {}).mates) || [];
 const allP = () => [...LS.get("custom", []), ...S.BASE].map(withOv);
 const first = p => img(p.cols[0][1][0]);
 const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
@@ -139,7 +141,7 @@ video(){
      <div id="v1"></div>
    </div>
    <div class="step" id="s2"><h2><i>2</i>Ποια ρούχα φαίνονται; <small style="font-weight:500;color:var(--mute);font-size:15px">(προαιρετικό)</small></h2>
-     <p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα πάνω τους. Κάτω από το βίντεο θα βγει κουμπί για να τα αγοράσουν.</p>
+     <p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα πάνω τους. Κάτω από το βίντεο θα βγει κουμπί για να τα αγοράσουν, και θα εμφανίζονται το ένα στο «Ολοκλήρωσε το look» του άλλου.</p>
      <input class="f search" id="q" placeholder="🔍 Ψάξε, π.χ. φόρεμα">
      <div class="prods" id="pl"></div>
    </div>
@@ -170,6 +172,7 @@ video(){
   $("#q").oninput = plist; plist();
   $("#pl").onclick = e => { const b = e.target.closest("[data-p]"); if(!b) return; const id = b.dataset.p; draft.items = draft.items.includes(id) ? draft.items.filter(x => x !== id) : [...draft.items, id]; b.setAttribute("aria-pressed", draft.items.includes(id)); };
   $("#pub").onclick = async () => { $("#pub").disabled = true; $("#pub").textContent = "Ανεβαίνει…";
+    draft.items.forEach(a => draft.items.forEach(b => pair(a, b, true)));
     try{ await EZ.put({id:"v"+Date.now().toString(36), at:Date.now(), t:$("#vt").value.trim(), items:draft.items, src:draft.src, vid:draft.vid||"", url:draft.url||"", thumb:draft.thumb||"", blob:draft.blob||null});
       done("Το βίντεο ανέβηκε!", "Το βλέπουν ήδη στην αρχική σελίδα" + (draft.items.length === 1 ? " και στο ρούχο που διάλεξες." : draft.items.length ? ` και στα ${draft.items.length} ρούχα που διάλεξες.` : "."), "video", "Ανέβασε κι άλλο βίντεο");
     }catch(e){ $("#err").textContent = "Κάτι δεν πήγε καλά. Δοκίμασε ξανά."; $("#pub").disabled = false; $("#pub").textContent = "✓ Ανέβασέ το στο site"; } };
@@ -216,6 +219,8 @@ edit(id){
        <p id="szn" style="margin-top:12px;font-weight:700;color:${off() ? "var(--rose)" : "var(--ok)"}">${off() ? "Δεν έχει κανένα νούμερο, δεν φαίνεται στο site." : "Στο site φαίνονται: " + q.sz.map(esc).join(", ")}</p></div>
      <div class="step"><h2><i>2</i>Τι είναι;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Αν το έβαλες σε λάθος κατηγορία, πάτα τη σωστή.</p>
        <div class="chips" id="ec">${Object.entries(S.CAT).map(([k, v]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${q.c === k}" style="font-size:16px">${esc(v)}</button>`).join("")}</div></div>
+     <div class="step"><h2><i>3</i>Τι ταιριάζει μαζί του;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Ό,τι πατήσεις βγαίνει στο «Ολοκλήρωσε το look», κάτω από αυτό το ρούχο, και το αντίστροφο.</p>
+       <div class="prods" id="em">${allP().filter(x => x.id !== id).sort((a, b) => matesOf(id).includes(b.id) - matesOf(id).includes(a.id)).map(x => `<button type="button" class="pp" data-m="${x.id}" aria-pressed="${matesOf(id).includes(x.id)}"><img src="${first(x)}" alt="" loading="lazy"><span>${esc(x.n)}</span></button>`).join("")}</div></div>
      <button class="go" data-go="clothes" type="button">✓ Έτοιμο</button>
      <a class="go alt" href="product.html?id=${id}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a>
     </div>`; };
@@ -227,6 +232,8 @@ edit(id){
       if(!list.length){ save({off:true}); toast("Τελείωσαν όλα τα νούμερα, κρύφτηκε από το site"); }
       else { save({sz:list, off:false}); toast("Αποθηκεύτηκε ✓"); }
       draw(); return; }
+    const m = e.target.closest("[data-m]");
+    if(m){ const on = !matesOf(id).includes(m.dataset.m); pair(id, m.dataset.m, on); m.setAttribute("aria-pressed", on); toast(on ? "Ταιριάζουν ✓" : "Βγήκε από το look"); return; }
     const c = e.target.closest("[data-c]");
     if(c){ save({c:c.dataset.c}); toast("Μπήκε στα «" + S.CAT[c.dataset.c] + "» ✓"); draw(); }
   };
@@ -240,7 +247,7 @@ clothes(){
     $("#ls").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
       return `<div class="it ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b>
       <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €</div>
-      <p style="font-size:14px;color:var(--mute);margin:-2px 0 8px">${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}</p><div class="acts"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Νούμερα & είδος</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
+      <p style="font-size:14px;color:var(--mute);margin:-2px 0 8px">${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}</p><div class="acts"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Νούμερα, είδος, look</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
   $("#q").oninput = draw; draw();
   $("#ls").addEventListener("change", e => { if(!e.target.matches("[data-price]")) return; const id = e.target.closest("[data-id]").dataset.id, v = +e.target.value; if(!v) return; const o = LS.get("ov", {}); o[id] = {...o[id], p:v}; LS.set("ov", o);
     const c = LS.get("custom", []); const ci = c.find(x => x.id === id); if(ci){ ci.p = v; LS.set("custom", c); } toast("Η νέα τιμή φαίνεται ήδη στο site"); });
