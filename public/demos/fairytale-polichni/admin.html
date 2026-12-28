@@ -84,6 +84,15 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--rose)}
 .pp[aria-pressed=true]:after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:17px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:40px;font-size:17px;transition:.25s;z-index:20;width:max-content;max-width:calc(100vw - 32px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.mini{grid-template-columns:repeat(3,1fr);gap:10px}
+.mini .tile{min-height:0;padding:14px 6px 12px;align-items:center;text-align:center;gap:6px;border-radius:18px;position:relative}
+.mini .tile .ic{width:46px;height:46px;font-size:25px;border-radius:14px}
+.mini .tile b{font-size:15px;line-height:1.2}
+.mini .tile span{display:none}
+.mini .tile.big{flex-direction:row;text-align:left;padding:14px 16px;gap:14px}
+.mini .tile.big b{font-size:19px}.mini .tile.big span{display:inline;font-size:14px}
+.mini .tile i.bd{position:absolute;top:6px;right:6px;background:var(--rose);color:#fff;font:700 12px/1 Manrope,sans-serif;font-style:normal;border-radius:20px;padding:5px 8px}
+.sl{display:flex;gap:10px;margin-bottom:12px}.sl div{flex:1;border-radius:16px;padding:10px 14px;border:2px solid var(--line);background:var(--card)}.sl small{display:block;font-size:13px;color:var(--mute)}.sl b{font-size:20px}
 .demo{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
 .search{margin-bottom:12px}
@@ -121,7 +130,7 @@ const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
 const app = $("#app");
 const sales = () => { const O = LS.get("orders", []), d0 = new Date(); d0.setHours(0,0,0,0); const m0 = new Date(d0.getFullYear(), d0.getMonth(), 1);
   const sum = t => O.filter(o => o.d >= t).reduce((a, o) => a + o.t, 0), cnt = t => O.filter(o => o.d >= t).length;
-  return `<div class="tiles" style="margin-bottom:14px"><div class="tile" style="min-height:0;background:var(--ok2);border-color:#cfe9da"><span style="color:var(--ok)">Σήμερα</span><b style="font-size:26px">${eur(sum(+d0))}</b><span>${cnt(+d0)} ${cnt(+d0) === 1 ? "παραγγελία" : "παραγγελίες"}</span></div><div class="tile" style="min-height:0"><span>Αυτόν τον μήνα</span><b style="font-size:26px">${eur(sum(+m0))}</b><span>${cnt(+m0)} ${cnt(+m0) === 1 ? "παραγγελία" : "παραγγελίες"}</span></div></div>`; };
+  return `<div class="sl"><div style="background:var(--ok2);border-color:#cfe9da"><small>Σήμερα · ${cnt(+d0)}</small><b>${eur(sum(+d0))}</b></div><div><small>Μήνας · ${cnt(+m0)}</small><b>${eur(sum(+m0))}</b></div></div>`; };
 const PAGES = [["demo.html","Αρχική σελίδα","🏠","Η πρώτη σελίδα που βλέπουν"],["apopse.html","Πού πας απόψε;","✨","Ο τίτλος και το κείμενό της"],["shop.html","Κατάστημα","🛍️","Η σελίδα με όλα τα ρούχα"],["outfits.html","Σύνολα","👗","Ο τίτλος και το κείμενό της"],["giftcard.html","Δωροκάρτα","🎁","Κείμενα της δωροκάρτας"],["info.html","Βοήθεια & κατάστημα","ℹ️","Διεύθυνση, ωράριο, αποστολές, επιστροφές, ερωτήσεις"],["legal.html","Όροι & πολιτικές","⚖️","ΑΦΜ, email, όροι, απόρρητο, cookies"]];
 let draft = {};
 
@@ -129,21 +138,21 @@ const screens = {
 home(){
   const vids = 0, cust = LS.get("custom", []).length;
   title("Fairytale", "η διαχείρισή μου", false);
-  app.innerHTML = `<p class="hi">Καλημέρα! 👋</p><p class="sub">Τι θέλεις να κάνεις σήμερα;</p>${sales()}
-  <div class="tiles">
-    <button class="tile big" data-go="video"><div class="ic">🎬</div><div><b>Ανέβασε βίντεο</b><br><span>Από το κινητό ή link από TikTok / Instagram</span></div></button>
+  app.innerHTML = `<p class="hi" style="font-size:24px;margin:0 0 12px">Καλημέρα! 👋</p>${sales()}
+  <div class="tiles mini">
+    <button class="tile big" data-go="video" style="grid-column:1/-1"><div class="ic">🎬</div><div><b>Ανέβασε βίντεο</b><br><span>Από το κινητό ή link από TikTok / Instagram</span></div></button>
     <button class="tile" data-go="orders"><div class="ic">🛍️</div><b>Παραγγελίες</b><span id="oc">Ποιος αγόρασε τι</span></button>
     <button class="tile" data-go="cloth"><div class="ic">👗</div><b>Νέο ρούχο</b><span>Φωτογραφία, τιμή, νούμερα</span></button>
     <button class="tile" data-go="clothes"><div class="ic">🏷️</div><b>Τα ρούχα μου</b><span>Τιμή, νούμερα, «τελείωσε»</span></button>
-    <button class="tile" data-go="videos"><div class="ic">📱</div><b>Τα βίντεό μου</b><span id="vc">Όσα έχεις ανεβάσει</span></button>
+    <button class="tile" data-go="videos"><div class="ic">📱</div><b>Βίντεο</b><span id="vc">Όσα έχεις ανεβάσει</span></button>
     <button class="tile" data-go="offers"><div class="ic">💸</div><b>Προσφορές</b><span>Εκπτώσεις, κουπόνια, μεταφορικά</span></button>
     <button class="tile" data-go="people"><div class="ic">💌</div><b>Πελάτισσες</b><span id="pc2">Newsletter και «ειδοποίησέ με»</span></button>
-    <button class="tile" data-go="pages"><div class="ic">📝</div><b>Οι σελίδες μου</b><span>Κείμενα και φωτογραφίες σε κάθε σελίδα</span></button>
-    <button class="tile" data-go="shop"><div class="ic">🏪</div><b>Στοιχεία μαγαζιού</b><span>Η κορδέλα πάνω και το κάτω μέρος</span></button>
+    <button class="tile" data-go="pages"><div class="ic">📝</div><b>Σελίδες</b><span>Κείμενα και φωτογραφίες σε κάθε σελίδα</span></button>
+    <button class="tile" data-go="shop"><div class="ic">🏪</div><b>Μαγαζί</b><span>Η κορδέλα πάνω και το κάτω μέρος</span></button>
     <a class="tile" href="demo.html" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">👀</div><b>Δες το site</b><span>Όπως το βλέπουν οι πελάτισσες</span></a>
   </div>
-  <p class="demo">Demo: ό,τι ανεβάζεις μένει μόνο σε αυτή τη συσκευή.</p>`;
-  { const n = LS.get("orders", []).filter(o => (LS.get("ost", {})[o.no] || "new") === "new").length, e = $("#oc"); if(e && n) e.innerHTML = `<b style="color:var(--rose)">${n} νέ${n === 1 ? "α" : "ες"}</b>`; }
+  <p class="demo" style="margin-top:14px">Demo: ό,τι ανεβάζεις μένει μόνο σε αυτή τη συσκευή.</p>`;
+  { const n = LS.get("orders", []).filter(o => (LS.get("ost", {})[o.no] || "new") === "new").length, e = $("#oc"); if(e && n) e.closest(".tile").insertAdjacentHTML("beforeend", `<i class="bd">${n} νέ${n === 1 ? "α" : "ες"}</i>`); }
   EZ.all().then(l => { const e = $("#vc"); if(e) e.textContent = l.length ? `${l.length} βίντεο στο site` : "Δεν έχεις ανεβάσει ακόμα"; });
 },
 
