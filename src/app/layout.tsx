@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   },
   description:
     "Modern digital solutions designed for real business growth. Websites, e-shops, desktop and mobile apps, intranets and SPFx, CRM systems, and SEO strategy.",
+  other: {
+    // Ownership check for the Google Business Profile listing. Google reads it
+    // from the <head> of the home page; removing it can undo the verification.
+    "business-profile-verification": "X4CeBY-EtNr2Y8sua_hCdO25u75a1EihajQVpXjbXlk",
+  },
 };
 
 export default function RootLayout({
