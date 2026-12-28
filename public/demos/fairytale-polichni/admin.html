@@ -106,7 +106,8 @@ const code = await (await fetch("ft.js")).text();
 const S = new Function(code.slice(0, code.indexOf("\n(() => {")) + ";return S")();
 const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem("ft-"+k)) ?? d; }catch(e){ return d; } }, set(k, v){ localStorage.setItem("ft-"+k, JSON.stringify(v)); } };
 const img = r => { const f = (r || "").split("~")[0]; return f.startsWith("data:") ? f : `img/${f}.jpg`; };
-const allP = () => [...LS.get("custom", []), ...S.BASE];
+const withOv = p => { const o = LS.get("ov", {})[p.id]; return o ? {...p, ...(o.p ? {p:o.p} : {}), ...(o.sz && o.sz.length ? {sz:o.sz} : {}), ...(o.c ? {c:o.c} : {})} : p; };
+const allP = () => [...LS.get("custom", []), ...S.BASE].map(withOv);
 const first = p => img(p.cols[0][1][0]);
 const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
 const app = $("#app");
@@ -201,6 +202,36 @@ cloth(){
     done("Το ρούχο ανέβηκε!", `Το «${esc(n)}» είναι ήδη στο site, στις Νέες αφίξεις.`, "cloth", "Πρόσθεσε κι άλλο ρούχο", `product.html?id=${id}`); };
 },
 
+edit(id){
+  const p = allP().find(x => x.id === id); if(!p){ go("clothes"); return; }
+  title("Αλλαγή ρούχου", "αποθηκεύεται μόνο του");
+  const sizes = [...new Set([...SIZES, ...p.sz])];
+  const save = ch => { const o = LS.get("ov", {}); o[id] = {...o[id], ...ch}; LS.set("ov", o); };
+  const cur = () => withOv(p), off = () => !!(LS.get("ov", {})[id] || {}).off;
+  const draw = () => { const q = cur();
+    app.innerHTML = `<div class="it" style="grid-template-columns:110px 1fr;margin-bottom:18px"><img src="${first(q)}" alt="" style="width:110px;height:140px"><div><b style="font-size:20px">${esc(q.n)}</b><p style="color:var(--mute);margin-top:6px">${eur(q.p)}</p></div></div>
+    <div class="steps">
+     <div class="step"><h2><i>1</i>Ποια νούμερα έχεις τώρα;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Πάτα ένα νούμερο για να το βγάλεις όταν τελειώσει, ή για να το βάλεις όταν έρθει.</p>
+       <div class="chips" id="esz">${sizes.map(z => `<button class="chip" type="button" data-s="${esc(z)}" aria-pressed="${q.sz.includes(z) && !off()}">${esc(z)}</button>`).join("")}</div>
+       <p id="szn" style="margin-top:12px;font-weight:700;color:${off() ? "var(--rose)" : "var(--ok)"}">${off() ? "Δεν έχει κανένα νούμερο, δεν φαίνεται στο site." : "Στο site φαίνονται: " + q.sz.map(esc).join(", ")}</p></div>
+     <div class="step"><h2><i>2</i>Τι είναι;</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Αν το έβαλες σε λάθος κατηγορία, πάτα τη σωστή.</p>
+       <div class="chips" id="ec">${Object.entries(S.CAT).map(([k, v]) => `<button class="chip" type="button" data-c="${k}" aria-pressed="${q.c === k}" style="font-size:16px">${esc(v)}</button>`).join("")}</div></div>
+     <button class="go" data-go="clothes" type="button">✓ Έτοιμο</button>
+     <a class="go alt" href="product.html?id=${id}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a>
+    </div>`; };
+  draw();
+  app.onclick = e => {
+    const z = e.target.closest("[data-s]");
+    if(z){ const q = cur(), s0 = z.dataset.s; let list = off() ? [] : q.sz.slice();
+      list = list.includes(s0) ? list.filter(x => x !== s0) : sizes.filter(x => x === s0 || list.includes(x));
+      if(!list.length){ save({off:true}); toast("Τελείωσαν όλα τα νούμερα, κρύφτηκε από το site"); }
+      else { save({sz:list, off:false}); toast("Αποθηκεύτηκε ✓"); }
+      draw(); return; }
+    const c = e.target.closest("[data-c]");
+    if(c){ save({c:c.dataset.c}); toast("Μπήκε στα «" + S.CAT[c.dataset.c] + "» ✓"); draw(); }
+  };
+},
+
 clothes(){
   title("Τα ρούχα μου", "πάτα για να αλλάξεις");
   const ov = LS.get("ov", {});
@@ -209,7 +240,7 @@ clothes(){
     $("#ls").innerHTML = allP().filter(p => !q || p.n.toLowerCase().includes(q)).map(p => { const x = o[p.id] || {}, price = x.p || p.p;
       return `<div class="it ${x.off ? "hid" : ""}" data-id="${p.id}"><img src="${first(p)}" alt="" loading="lazy"><div><b>${esc(p.n)}</b>
       <div class="pr"><input type="number" inputmode="decimal" value="${price}" data-price aria-label="Τιμή"> €</div>
-      <div class="acts"><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
+      <p style="font-size:14px;color:var(--mute);margin:-2px 0 8px">${esc(S.CAT[p.c] || "")} · ${p.sz.map(esc).join(", ")}</p><div class="acts"><button class="sm" data-go="edit:${p.id}" type="button" style="border-color:var(--rose);color:var(--rose)">✏️ Νούμερα & είδος</button><button class="sm ${x.off ? "off" : "on"}" data-off type="button">${x.off ? "✕ Τελείωσε" : "✓ Υπάρχει"}</button>${p.custom ? `<button class="sm del" data-del type="button">Σβήσ' το</button>` : ""}</div></div></div>`; }).join(""); };
   $("#q").oninput = draw; draw();
   $("#ls").addEventListener("change", e => { if(!e.target.matches("[data-price]")) return; const id = e.target.closest("[data-id]").dataset.id, v = +e.target.value; if(!v) return; const o = LS.get("ov", {}); o[id] = {...o[id], p:v}; LS.set("ov", o);
     const c = LS.get("custom", []); const ci = c.find(x => x.id === id); if(ci){ ci.p = v; LS.set("custom", c); } toast("Η νέα τιμή φαίνεται ήδη στο site"); });
@@ -234,7 +265,7 @@ async videos(){
 function title(t, s, back = true){ $("#ttl").innerHTML = `${esc(t)}<small>${esc(s)}</small>`; $("#back").hidden = !back; }
 function done(h, p, again, againT, view){ app.innerHTML = `<div class="okk"><div class="em">🎉</div><h2>${h}</h2><p>${p}</p><div class="row"><a class="go" href="${view || "demo.html"}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a><button class="go alt" data-go="${again}">${againT}</button><button class="go alt" data-go="home">Αρχή</button></div></div>`; scrollTo(0, 0); }
 const go = s => { location.hash = s === "home" ? "" : s; };
-const route = () => { app.onclick = null; const s = location.hash.slice(1) || "home"; (screens[s] || screens.home)(); scrollTo(0, 0); };
+const route = () => { app.onclick = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; if(s.startsWith("edit:")) screens.edit(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); if(location.hash.slice(1) === g.dataset.go) route(); else go(g.dataset.go); } });
 $("#back").onclick = () => go("home");
 addEventListener("hashchange", route); route();
