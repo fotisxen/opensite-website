@@ -71,6 +71,7 @@ u.addEventListener("keydown",e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e
 li.forEach((e,i)=>e.onclick=()=>go(i,1));$("#ar").onclick=()=>{let r;do r=Math.floor(Math.random()*n);while(r===c);go(r,1)};set(2);go(2)}
 };})();
 
+try{ Object.assign(S, JSON.parse(localStorage.getItem("ft-sv") || "{}")); }catch(e){}
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PAGE = document.body.dataset.page || "home";
@@ -239,7 +240,7 @@ const bindCart = b => {
       if(!n || m.replace(/\D/g,"").length < 10 || !/^\S+@\S+\.\S+$/.test(em) || !a){ $("#cerr").textContent = "Συμπλήρωσε email, ονοματεπώνυμο, κινητό και διεύθυνση ή locker."; return; }
       store.set("me", {n, m, e:em});
       const T = totals(), no = S.on + "-" + (21872 + Math.floor(Math.random()*40));
-      const orders = store.get("orders", []); orders.unshift({no, em, n, t:Math.round(T.t*100)/100, items:cart.reduce((a,i)=>a+i.q,0), pay:co.pay, ship:co.ship, d:Date.now(), first:(cart.find(i=>!i.gift)||{}).id||null}); store.set("orders", orders);
+      const orders = store.get("orders", []); orders.unshift({no, em, n, t:Math.round(T.t*100)/100, items:cart.reduce((a,i)=>a+i.q,0), pay:co.pay, ship:co.ship, d:Date.now(), first:(cart.find(i=>!i.gift)||{}).id||null, lines:cart.filter(i=>!i.gift).map(i=>({id:i.id,col:i.col,size:i.size,q:i.q})), ph:(document.getElementById("cm")||{}).value||"", ad:["ca","cc"].map(k=>(document.getElementById(k)||{}).value||"").filter(Boolean).join(", ")}); store.set("orders", orders);
       const pay = co.pay === "iris" ? `<p class="small" style="margin-top:14px">Άνοιξε την εφαρμογή της τράπεζάς σου και πλήρωσε με IRIS στο <b>${S.name}</b> με αιτιολογία <b>${no}</b>.</p>` : "";
       store.set("last", cart.filter(i=>!i.gift).map(i=>i.id)); cart = []; saveCart(); co = {ship:"acs", pay:"card", step:1, code:""};
       b.innerHTML = `<div class="done"><p class="up">Παραγγελία ${no}</p><h3>Ευχαριστούμε, ${esc(n.split(" ")[0])}!</h3><p class="small">Σου στείλαμε email επιβεβαίωσης στο ${esc(em)}. Μόλις φύγει το δέμα θα πάρεις SMS με τον κωδικό παρακολούθησης. Θες να ρωτήσεις κάτι; Γράψε μας στο Instagram.</p>${pay}${S.after||""}<a class="btn btn-o" style="margin-top:22px" href="shop.html">Συνέχεια αγορών</a></div>`; }

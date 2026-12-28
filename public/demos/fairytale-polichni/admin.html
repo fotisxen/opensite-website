@@ -82,7 +82,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--rose)}
 .pp span{display:block;padding:6px 8px;line-height:1.2}
 .pp[aria-pressed=true]{border-color:var(--ok)}
 .pp[aria-pressed=true]:after{content:"✓";position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:17px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:40px;font-size:17px;transition:.25s;z-index:20;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:40px;font-size:17px;transition:.25s;z-index:20;width:max-content;max-width:calc(100vw - 32px);text-align:center;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .demo{font-size:13px;color:var(--mute);text-align:center;margin-top:26px}
 .empty{text-align:center;color:var(--mute);padding:30px 10px}
@@ -95,6 +95,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--rose)}
 <main id="app"></main>
 <div class="toast" id="toast"></div>
 <script src="easy.js"></script>
+<script src="ez-pre.js"></script>
 <script>
 (async () => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -113,6 +114,7 @@ const allP = () => [...LS.get("custom", []), ...S.BASE].map(withOv);
 const first = p => img(p.cols[0][1][0]);
 const SIZES = [...new Set(S.BASE.flatMap(p => p.sz))];
 const app = $("#app");
+const PAGES = [["demo.html","Αρχική σελίδα","🏠","Η πρώτη σελίδα που βλέπουν"],["apopse.html","Πού πας απόψε;","✨","Ο τίτλος και το κείμενό της"],["shop.html","Κατάστημα","🛍️","Η σελίδα με όλα τα ρούχα"],["outfits.html","Σύνολα","👗","Ο τίτλος και το κείμενό της"],["giftcard.html","Δωροκάρτα","🎁","Κείμενα της δωροκάρτας"],["info.html","Βοήθεια & κατάστημα","ℹ️","Διεύθυνση, ωράριο, αποστολές, επιστροφές, ερωτήσεις"]];
 let draft = {};
 
 const screens = {
@@ -122,12 +124,16 @@ home(){
   app.innerHTML = `<p class="hi">Καλημέρα! 👋</p><p class="sub">Τι θέλεις να κάνεις σήμερα;</p>
   <div class="tiles">
     <button class="tile big" data-go="video"><div class="ic">🎬</div><div><b>Ανέβασε βίντεο</b><br><span>Από το κινητό ή link από TikTok / Instagram</span></div></button>
+    <button class="tile" data-go="orders"><div class="ic">🛍️</div><b>Παραγγελίες</b><span id="oc">Ποιος αγόρασε τι</span></button>
     <button class="tile" data-go="cloth"><div class="ic">👗</div><b>Νέο ρούχο</b><span>Φωτογραφία, τιμή, νούμερα</span></button>
-    <button class="tile" data-go="clothes"><div class="ic">🏷️</div><b>Τα ρούχα μου</b><span>Άλλαξε τιμή ή γράψε «τελείωσε»</span></button>
+    <button class="tile" data-go="clothes"><div class="ic">🏷️</div><b>Τα ρούχα μου</b><span>Τιμή, νούμερα, «τελείωσε»</span></button>
     <button class="tile" data-go="videos"><div class="ic">📱</div><b>Τα βίντεό μου</b><span id="vc">Όσα έχεις ανεβάσει</span></button>
+    <button class="tile" data-go="pages"><div class="ic">📝</div><b>Οι σελίδες μου</b><span>Κείμενα και φωτογραφίες σε κάθε σελίδα</span></button>
+    <button class="tile" data-go="shop"><div class="ic">🏪</div><b>Στοιχεία μαγαζιού</b><span>Η κορδέλα πάνω και το κάτω μέρος</span></button>
     <a class="tile" href="demo.html" target="_blank" rel="noopener" style="text-decoration:none"><div class="ic">👀</div><b>Δες το site</b><span>Όπως το βλέπουν οι πελάτισσες</span></a>
   </div>
   <p class="demo">Demo: ό,τι ανεβάζεις μένει μόνο σε αυτή τη συσκευή.</p>`;
+  { const n = LS.get("orders", []).filter(o => (LS.get("ost", {})[o.no] || "new") === "new").length, e = $("#oc"); if(e && n) e.innerHTML = `<b style="color:var(--rose)">${n} νέ${n === 1 ? "α" : "ες"}</b>`; }
   EZ.all().then(l => { const e = $("#vc"); if(e) e.textContent = l.length ? `${l.length} βίντεο στο site` : "Δεν έχεις ανεβάσει ακόμα"; });
 },
 
@@ -205,6 +211,74 @@ cloth(){
     done("Το ρούχο ανέβηκε!", `Το «${esc(n)}» είναι ήδη στο site, στις Νέες αφίξεις.`, "cloth", "Πρόσθεσε κι άλλο ρούχο", `product.html?id=${id}`); };
 },
 
+pages(){
+  title("Οι σελίδες μου", "διάλεξε ποια θες να αλλάξεις");
+  app.innerHTML = `<p class="sub" style="margin-bottom:16px">Πάτα μια σελίδα. Θα δεις τα κομμάτια της με τη σειρά, όπως στο site.</p><div class="list">${PAGES.map(([f, n, em, d]) => `<button class="it" data-go="page:${f}" style="text-align:left;grid-template-columns:64px 1fr"><div class="th" style="width:64px;height:64px">${em}</div><div><b>${n}</b><p style="font-size:14px;color:var(--mute);margin-top:4px">${d}</p></div></button>`).join("")}</div>`;
+},
+
+async page(f){
+  const pg = PAGES.find(x => x[0] === f); if(!pg){ go("pages"); return; }
+  title(pg[1], "πάτα πάνω σε ό,τι θες να αλλάξεις");
+  app.innerHTML = `<p class="empty">Περίμενε λίγο…</p>`;
+  const html = await (await fetch(f, {cache:"no-store"})).text(), doc = new DOMParser().parseFromString(html, "text/html");
+  const secs = EZP.scan(doc).filter(s => s.texts.length || s.imgs.length);
+  const T = () => (LS.get("ez", {})[f] || {}), I = () => (LS.get("ezimg", {})[f] || {});
+  const setT = (k, v) => { const a = LS.get("ez", {}); a[f] = {...a[f], [k]:v}; LS.set("ez", a); };
+  const setH = (k, v) => { const a = LS.get("ez", {}); a[f] = {...a[f]}; a[f]._h = {...a[f]._h, [k]:v}; LS.set("ez", a); };
+  const draw = () => { const t = T(), im = I(), H = t._h || {};
+    app.innerHTML = `<div class="steps">${secs.map((s, n) => `<div class="step ${H[s.k] ? "hid" : ""}" data-sec="${s.k}" style="${H[s.k] ? "opacity:.55" : ""}">
+      <h2><i>${n + 1}</i>${esc(s.name.slice(0, 48))}</h2>
+      ${s.imgs.length ? `<div class="prods" style="margin-bottom:14px">${s.imgs.map(x => `<button type="button" class="pp" data-img="${x.k}"><img src="${im[x.k] || x.src}" alt=""><span>📷 Άλλαξε φωτογραφία</span></button>`).join("")}</div>` : ""}
+      ${s.texts.map(x => { const v = t[x.k] ?? x.t; return x.long ? `<textarea class="f" rows="3" data-t="${x.k}" style="margin-bottom:10px;font-size:17px">${esc(v)}</textarea>` : `<input class="f" data-t="${x.k}" value="${esc(v)}" style="margin-bottom:10px;font-size:17px">`; }).join("")}
+      <div class="acts" style="margin-top:6px"><button class="sm ${H[s.k] ? "off" : "on"}" data-hide="${s.k}" type="button">${H[s.k] ? "🙈 Κρυμμένο από το site" : "👁 Φαίνεται στο site"}</button>${s.texts.some(x => t[x.k] != null) || s.imgs.some(x => im[x.k]) ? `<button class="sm" data-reset="${s.k}" type="button">↺ Όπως ήταν</button>` : ""}</div>
+    </div>`).join("")}
+    <a class="go" href="${f}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες τη σελίδα</a></div><input type="file" id="ef" accept="image/*" hidden>`; };
+  draw();
+  let tmr, which = "";
+  app.oninput = e => { const k = e.target.dataset.t; if(!k) return; clearTimeout(tmr); const v = e.target.value; tmr = setTimeout(() => { setT(k, v); toast("Αποθηκεύτηκε ✓"); }, 600); };
+  app.onclick = e => {
+    const h = e.target.closest("[data-hide]"); if(h){ const k = h.dataset.hide, on = !((T()._h || {})[k]); setH(k, on); toast(on ? "Κρύφτηκε από το site" : "Φαίνεται ξανά"); draw(); return; }
+    const r = e.target.closest("[data-reset]"); if(r){ if(!confirm("Να γυρίσει όπως ήταν;")) return; const k = r.dataset.reset, a = LS.get("ez", {}), b = LS.get("ezimg", {});
+      Object.keys(a[f] || {}).forEach(x => { if(x.startsWith(k + "t")) delete a[f][x]; }); Object.keys(b[f] || {}).forEach(x => { if(x.startsWith(k + "i")) delete b[f][x]; }); LS.set("ez", a); LS.set("ezimg", b); toast("Έγινε όπως ήταν"); draw(); return; }
+    const p = e.target.closest("[data-img]"); if(p){ which = p.dataset.img; $("#ef").click(); }
+  };
+  app.onchange = e => { if(e.target.id !== "ef") return; const file = e.target.files[0]; if(!file) return; const rd = new FileReader();
+    rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"), w = Math.min(1100, im.width), hh = Math.round(im.height * w / im.width); c.width = w; c.height = hh; c.getContext("2d").drawImage(im, 0, 0, w, hh);
+      const b = LS.get("ezimg", {}); b[f] = {...b[f], [which]:c.toDataURL("image/jpeg", .72)}; try{ LS.set("ezimg", b); toast("Η φωτογραφία άλλαξε ✓"); }catch(err){ toast("Πολύ μεγάλη φωτογραφία για το demo"); } draw(); }; im.src = rd.result; }; rd.readAsDataURL(file); };
+},
+
+shop(){
+  title("Στοιχεία μαγαζιού", "πάνω και κάτω σε κάθε σελίδα");
+  const sv = LS.get("sv", {}), strip = h => String(h).replace(/<[^>]+>/g, "");
+  const ann = (sv.ann || S.ann).map(strip);
+  app.innerHTML = `<div class="steps">
+   <div class="step"><h2><i>1</i>Η κορδέλα στην κορυφή</h2><p style="color:var(--mute);font-size:16px;margin:-6px 0 12px">Οι φράσεις που περνάνε πάνω πάνω στο site. Σβήσε μια γραμμή αν δεν τη θες.</p>
+     ${[0,1,2,3,4].map(i => `<input class="f" data-ann="${i}" value="${esc(ann[i] || "")}" placeholder="Νέα φράση (προαιρετικό)" style="margin-bottom:10px;font-size:17px">`).join("")}</div>
+   <div class="step"><h2><i>2</i>Κάτω κάτω στο site</h2><textarea class="f" rows="3" data-sv="foot" style="font-size:17px">${esc(strip(sv.foot || S.foot))}</textarea></div>
+   <div class="step"><h2><i>3</i>Το newsletter</h2><input class="f" data-sv="nl" value="${esc(strip(sv.nl || S.nl))}" style="font-size:17px"></div>
+   <div class="hint">Διεύθυνση, ωράριο και τηλέφωνο αλλάζουν από τις <a href="#pages" class="lnk"><b>Σελίδες μου</b></a> ➜ «Βοήθεια & κατάστημα».</div>
+  </div>`;
+  let tmr;
+  app.oninput = e => { clearTimeout(tmr); tmr = setTimeout(() => { const v = LS.get("sv", {});
+    v.ann = $$("[data-ann]").map(x => esc(x.value.trim())).filter(Boolean); $$("[data-sv]").forEach(x => v[x.dataset.sv] = esc(x.value.trim()));
+    LS.set("sv", v); toast("Αποθηκεύτηκε ✓"); }, 600); };
+},
+
+orders(){
+  title("Παραγγελίες", "οι πιο καινούργιες πάνω");
+  const O = LS.get("orders", []), st = LS.get("ost", {}), P = allP();
+  const ST = [["new","🆕 Νέα"],["ready","📦 Ετοιμάζεται"],["sent","🚚 Στάλθηκε"]];
+  if(!O.length){ app.innerHTML = `<div class="empty"><p style="font-size:48px">🛍️</p><p>Δεν έχει έρθει ακόμα παραγγελία.</p><p style="font-size:15px;margin-top:10px">Στο demo: κάνε μια δοκιμαστική αγορά στο site και θα εμφανιστεί εδώ.</p></div><a class="go" href="shop.html" target="_blank" rel="noopener" style="text-decoration:none">Κάνε μια δοκιμή</a>`; return; }
+  app.innerHTML = `<div class="list">${O.map(o => { const s = st[o.no] || "new";
+    return `<div class="step" data-o="${esc(o.no)}" style="padding:16px"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:19px">${esc(o.n || "Πελάτισσα")}</b><b style="font-size:19px">${eur(o.t)}</b></div>
+    <p style="color:var(--mute);font-size:14px;margin:4px 0 10px">${esc(o.no)} · ${new Date(o.d).toLocaleString("el-GR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${o.pay === "iris" ? "IRIS" : "Κάρτα"} · ${o.ship === "boxnow" ? "Box Now" : o.ship === "store" ? "Παραλαβή από το μαγαζί" : "Courier"}</p>
+    ${(o.lines || []).map(l => { const p = P.find(x => x.id === l.id); return p ? `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><img src="${first(p)}" alt="" style="width:46px;height:58px;object-fit:cover;border-radius:8px"><span style="font-size:16px">${esc(p.n)}<br><b>Νούμερο ${esc(l.size || "")}</b>${l.q > 1 ? ` · ${l.q} τεμ.` : ""}</span></div>` : ""; }).join("") || `<p style="font-size:15px">${o.items} κομμάτια</p>`}
+    ${o.ph ? `<p style="font-size:16px;margin:6px 0">📞 <a href="tel:${esc(o.ph)}">${esc(o.ph)}</a></p>` : ""}${o.ad ? `<p style="font-size:16px;margin:0 0 6px">📍 ${esc(o.ad)}</p>` : ""}${o.em ? `<p style="font-size:15px;color:var(--mute)">✉️ ${esc(o.em)}</p>` : ""}
+    <div class="chips" style="margin-top:12px">${ST.map(([k, v]) => `<button class="chip" type="button" data-st="${k}" aria-pressed="${s === k}" style="font-size:15px;padding:11px 14px">${v}</button>`).join("")}</div></div>`; }).join("")}</div>`;
+  app.onclick = e => { const b = e.target.closest("[data-st]"); if(!b) return; const no = b.closest("[data-o]").dataset.o, a = LS.get("ost", {}); a[no] = b.dataset.st; LS.set("ost", a);
+    $$("[data-st]", b.closest("[data-o]")).forEach(x => x.setAttribute("aria-pressed", x === b)); toast(b.dataset.st === "sent" ? "Στο κανονικό site η πελάτισσα παίρνει SMS ότι στάλθηκε" : "Αποθηκεύτηκε ✓"); };
+},
+
 edit(id){
   const p = allP().find(x => x.id === id); if(!p){ go("clothes"); return; }
   title("Αλλαγή ρούχου", "αποθηκεύεται μόνο του");
@@ -272,7 +346,7 @@ async videos(){
 function title(t, s, back = true){ $("#ttl").innerHTML = `${esc(t)}<small>${esc(s)}</small>`; $("#back").hidden = !back; }
 function done(h, p, again, againT, view){ app.innerHTML = `<div class="okk"><div class="em">🎉</div><h2>${h}</h2><p>${p}</p><div class="row"><a class="go" href="${view || "demo.html"}" target="_blank" rel="noopener" style="text-decoration:none">👀 Δες το στο site</a><button class="go alt" data-go="${again}">${againT}</button><button class="go alt" data-go="home">Αρχή</button></div></div>`; scrollTo(0, 0); }
 const go = s => { location.hash = s === "home" ? "" : s; };
-const route = () => { app.onclick = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; if(s.startsWith("edit:")) screens.edit(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
+const route = () => { app.onclick = null; app.oninput = null; app.onchange = null; const s = decodeURIComponent(location.hash.slice(1)) || "home"; if(s.startsWith("edit:")) screens.edit(s.slice(5)); else if(s.startsWith("page:")) screens.page(s.slice(5)); else (screens[s] || screens.home)(); scrollTo(0, 0); };
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if(g){ e.preventDefault(); if(location.hash.slice(1) === g.dataset.go) route(); else go(g.dataset.go); } });
 $("#back").onclick = () => go("home");
 addEventListener("hashchange", route); route();
