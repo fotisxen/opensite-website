@@ -47,6 +47,8 @@ export const DEMOS: Demo[] = [
       image: "/demos/karanika/og.jpg",
     },
   },
+  { slug: "baroness-korinthos", name: "Baroness Boutique & Men", kind: "E-shop γυναικείων & ανδρικών, Κόρινθος", created: "2026-12-28", instagram: "https://www.instagram.com/baroness_boutique/" },
+  { slug: "coree-livadeia", name: "Corée Fashion Room", kind: "E-shop Ελλήνων σχεδιαστών, Λιβαδειά", created: "2026-12-28", instagram: "https://www.instagram.com/coree_fashion_room/" },
   { slug: "pink-lemon", name: "Pink Lemon Boutique", kind: "E-shop γυναικείων, Γιαννιτσά", created: "2026-12-27", instagram: "https://www.instagram.com/pink_lemonboutique/" },
   { slug: "cura-veroia", name: "Cura", kind: "E-shop αρώματα & κοσμήματα, Βέροια", created: "2026-12-27", instagram: "https://www.instagram.com/cura_perfume_jewel/" },
   { slug: "domenica-giannitsa", name: "Domenica Boutique", kind: "E-shop γυναικείων, Γιαννιτσά", created: "2026-12-27", instagram: "https://www.instagram.com/domenica_boutique/" },
