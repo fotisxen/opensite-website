@@ -2,6 +2,7 @@
 
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
+import { arthra } from "@/lib/arthra";
 import { getAllArticles } from "@/lib/contentful";
 import { greekCases } from "@/lib/greek";
 import { guides } from "@/lib/guides";
@@ -36,6 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "el/ergasies/",
     "el/schetika/",
     "el/epikoinonia/",
+    "el/arthra/",
+    ...arthra.map((a) => `el/arthra/${a.slug}/`),
     ...greekCases.map((c) => `el/ergasies/${c.slug}/`),
     ...guides.map((g) => `el/${g.slug}/`),
   ].map((route) => ({

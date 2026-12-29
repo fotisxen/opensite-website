@@ -95,7 +95,9 @@ export default function LandingPage({ pageKey }: { pageKey: LandingKey }) {
     url,
     serviceType: c.h1,
     provider: { "@id": ORG_ID },
-    areaServed: c.local ? { "@type": "City", name: "Θεσσαλονίκη" } : { "@type": "Country", name: "Ελλάδα" },
+    areaServed: c.local
+      ? { "@type": "City", name: c.city ?? "Θεσσαλονίκη" }
+      : { "@type": "Country", name: "Ελλάδα" },
     availableLanguage: "el",
   };
 

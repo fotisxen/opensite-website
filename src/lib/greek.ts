@@ -7,6 +7,7 @@ import { LANDING_PATHS } from "./routes";
 export const GREEK_NAV = [
   { href: "/el/ypiresies/", label: "Υπηρεσίες" },
   { href: "/el/ergasies/", label: "Δουλειές" },
+  { href: "/el/arthra/", label: "Άρθρα" },
   { href: "/el/schetika/", label: "Σχετικά" },
   { href: "/el/epikoinonia/", label: "Επικοινωνία" },
 ] as const;
@@ -19,6 +20,8 @@ export const GREEK_LANDING_NAV = [
   { href: `${LANDING_PATHS[3]}/`, label: "Κατασκευή ιστοσελίδων" },
   { href: `${LANDING_PATHS[4]}/`, label: "Δημιουργία eshop" },
   { href: `${LANDING_PATHS[2]}/`, label: "Ανακατασκευή ιστοσελίδας" },
+  { href: `${LANDING_PATHS[7]}/`, label: "Κατασκευή ιστοσελίδων Πάτρα" },
+  { href: `${LANDING_PATHS[8]}/`, label: "Κατασκευή ιστοσελίδων Λάρισα" },
 ] as const;
 
 export interface GreekService {

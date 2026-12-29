@@ -12,6 +12,10 @@ export const LANDING_PATHS = [
   // EnglishLandingFrame instead of the Greek frame (see ENGLISH_LANDING_PATHS).
   "/web-design-cyprus",
   "/thank-you",
+  // City pages built for organic search. They go last: lib/greek.ts reads the
+  // first five by position.
+  "/kataskevi-istoselidon-patra",
+  "/kataskevi-istoselidon-larisa",
 ] as const;
 
 // The landing paths above that are in English.
@@ -71,6 +75,7 @@ export function greekCounterpart(pathname: string | null | undefined) {
   if (p === "" || p === "/") return "/el/";
   if (p === "/about") return "/el/schetika/";
   if (p === "/contact" || p === "/book-a-call") return "/el/epikoinonia/";
+  if (p === "/insights" || p.startsWith("/insights/")) return "/el/arthra/";
   if (p === "/case-studies") return "/el/ergasies/";
   if (p.startsWith("/case-studies/")) return `/el/ergasies/${p.slice("/case-studies/".length)}/`;
   if (p === "/services" || p.startsWith("/services/")) return "/el/ypiresies/";
@@ -84,6 +89,7 @@ export function englishCounterpart(pathname: string | null | undefined) {
   if (p === "/el") return "/";
   if (p === "/el/schetika") return "/about/";
   if (p === "/el/epikoinonia") return "/contact/";
+  if (p === "/el/arthra" || p.startsWith("/el/arthra/")) return "/insights/";
   if (p === "/el/ergasies") return "/case-studies/";
   if (p.startsWith("/el/ergasies/")) return `/case-studies/${p.slice("/el/ergasies/".length)}/`;
   if (p === "/el/ypiresies") return "/services/";

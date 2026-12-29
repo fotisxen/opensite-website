@@ -1,13 +1,21 @@
 import { siteConfig } from "./site.config";
 
-export type LandingKey = "web" | "eshop" | "redesign" | "webGreece" | "eshopGreece";
+export type LandingKey =
+  | "web"
+  | "eshop"
+  | "redesign"
+  | "webGreece"
+  | "eshopGreece"
+  | "webPatra"
+  | "webLarisa";
 
 export const BASE_URL = "https://opensite.gr";
 
 export interface LandingContent {
   key: LandingKey;
   slug: string;
-  local?: boolean; // the page targets Thessaloniki only
+  local?: boolean; // the page targets one city rather than the whole country
+  city?: string; // the city for areaServed; defaults to Θεσσαλονίκη when local
   pageLabel: string; // used in the lead email subject
   title: string;
   description: string;
@@ -207,6 +215,36 @@ landings.eshopGreece = {
   subtitle: "Δημιουργία eshop σε όλη την Ελλάδα.",
   formTitle: "Δείτε δωρεάν το eshop σας",
   showNeedField: false,
+};
+
+// City pages built for organic search, not for the ads. Keyword Planner
+// (Greece, Dec 2025 - Nov 2026) puts "κατασκευη ιστοσελιδων πατρα" at 210
+// searches a month with low competition, and Larisa at 140 and rising, while
+// Thessaloniki sits at 110. They reuse the Thessaloniki page so the form, the
+// schema and the mobile budget stay identical; only the city wording changes.
+landings.webPatra = {
+  ...landings.web,
+  key: "webPatra",
+  slug: "kataskevi-istoselidon-patra",
+  local: true,
+  city: "Πάτρα",
+  title: "Κατασκευή ιστοσελίδων Πάτρα | OpenSite",
+  description:
+    "Κατασκευή ιστοσελίδων για επιχειρήσεις στην Πάτρα. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
+  h1: "Κατασκευή ιστοσελίδων στην Πάτρα",
+  subtitle: "Γρήγορο site για κινητό και Google.",
+};
+landings.webLarisa = {
+  ...landings.web,
+  key: "webLarisa",
+  slug: "kataskevi-istoselidon-larisa",
+  local: true,
+  city: "Λάρισα",
+  title: "Κατασκευή ιστοσελίδων Λάρισα | OpenSite",
+  description:
+    "Κατασκευή ιστοσελίδων για επιχειρήσεις στη Λάρισα. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
+  h1: "Κατασκευή ιστοσελίδων στη Λάρισα",
+  subtitle: "Γρήγορο site για κινητό και Google.",
 };
 
 export const landingKeys = Object.keys(landings) as LandingKey[];
