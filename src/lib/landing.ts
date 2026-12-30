@@ -7,7 +7,9 @@ export type LandingKey =
   | "webGreece"
   | "eshopGreece"
   | "webPatra"
-  | "webLarisa";
+  | "webLarisa"
+  | "webAthina"
+  | "webIraklio";
 
 export const BASE_URL = "https://opensite.gr";
 
@@ -244,6 +246,30 @@ landings.webLarisa = {
   description:
     "Κατασκευή ιστοσελίδων για επιχειρήσεις στη Λάρισα. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
   h1: "Κατασκευή ιστοσελίδων στη Λάρισα",
+  subtitle: "Γρήγορο site για κινητό και Google.",
+};
+landings.webAthina = {
+  ...landings.web,
+  key: "webAthina",
+  slug: "kataskevi-istoselidon-athina",
+  local: true,
+  city: "Αθήνα",
+  title: "Κατασκευή ιστοσελίδων Αθήνα | OpenSite",
+  description:
+    "Κατασκευή ιστοσελίδων για επιχειρήσεις στην Αθήνα. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
+  h1: "Κατασκευή ιστοσελίδων στην Αθήνα",
+  subtitle: "Γρήγορο site για κινητό και Google.",
+};
+landings.webIraklio = {
+  ...landings.web,
+  key: "webIraklio",
+  slug: "kataskevi-istoselidon-irakleio",
+  local: true,
+  city: "Ηράκλειο",
+  title: "Κατασκευή ιστοσελίδων Ηράκλειο | OpenSite",
+  description:
+    "Κατασκευή ιστοσελίδων για επιχειρήσεις στο Ηράκλειο Κρήτης. Γρήγορο site για κινητό και Google. Δείτε δωρεάν πώς θα είναι το site σας, απαντάμε σε 24 ώρες.",
+  h1: "Κατασκευή ιστοσελίδων στο Ηράκλειο",
   subtitle: "Γρήγορο site για κινητό και Google.",
 };
 

@@ -16,6 +16,8 @@ export const LANDING_PATHS = [
   // first five by position.
   "/kataskevi-istoselidon-patra",
   "/kataskevi-istoselidon-larisa",
+  "/kataskevi-istoselidon-athina",
+  "/kataskevi-istoselidon-irakleio",
 ] as const;
 
 // The landing paths above that are in English.

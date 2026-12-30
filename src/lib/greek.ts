@@ -22,6 +22,8 @@ export const GREEK_LANDING_NAV = [
   { href: `${LANDING_PATHS[2]}/`, label: "Ανακατασκευή ιστοσελίδας" },
   { href: `${LANDING_PATHS[7]}/`, label: "Κατασκευή ιστοσελίδων Πάτρα" },
   { href: `${LANDING_PATHS[8]}/`, label: "Κατασκευή ιστοσελίδων Λάρισα" },
+  { href: `${LANDING_PATHS[9]}/`, label: "Κατασκευή ιστοσελίδων Αθήνα" },
+  { href: `${LANDING_PATHS[10]}/`, label: "Κατασκευή ιστοσελίδων Ηράκλειο" },
 ] as const;
 
 export interface GreekService {
