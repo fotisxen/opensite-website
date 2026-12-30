@@ -305,11 +305,21 @@ function sendMeta(event: "Lead" | "Contact") {
   if (loaded && typeof window.fbq === "function") window.fbq("track", event);
 }
 
-export function trackLead() {
+/**
+ * Counts one form lead in Google Ads and Meta.
+ *
+ * The ad landing pages send the visitor to the thank-you page, which calls
+ * this with no argument and reads the phone kept by markLeadSubmitted. The
+ * contact, home and book-a-call forms stay on the same page, so they pass
+ * their own `user` here instead. Either way the pending flag is cleared, so
+ * reaching the thank-you page afterwards cannot count the same lead twice.
+ */
+export function trackLead(user?: { phone?: string }) {
   // Enhanced conversions: only with consent, since ad_user_data is otherwise denied.
-  const phone = toE164(leadUser?.phone);
+  const phone = toE164(user?.phone ?? leadUser?.phone);
   if (loaded && googleReady && phone) window.gtag("set", "user_data", { phone_number: phone });
   leadUser = null;
+  leadJustSubmitted = false;
   sendConversion(siteConfig.tracking.leadLabel);
   sendMeta("Lead");
 }

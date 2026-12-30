@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { sendLead } from "@/lib/sendLead";
-import { getAttribution, hasConsent } from "@/lib/tracking";
+import { getAttribution, hasConsent, trackLead } from "@/lib/tracking";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
@@ -209,9 +209,10 @@ export default function BookACallPage() {
         page: "book-a-call",
         ...getAttribution(hasConsent()),
       }).catch(() => {}); // the booking is saved in the CRM either way
-      if (typeof window !== "undefined" && (window as any).fbq) {
-        (window as any).fbq("track", "Lead");
-      }
+      // Counts the booking in Google Ads and Meta. This form stays on the
+      // page, so it never reaches the thank-you page that does this for the
+      // ad landing pages; without this call the conversion was never sent.
+      trackLead({ phone });
 
       // Best-effort: also drop this into the CRM.
       supabase

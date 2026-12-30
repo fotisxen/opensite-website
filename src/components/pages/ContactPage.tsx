@@ -2,7 +2,7 @@
 import { CustomSelect } from "@/components/CustomSelect";
 import Link from "next/link";
 import { sendLead } from "@/lib/sendLead";
-import { getAttribution, hasConsent } from "@/lib/tracking";
+import { getAttribution, hasConsent, trackLead } from "@/lib/tracking";
 import { useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { fbq } from "@/lib/pixel";
@@ -58,9 +58,10 @@ export function ContactPage() {
         page: "contact",
         ...getAttribution(hasConsent()),
       });
-      if (typeof window !== "undefined" && (window as any).fbq) {
-        (window as any).fbq("track", "Lead");
-      }
+      // Counts the lead in Google Ads and Meta. This form stays on the page,
+      // so it never reaches the thank-you page that does this for the ad
+      // landing pages; without this call the conversion was never sent.
+      trackLead({ phone: formData.phone || undefined });
 
       // Best-effort: also drop this into the CRM. A failure here shouldn't
       // fail the submission - the email notification already went out.

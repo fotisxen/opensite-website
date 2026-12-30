@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { sendLead } from "@/lib/sendLead";
-import { getAttribution, hasConsent } from "@/lib/tracking";
+import { getAttribution, hasConsent, trackLead } from "@/lib/tracking";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { FadeIn, Stagger, StaggerItem } from "@/components/motion/FadeIn";
@@ -58,14 +58,13 @@ export function HomePage() {
         page: "home",
         ...getAttribution(hasConsent()),
       });
-      fbq("Lead", {
-        content_name: "Home Page Form",
-        content_category: "Agency Lead",
-      });
+      // Counts the lead in Google Ads and Meta. This form stays on the page,
+      // so it never reaches the thank-you page that does this for the ad
+      // landing pages; without this call the conversion was never sent. It
+      // also replaces two separate Meta "Lead" calls that fired here, which
+      // counted every home-page lead twice in Meta.
+      trackLead({ phone: formData.phone || undefined });
       setStatus("success");
-      if (typeof window !== "undefined" && (window as any).fbq) {
-        (window as any).fbq("track", "Lead");
-      }
       setFormData({
         name: "",
         email: "",
