@@ -57,13 +57,15 @@ export function siteGraph() {
       "Στούντιο ανάπτυξης ιστοσελίδων στη Θεσσαλονίκη. Ιστοσελίδες, e-shop, ανακατασκευές, CRM, intranet και εφαρμογές, SEO και διαφημίσεις σε Google Ads και Meta.",
     telephone: phone.e164,
     email: siteConfig.email,
-    // City and region only, no street. OpenSite is a service-area business and
-    // the Google Business Profile hides the street address for the same reason;
-    // publishing it here would contradict that and expose a home address.
+    // Full street address, matching the Google Business Profile, vrisko.gr and
+    // xo.gr exactly. Google cross-references these; any mismatch costs local
+    // ranking, so change all four together or none.
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Θεσσαλονίκη",
-      addressRegion: "Κεντρική Μακεδονία",
+      streetAddress: "Υδραγωγείου 4",
+      addressLocality: "Πανόραμα",
+      addressRegion: "Θεσσαλονίκη",
+      postalCode: "55236",
       addressCountry: "GR",
     },
     areaServed: [

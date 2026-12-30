@@ -117,7 +117,7 @@ export const siteConfig: SiteConfig = {
   company: {
     legalName: "ΞΕΝΙΤΙΔΗΣ ΦΩΤΗΣ",
     legalForm: { el: "Ατομική επιχείρηση", en: "Sole proprietorship" },
-    address: "Υδραγωγείου 4, 55236 Θεσσαλονίκη",
+    address: "Υδραγωγείου 4, Πανόραμα 55236",
     vatId: "167669461",
     taxOffice: "Ζ΄ Θεσσαλονίκης",
     gemi: null,
