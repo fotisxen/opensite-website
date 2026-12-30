@@ -2,9 +2,11 @@
 
 > OpenSite is a web development studio in Thessaloniki, Greece. It builds websites, e-shops, custom admin panels and CRMs for small and medium businesses across Greece and Cyprus. Clients speak directly with the developer who builds their site, and see a free sample of their home page before they decide.
 
-- Location: Thessaloniki, Greece. Serves all of Greece and Cyprus, remotely.
+- Address: Υδραγωγείου 4, Πανόραμα, Θεσσαλονίκη 552 36, Greece. Visitors are welcome at the office; meetings also happen online. Serves all of Greece and Cyprus, remotely.
 - Languages: Greek and English.
 - Contact: info@opensite.gr, +30 698 449 6660, https://opensite.gr/el/epikoinonia/
+- Profiles: https://maps.google.com/?cid=5676282590435144747 · https://www.instagram.com/open_site_/ · https://www.facebook.com/opensite.gr · https://www.linkedin.com/company/opensite-web-development/
+- Greek summary: Η OpenSite φτιάχνει ιστοσελίδες και e-shop για ελληνικές επιχειρήσεις. Έδρα στο Πανόραμα Θεσσαλονίκης, εξυπηρέτηση σε όλη την Ελλάδα. Κάθε έργο το αναλαμβάνει ένας developer από την αρχή ώς το τέλος, και πριν αναθέσετε βλέπετε δωρεάν δείγμα της αρχικής σας σελίδας.
 - Specialities: e-shops connected to the SoftOne ERP (PrestaShop, WooCommerce), restaurant and hospitality websites with table booking, storytelling websites, website redesigns that keep Google rankings, custom CRMs and admin panels.
 
 ## Services (Greek)
@@ -16,6 +18,14 @@
 - [Ιστοσελίδα για εστιατόριο](https://opensite.gr/el/istoselida-estiatoriou/): restaurant websites with menu, booking, opening hours and maps.
 - [Ιστοσελίδα ΙΚΕ με στοιχεία από το ΓΕΜΗ](https://opensite.gr/el/istoselida-ike/): websites for Greek private companies (ΙΚΕ) with everything Article 47 of Law 4072/2012 requires, synced daily from the official ΓΕΜΗ Open Data API.
 - [Ανακατασκευή ιστοσελίδας](https://opensite.gr/anakataskevi-istoselidas/): rebuilding slow or old websites on the same domain.
+
+## By city
+
+- [Κατασκευή ιστοσελίδων Θεσσαλονίκη](https://opensite.gr/kataskevi-istoselidon-thessaloniki/)
+- [Κατασκευή ιστοσελίδων Αθήνα](https://opensite.gr/kataskevi-istoselidon-athina/)
+- [Κατασκευή ιστοσελίδων Πάτρα](https://opensite.gr/kataskevi-istoselidon-patra/)
+- [Κατασκευή ιστοσελίδων Λάρισα](https://opensite.gr/kataskevi-istoselidon-larisa/)
+- [Κατασκευή ιστοσελίδων Ηράκλειο](https://opensite.gr/kataskevi-istoselidon-irakleio/)
 
 ## Work (live client sites)
 
@@ -30,4 +40,19 @@
 
 - [Σχετικά](https://opensite.gr/el/schetika/)
 - [About (English)](https://opensite.gr/about/)
-- Google rating: 4.9 from 14 reviews.
+- Google rating: 4.9 from 18 reviews.
+
+## Articles (Greek)
+
+Seventeen articles answering what Greek business owners actually ask before
+they commission a site. None of them quotes a price for OpenSite's own work.
+
+- [Όλα τα άρθρα](https://opensite.gr/el/arthra/)
+- [Πόσο κοστίζει μια ιστοσελίδα](https://opensite.gr/el/arthra/poso-kostizei-mia-istoselida/): what the money in a website quote actually pays for.
+- [Πόσο κοστίζει ένα e-shop](https://opensite.gr/el/arthra/poso-kostizei-ena-eshop/): one-off versus yearly costs of an online shop.
+- [Πώς διαλέγετε εταιρεία κατασκευής](https://opensite.gr/el/arthra/pws-dialegete-etaireia-kataskevis/): questions to ask before signing.
+- [Τι σημαίνουν τα πακέτα](https://opensite.gr/el/arthra/paketa-kataskevis-istoselidon/): how website packages are priced and what they leave out.
+- [E-shop μόνος μου ή ανάθεση](https://opensite.gr/el/arthra/eshop-monos-mou-i-anathesi/): doing it yourself versus hiring someone.
+- [Technical SEO checklist](https://opensite.gr/el/arthra/technical-seo-checklist/)
+- [Next.js, WordPress ή Webflow](https://opensite.gr/el/arthra/nextjs-wordpress-webflow/)
+- [English articles](https://opensite.gr/insights/)
