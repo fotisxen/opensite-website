@@ -11,10 +11,18 @@
 // GREEK_PATH_RE_SRC in src/lib/routes.ts so there is one source of truth.
 
 import { readFile, writeFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const OUT = "out";
 const ROUTES = "src/lib/routes.ts";
+
+// Hostinger's Next.js build does not leave an out/ folder, and a missing
+// folder must not fail the deploy: skip with a warning instead.
+if (!existsSync(OUT)) {
+  console.warn(`fix-lang: no ${OUT}/ folder, skipped (lang is still set in the browser by layout.tsx)`);
+  process.exit(0);
+}
 
 const routesSrc = await readFile(ROUTES, "utf8");
 const match = routesSrc.match(/GREEK_PATH_RE_SRC\s*=\s*"((?:[^"\\]|\\.)*)"/);
