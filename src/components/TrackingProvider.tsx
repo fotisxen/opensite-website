@@ -15,6 +15,7 @@ import {
   setConsent,
   trackCall,
   trackChat,
+  trackEmail,
   useBannerOpen,
 } from "@/lib/tracking";
 
@@ -98,6 +99,7 @@ export default function TrackingProvider() {
       if (!href) return;
       if (href.startsWith("tel:")) trackCall();
       else if (href.startsWith("viber:") || href.includes("wa.me")) trackChat();
+      else if (href.startsWith("mailto:")) trackEmail();
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -36,6 +36,9 @@ export interface SiteConfig {
     leadLabel: string | null; // the part after "/" in send_to
     callLabel: string | null;
     chatLabel: string | null;
+    // A click on the mailto: address. Measured since 30 December 2026: until
+    // then an email click was the one way to reach us that Google never saw.
+    emailLabel: string | null;
     metaPixelId: string | null;
     // Microsoft Clarity project id (heatmaps and anonymous session replay).
     // null keeps Clarity off entirely. Setting it changes what the cookie
@@ -106,6 +109,7 @@ export const siteConfig: SiteConfig = {
     leadLabel: "X5lVCPqph5odEJ_B7dlE",
     callLabel: "TZsuCNnjgJodEJ_B7dlE",
     chatLabel: "0-lrCNzjgJodEJ_B7dlE",
+    emailLabel: "EqKOCOzAstgdEJ_B7dlE",
     metaPixelId: "2111724882722505",
     clarityId: "zeztobbie1",
     consentMode: "advanced",

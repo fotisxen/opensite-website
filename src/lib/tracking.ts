@@ -338,6 +338,11 @@ export function trackChat() {
   sendMeta("Contact");
 }
 
+export function trackEmail() {
+  sendConversion(siteConfig.tracking.emailLabel);
+  sendMeta("Contact");
+}
+
 /* -------------------- "lead just submitted" flag --------------------- */
 
 // Lives in module memory, so it survives client-side navigation to the
