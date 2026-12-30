@@ -40,10 +40,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        {/* One root layout serves both languages, so mark the Greek pages
-            (the /el/ site and the Greek landing pages) before first paint.
-            Hostinger runs this as a Node app, so a post-build HTML rewrite
-            is not possible. SiteChrome keeps it right on client navigation. */}
+        {/* One root layout serves both languages, so Next writes lang="en"
+            into every file. scripts/fix-lang.mjs rewrites the exported Greek
+            pages to lang="el" after the build, which is what crawlers read.
+            This script is the fallback for client-side navigation between the
+            two languages; SiteChrome keeps it right from then on. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `if(/${GREEK_PATH_RE_SRC}/.test(location.pathname))document.documentElement.lang="el"`,
