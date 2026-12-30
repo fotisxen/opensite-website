@@ -20,11 +20,12 @@ export const ORG_ID = `${BASE_URL}/#organization`;
 export const SITE_ID = `${BASE_URL}/#website`;
 
 // Only real, confirmed profiles. A wrong sameAs is worse than none: it tells
-// Google the business is something it is not. LinkedIn stays out until the
-// link is confirmed (see site.config.ts).
+// Google the business is something it is not. Each of these was opened and
+// checked; a null in site.config.ts drops out of the list on its own.
 const sameAs = [
   siteConfig.social.instagram,
   siteConfig.social.facebook,
+  siteConfig.social.linkedin,
   siteConfig.social.googleBusiness,
 ].filter((x): x is string => Boolean(x));
 
