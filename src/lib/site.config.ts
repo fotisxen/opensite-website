@@ -85,7 +85,7 @@ export const siteConfig: SiteConfig = {
   email: "info@opensite.gr",
   social: {
     instagram: "https://www.instagram.com/open_site_/",
-    facebook: "https://www.facebook.com/profile.php?id=61586307389215",
+    facebook: "https://www.facebook.com/opensite.gr",
     linkedin: null, // the previous link was never confirmed
     // Google Business Profile, verified 21/12/2026. The cid is the listing's
     // own id, so this link survives a name or address change.
