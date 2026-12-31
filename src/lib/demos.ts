@@ -58,6 +58,7 @@ export const DEMOS: Demo[] = [
   { slug: "foulina-evosmos", name: "Foulina", kind: "E-shop Εύοσμος με κράτηση για δοκιμή", created: "2026-12-30" },
   { slug: "queens-boutique", name: "Queen's Boutique", kind: "E-shop Νέα Καλλικράτεια με πληρωμή χωρίς DM", created: "2026-12-30" },
   { slug: "optika-sxoinas", name: "Οπτικά Σχοινάς", kind: "Eyewear e-shop Θεσσαλονίκη με ραντεβού όρασης", created: "2026-12-30" },
+  { slug: "candy-girls-kos", name: "Candy Girls", kind: "E-shop Κως με ωράριο γιορτών", created: "2026-12-31" },
   { slug: "pink-lemon", name: "Pink Lemon Boutique", kind: "E-shop γυναικείων, Γιαννιτσά", created: "2026-12-27", instagram: "https://www.instagram.com/pink_lemonboutique/" },
   { slug: "cura-veroia", name: "Cura", kind: "E-shop αρώματα & κοσμήματα, Βέροια", created: "2026-12-27", instagram: "https://www.instagram.com/cura_perfume_jewel/" },
   { slug: "domenica-giannitsa", name: "Domenica Boutique", kind: "E-shop γυναικείων, Γιαννιτσά", created: "2026-12-27", instagram: "https://www.instagram.com/domenica_boutique/" },
